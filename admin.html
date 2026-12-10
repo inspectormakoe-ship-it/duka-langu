@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Duka Langu PRO</title>
+    <script src="https://jsdelivr.net"></script>
+    <style>
+        body { font-family: sans-serif; background: #0f172a; color: white; margin: 0; padding: 15px; }
+        .card { background: #1e293b; padding: 15px; border-radius: 10px; margin-bottom: 12px; }
+        input, button { width: 100%; padding: 12px; margin: 6px 0; border-radius: 6px; border: none; box-sizing: border-box; font-size: 15px; }
+        button { background: #10b981; color: white; font-weight: bold; cursor: pointer; }
+        .stat { display: inline-block; width: 48%; background: #334155; padding: 10px; border-radius: 8px; text-align: center; box-sizing: border-box; }
+    </style>
+</head>
+<body>
+    <h2>👑 Admin Dashboard (Mmiliki)</h2>
+    <div id="loginAdmin" class="card">
+        <input type="password" id="adminPass" placeholder="Weka Nenosiri la Admin (admin2026)">
+        <button onclick="ingiaAdmin()">Fungua Dashibodi</button>
+    </div>
+
+    <div id="dashAdmin" style="display:none;">
+        <div class="card">
+            <div class="stat"><h3 id="totalMaduka" style="margin:0;">0</h3><small>Maduka Yaliyojiunga</small></div>
+            <div class="stat"><h3 id="totalMauzo" style="margin:0;">0</h3><small>Miamala Yote</small></div>
+            <button onclick="pakiaMaduka()" style="margin-top:10px; background:#3b82f6;">🔄 Onyesha Upya (Refresh)</button>
+        </div>
+        <h3>📋 Orodha ya Wateja Wako:</h3>
+        <div id="listMaduka"></div>
+    </div>
+
+<script>
+    const SUPABASE_URL = "https://supabase.co";
+    const SUPABASE_KEY = "sb_publishable_kvx-q0eqVOg9Zqz75NgAmg_4-khqtFc";
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    function ingiaAdmin() {
+        if (document.getElementById("adminPass").value === "admin2026") {
+            document.getElementById("loginAdmin").style.display = "none";
+            document.getElementById("dashAdmin").style.display = "block";
+            pakiaMaduka();
+        } else {
+            alert("❌ Nenosiri si sahihi!");
+        }
+    }
+
+    async function pakiaMaduka() {
+        const { data, error } = await sb.from("maduka").select("*");
+        if (error) return alert("Hitilafu: " + error.message);
+
+        document.getElementById("totalMaduka").innerText = data.length;
+        let miamala = 0;
+        let html = "";
+
+        data.forEach(d => {
+            let mauzo = d.data?.mauzo || [];
+            let stoku = Object.keys(d.data?.stoku || {}).length;
+            miamala += mauzo.length;
+            let jumlaPesa = mauzo.reduce((a, b) => a + b.jumla, 0);
+
+            html += `
+            <div class="card">
+                <strong style="font-size:16px; color:#34d399;">🏪 ${d.jina_duka}</strong><br>
+                <span>📞 Simu: <b>${d.simu}</b> | 🔑 PIN: ${d.pin}</span><br>
+                <span>📦 Bidhaa: ${stoku} | 💰 Mauzo: TSh ${jumlaPesa.toLocaleString()}</span>
+            </div>`;
+        });
+
+        document.getElementById("totalMauzo").innerText = miamala;
+        document.getElementById("listMaduka").innerHTML = html || "<p>Bado hakuna duka lililojiunga.</p>";
+    }
+</script>
+</body>
+</html>
