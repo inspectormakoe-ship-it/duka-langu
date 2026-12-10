@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Duka Langu PRO (Offline & Cloud)</title>
+    <script src="https://jsdelivr.net"></script>
+    <style>
+        body { font-family: sans-serif; background: #f4f7f6; margin: 0; padding: 15px; }
+        .card { background: white; padding: 15px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); margin-bottom: 15px; }
+        input, select, button { width: 100%; padding: 10px; margin: 6px 0; border-radius: 6px; border: 1px solid #ccc; box-sizing: border-box; font-size: 15px; }
+        button { background: #0f766e; color: white; font-weight: bold; border: none; cursor: pointer; }
+        .status { padding: 8px; border-radius: 5px; font-size: 13px; text-align: center; margin-bottom: 10px; font-weight: bold; }
+        .online { background: #d1fae5; color: #065f46; }
+        .offline { background: #fef3c7; color: #92400e; }
+        .tabs { display: flex; gap: 5px; margin-bottom: 10px; }
+        .tabs button { background: #e2e8f0; color: #1e293b; font-size: 13px; padding: 8px; }
+        .tabs button.active { background: #0f766e; color: white; }
+    </style>
+</head>
+<body>
+
+    <div id="netStatus" class="status offline">Inakagua intaneti...</div>
+
+    <!-- UKURASA WA KUINGIA / KUJISAJILI -->
+    <div id="authBox" class="card">
+        <h2>🏪 Duka Langu PRO</h2>
+        <p style="font-size:13px; color:#555;">Inafanya kazi BILA BANDO. Taarifa hujituma zenyewe ukiwasha data.</p>
+        <input type="text" id="jinaDuka" placeholder="Jina la Duka (Kama unajisajili)">
+        <input type="tel" id="simu" placeholder="Namba ya Simu (mfano: 0712345678)">
+        <input type="password" id="pin" placeholder="Nenosiri (PIN)">
+        <button onclick="ingiaAuSajili()">Ingia / Sajili Duka</button>
+    </div>
+
+    <!-- UKURASA WA DUKA (OFFLINE-FIRST) -->
+    <div id="appBox" style="display:none;">
+        <div class="card" style="display:flex; justify-content:space-between; align-items:center;">
+            <div>
+                <strong id="headerDuka">Duka</strong><br>
+                <small id="syncInfo" style="color:#0f766e;">Zimehifadhiwa kwenye simu ✓</small>
+            </div>
+            <button onclick="toka()" style="width:auto; background:#dc2626; padding:6px 12px;">Toka</button>
+        </div>
+
+        <div class="tabs">
+            <button class="active" onclick="onyeshaTab('mauzo', this)">🛒 Mauzo</button>
+            <button onclick="onyeshaTab('stoku', this)">📦 Stoku</button>
+            <button onclick="onyeshaTab('hesabu', this)">📊 Hesabu</button>
+        </div>
+
+        <!-- TAB 1: MAUZO -->
+        <div id="tab-mauzo" class="card">
+            <h3>Rekodi Mauzo</h3>
+            <select id="chaguaBidhaa"></select>
+            <input type="number" id="kiasiMauzo" placeholder="Kiasi (mfano: 0.5, 1, 2)" step="0.25">
+            <select id="haliMalipo">
+                <option value="Taslimu">Taslimu</option>
+                <option value="Mkopo">Mkopo</option>
+            </select>
+            <input type="text" id="jinaMteja" placeholder="Jina la Mteja (Kama ni Mkopo)">
+            <button onclick="rekodiMauzo()">✅ Hifadhi Mauzo (Bila Bando)</button>
+        </div>
+
+        <!-- TAB 2: STOKU -->
+        <div id="tab-stoku" class="card" style="display:none;">
+            <h3>Ongeza Stoku Dukani</h3>
+            <input type="text" id="bidhaaMpya" placeholder="Jina la Bidhaa">
+            <select id="kipimoMpya">
+                <option>Kilo</option><option>Lita</option><option>Vipande</option><option>Pakti</option>
+                <option>Viroba</option><option>Katoni</option><option>Dozeni</option><option>Debe</option>
+            </select>
+            <input type="number" id="idadiMpya" placeholder="Idadi iliyopo">
+            <input type="number" id="beiKuuza" placeholder="Bei ya Kuuza (TSh)">
+            <button onclick="ongezaStoku()">💾 Hifadhi Bidhaa</button>
+            <hr>
+            <div id="orodhaStoku"></div>
+        </div>
+
+        <!-- TAB 3: HESABU -->
+        <div id="tab-hesabu" class="card" style="display:none;">
+            <h3>Muhtasari wa Leo</h3>
+            <p>Mauzo ya Taslimu: <strong id="jumlaTaslimu">TSh 0</strong></p>
+            <p>Mauzo ya Mkopo: <strong id="jumlaMkopo">TSh 0</strong></p>
+            <button onclick="syncNaCloud()" style="background:#2563eb;">☁️ Tuma Taarifa Mtandaoni Sasa (Sync)</button>
+        </div>
+    </div>
+
+<script>
+    // WEKA TAARIFA ZAKO ZA SUPABASE HAPA BAADAYE
+    const SUPABASE_URL = "WEKA_PROJECT_URL_YAKO_HAPA";
+    const SUPABASE_KEY = "WEKA_ANON_PUBLIC_KEY_YAKO_HAPA";
+    let sb = null;
+    if (SUPABASE_URL.startsWith("http")) {
+        sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    }
+
+    let mtumiaji = JSON.parse(localStorage.getItem("duka_user") || "null");
+    let dataDuka = JSON.parse(localStorage.getItem("duka_data") || '{"stoku":{},"mauzo":[]}');
+
+    function sasishaHaliYaIntaneti() {
+        const el = document.getElementById("netStatus");
+        if (navigator.onLine) {
+            el.className = "status online";
+            el.innerText = "🟢 Kuna Intaneti: Taarifa zinajisawazisha (Auto-Sync)";
+            syncNaCloud();
+        } else {
+            el.className = "status offline";
+            el.innerText = "🟠 Hakuna Bando (Offline): Taarifa zinahifadhiwa kwenye simu";
+        }
+    }
+    window.addEventListener("online", sasishaHaliYaIntaneti);
+    window.addEventListener("offline", sasishaHaliYaIntaneti);
+
+    function ingiaAuSajili() {
+        const jina = document.getElementById("jinaDuka").value || "Duka Langu";
+        const simu = document.getElementById("simu").value;
+        const pin = document.getElementById("pin").value;
+        if (!simu || !pin) return alert("Weka namba ya simu na PIN!");
+        mtumiaji = { jina_duka: jina, simu: simu, pin: pin };
+        localStorage.setItem("duka_user", JSON.stringify(mtumiaji));
+        funguaApp();
+    }
+
+    function funguaApp() {
+        if (!mtumiaji) return;
+        document.getElementById("authBox").style.display = "none";
+        document.getElementById("appBox").style.display = "block";
+        document.getElementById("headerDuka").innerText = "🏪 " + mtumiaji.jina_duka;
+        sasishaMuonekano();
+        sasishaHaliYaIntaneti();
+    }
+
+    function onyeshaTab(tab, btn) {
+        ["mauzo", "stoku", "hesabu"].forEach(t => document.getElementById("tab-" + t).style.display = "none");
+        document.getElementById("tab-" + tab).style.display = "block";
+        document.querySelectorAll(".tabs button").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+    }
+
+    function ongezaStoku() {
+        const b = document.getElementById("bidhaaMpya").value;
+        const kip = document.getElementById("kipimoMpya").value;
+        const idadi = parseFloat(document.getElementById("idadiMpya").value);
+        const bei = parseFloat(document.getElementById("beiKuuza").value);
+        if (!b || !idadi || !bei) return alert("Jaza taarifa zote!");
+        dataDuka.stoku[b] = { kipimo: kip, idadi: idadi, bei: bei };
+        hifadhiNdani();
+        alert("Bidhaa imehifadhiwa bila bando!");
+    }
+
+    function rekodiMauzo() {
+        const b = document.getElementById("chaguaBidhaa").value;
+        const kiasi = parseFloat(document.getElementById("kiasiMauzo").value);
+        const hali = document.getElementById("haliMalipo").value;
+        const mteja = document.getElementById("jinaMteja").value || "Mteja";
+        if (!b || !kiasi) return alert("Chagua bidhaa na kiasi!");
+        if (kiasi > dataDuka.stoku[b].idadi) return alert("Stoku haitoshi!");
+
+        const jumla = kiasi * dataDuka.stoku[b].bei;
+        dataDuka.stoku[b].idadi -= kiasi;
+        dataDuka.mauzo.push({ bidhaa: b, kiasi: kiasi, jumla: jumla, hali: hali, mteja: mteja, tarehe: new Date().toISOString() });
+        hifadhiNdani();
+        alert("Mauzo yamerekodiwa: TSh " + jumla);
+    }
+
+    function hifadhiNdani() {
+        localStorage.setItem("duka_data", JSON.stringify(dataDuka));
+        sasishaMuonekano();
+        if (navigator.onLine) syncNaCloud();
+    }
+
+    function sasishaMuonekano() {
+        const sel = document.getElementById("chaguaBidhaa");
+        const orodha = document.getElementById("orodhaStoku");
+        sel.innerHTML = "";
+        orodha.innerHTML = "";
+        for (let b in dataDuka.stoku) {
+            let item = dataDuka.stoku[b];
+            sel.innerHTML += `<option value="${b}">${b} (TSh ${item.bei}/${item.kipimo})</option>`;
+            orodha.innerHTML += `<p>• <b>${b}</b>: ${item.idadi} ${item.kipimo} @ TSh ${item.bei}</p>`;
+        }
+        let tas = dataDuka.mauzo.filter(m => m.hali === "Taslimu").reduce((a, b) => a + b.jumla, 0);
+        let mko = dataDuka.mauzo.filter(m => m.hali === "Mkopo").reduce((a, b) => a + b.jumla, 0);
+        document.getElementById("jumlaTaslimu").innerText = "TSh " + tas;
+        document.getElementById("jumlaMkopo").innerText = "TSh " + mko;
+    }
+
+    async function syncNaCloud() {
+        if (!sb || !mtumiaji || !navigator.onLine) return;
+        document.getElementById("syncInfo").innerText = "Inatuma taarifa mtandaoni...";
+        const { error } = await sb.from("maduka").upsert({
+            simu: mtumiaji.simu,
+            jina_duka: mtumiaji.jina_duka,
+            pin: mtumiaji.pin,
+            data: dataDuka
+        });
+        if (!error) {
+            document.getElementById("syncInfo").innerText = "☁️ Imehifadhiwa Mtandaoni (Synced) ✓";
+        }
+    }
+
+    function toka() {
+        localStorage.removeItem("duka_user");
+        location.reload();
+    }
+
+    if (mtumiaji) funguaApp();
+</script>
+</body>
+      </html>
+                                                                
