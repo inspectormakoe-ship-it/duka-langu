@@ -3,77 +3,63 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Dashboard - Duka Langu PRO</title>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <title>Admin - Duka Langu PRO</title>
     <style>
-        body { font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 15px; }
-        .card { background: #1e293b; padding: 15px; border-radius: 10px; margin-bottom: 12px; }
-        input, button { width: 100%; padding: 12px; margin: 6px 0; border-radius: 6px; border: none; box-sizing: border-box; font-size: 15px; }
-        button { background: #10b981; color: #fff; font-weight: bold; cursor: pointer; }
-        .grid { display: flex; gap: 10px; }
-        .stat { flex: 1; background: #334155; padding: 12px; border-radius: 8px; text-align: center; }
+        body { font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; padding: 16px; max-width: 480px; margin: 0 auto; }
+        .card { background: #1e293b; padding: 18px; border-radius: 14px; border: 1px solid #334155; margin-top: 20px; }
+        input, select, button { width: 100%; padding: 12px; margin: 8px 0; border-radius: 8px; border: 1px solid #475569; box-sizing: border-box; font-size: 16px; }
+        input, select { background: #0f172a; color: #fff; }
+        button { background: #0d9488; color: #fff; font-weight: bold; border: none; cursor: pointer; }
+        .result { background: #064e3b; border: 1px solid #10b981; padding: 14px; border-radius: 10px; text-align: center; margin-top: 14px; display: none; }
+        .code-text { font-size: 26px; font-weight: bold; letter-spacing: 2px; color: #6ee7b7; display: block; margin: 6px 0; }
     </style>
 </head>
 <body>
-    <h2>👑 Admin Dashboard (Mmiliki)</h2>
-    <div id="loginBox" class="card">
-        <input type="password" id="passAdmin" placeholder="Weka Nenosiri la Admin">
-        <button onclick="funguaDash()">Fungua Dashibodi</button>
-    </div>
+    <h2 style="text-align:center; margin-bottom:4px;">🔐 Admin - Duka Langu PRO</h2>
+    <p style="text-align:center; color:#94a3b8; font-size:13px; margin-top:0;">Kikokotoo cha Kodi za Kufungulia Wateja</p>
 
-    <div id="dashBox" style="display:none;">
-        <div class="card">
-            <div class="grid">
-                <div class="stat"><h3 id="numMaduka" style="margin:0;">0</h3><small>Maduka Yaliyojiunga</small></div>
-                <div class="stat"><h3 id="numMiamala" style="margin:0;">0</h3><small>Miamala Yote</small></div>
-            </div>
-            <button onclick="letaWateja()" style="margin-top:10px; background:#3b82f6;">🔄 Onyesha Upya (Refresh)</button>
+    <div class="card">
+        <label>Ingiza Shop ID ya Mteja (Tarakimu 4):</label>
+        <input type="number" id="clientShopId" placeholder="Mfano: 4821">
+
+        <label>Chagua Kifurushi Alicholipia:</label>
+        <select id="planSelect">
+            <option value="30">Mwezi 1 (Siku 30) - TZS 10,000</option>
+            <option value="365">Mwaka 1 (Siku 365) - TZS 100,000</option>
+        </select>
+
+        <button onclick="tengenezaKodi()">🔑 Tengeneza Kodi ya Mteja</button>
+
+        <div id="resultBox" class="result">
+            <small>Kodi ya Kumpatia Mteja:</small>
+            <span id="generatedCode" class="code-text">0000-30</span>
+            <button style="background:#16a34a; font-size:14px;" onclick="kopiKodi()">📋 Kopi Kodi</button>
         </div>
-        <h3>📋 Orodha ya Wateja Wako:</h3>
-        <div id="watejaList"></div>
     </div>
 
 <script>
-    const SB_URL = "https://vcvpvlhfuxgjoehncxmm.supabase.co";
-    const SB_KEY = "sb_publishable_kvx-q0eqVOg9Zqz75NgAmg_4-khqtFc";
-    const db = window.supabase.createClient(SB_URL, SB_KEY);
+    const SECRET_MULTIPLIER = 7; // Lazima ifanane na ile iliyoko kwenye index.html
 
-    const ADMIN_SECRET = "admin2026";
+    function tengenezaKodi() {
+        const id = Number(document.getElementById('clientShopId').value);
+        const plan = document.getElementById('planSelect').value;
+        if (!id || id < 1000) return alert('Weka Shop ID sahihi ya tarakimu 4.');
 
-    function funguaDash() {
-        if (document.getElementById("passAdmin").value === ADMIN_SECRET) {
-            document.getElementById("loginBox").style.display = "none";
-            document.getElementById("dashBox").style.display = "block";
-            letaWateja();
+        let code = "";
+        if (plan === "30") {
+            code = String((id * SECRET_MULTIPLIER) + 1234) + "-30";
         } else {
-            alert("Nenosiri si sahihi!");
+            code = String((id * SECRET_MULTIPLIER) + 9999) + "-365";
         }
+
+        document.getElementById('generatedCode').textContent = code;
+        document.getElementById('resultBox').style.display = 'block';
     }
 
-    async function letaWateja() {
-        const { data, error } = await db.from("maduka").select("*");
-        if (error) return alert("Hitilafu: " + error.message);
-
-        document.getElementById("numMaduka").innerText = data.length;
-        let jumlaMiamala = 0;
-        let html = "";
-
-        data.forEach(d => {
-            let mauzo = d.data?.mauzo || [];
-            let bidhaa = Object.keys(d.data?.stoku || {}).length;
-            jumlaMiamala += mauzo.length;
-            let pesa = mauzo.reduce((a, b) => a + (b.jumla || 0), 0);
-
-            html += `
-            <div class="card">
-                <strong style="font-size:16px; color:#34d399;">🏪 ${d.jina_duka}</strong><br>
-                <span>📞 Simu: <b>${d.simu}</b> | 🔑 PIN: ${d.pin}</span><br>
-                <span>📦 Bidhaa: ${bidhaa} | 💰 Mauzo ya Leo: TSh ${pesa.toLocaleString()}</span>
-            </div>`;
-        });
-
-        document.getElementById("numMiamala").innerText = jumlaMiamala;
-        document.getElementById("watejaList").innerHTML = html || "<p>Bado hakuna duka lililojiunga.</p>";
+    function kopiKodi() {
+        const text = document.getElementById('generatedCode').textContent;
+        navigator.clipboard.writeText(text);
+        alert('Imekopiwa: ' + text);
     }
 </script>
 </body>
