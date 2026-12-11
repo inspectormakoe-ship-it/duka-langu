@@ -4,56 +4,195 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin - Duka Langu PRO</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <style>
-        body { font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; padding: 16px; max-width: 480px; margin: 0 auto; }
-        .card { background: #1e293b; padding: 18px; border-radius: 14px; border: 1px solid #334155; margin-top: 20px; }
-        input, select, button { width: 100%; padding: 12px; margin: 8px 0; border-radius: 8px; border: 1px solid #475569; box-sizing: border-box; font-size: 16px; }
+        body { font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; padding: 16px; max-width: 540px; margin: 0 auto; padding-bottom: 50px; }
+        .card { background: #1e293b; padding: 18px; border-radius: 14px; border: 1px solid #334155; margin-top: 16px; }
+        input, select, button { width: 100%; padding: 12px; margin: 8px 0; border-radius: 8px; border: 1px solid #475569; box-sizing: border-box; font-size: 15px; }
         input, select { background: #0f172a; color: #fff; }
         button { background: #0d9488; color: #fff; font-weight: bold; border: none; cursor: pointer; }
+        button:active { transform: scale(0.98); }
         .result { background: #064e3b; border: 1px solid #10b981; padding: 14px; border-radius: 10px; text-align: center; margin-top: 14px; display: none; }
         .code-text { font-size: 26px; font-weight: bold; letter-spacing: 2px; color: #6ee7b7; display: block; margin: 6px 0; }
+        .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+        .stat-box { background: #1e293b; border: 1px solid #334155; padding: 14px; border-radius: 12px; text-align: center; }
+        .stat-box small { color: #94a3b8; display: block; font-size: 12px; margin-bottom: 4px; }
+        .stat-box strong { font-size: 20px; color: #38bdf8; }
+        .list-item { background: #0f172a; padding: 10px 12px; border-radius: 8px; border: 1px solid #334155; margin-bottom: 8px; font-size: 13px; display: flex; justify-content: space-between; align-items: center; }
+        .badge { background: #0d9488; color: #fff; padding: 2px 8px; border-radius: 12px; font-size: 11px; }
+        .hidden { display: none !important; }
     </style>
 </head>
 <body>
-    <h2 style="text-align:center; margin-bottom:4px;">🔐 Admin - Duka Langu PRO</h2>
-    <p style="text-align:center; color:#94a3b8; font-size:13px; margin-top:0;">Kikokotoo cha Kodi za Kufungulia Wateja</p>
 
-    <div class="card">
-        <label>Ingiza Shop ID ya Mteja (Tarakimu 4):</label>
-        <input type="number" id="clientShopId" placeholder="Mfano: 4821">
+    <div id="adminLock" class="card" style="text-align:center; margin-top:50px;">
+        <h2 style="margin-top:0;">🔐 Ingia Dashibodi ya Admin</h2>
+        <p style="color:#94a3b8; font-size:13px;">Weka Namba ya Siri (PIN) ya Msimamizi kuendelea</p>
+        <input type="password" id="adminPinInput" placeholder="Weka PIN yako (2026)" style="text-align:center; letter-spacing:4px;">
+        <button onclick="funguaAdmin()">🔓 Fungua Dashibodi</button>
+    </div>
 
-        <label>Chagua Kifurushi Alicholipia:</label>
-        <select id="planSelect">
-            <option value="30">Mwezi 1 (Siku 30) - TZS 10,000</option>
-            <option value="365">Mwaka 1 (Siku 365) - TZS 100,000</option>
-        </select>
+    <div id="adminDashboard" class="hidden">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div>
+                <h2 style="margin:0;">📊 Admin - Duka Langu</h2>
+                <p style="color:#94a3b8; font-size:12px; margin:2px 0 0;">Usimamizi wa Maduka, Malipo na Kodi</p>
+            </div>
+            <button onclick="pakiaTaarifa()" style="width:auto; padding:8px 12px; font-size:12px; background:#334155;">🔄 Onyesha Upya</button>
+        </div>
 
-        <button onclick="tengenezaKodi()">🔑 Tengeneza Kodi ya Mteja</button>
+        <div class="stats-grid">
+            <div class="stat-box">
+                <small>🏪 Jumla ya Maduka</small>
+                <strong id="totalShops">0</strong>
+            </div>
+            <div class="stat-box">
+                <small>💰 Jumla ya Kipato</small>
+                <strong id="totalRevenue" style="color:#4ade80;">TZS 0</strong>
+            </div>
+        </div>
 
-        <div id="resultBox" class="result">
-            <small>Kodi ya Kumpatia Mteja:</small>
-            <span id="generatedCode" class="code-text">0000-30</span>
-            <button style="background:#16a34a; font-size:14px;" onclick="kopiKodi()">📋 Kopi Kodi</button>
+        <div class="card">
+            <h3 style="margin-top:0; font-size:16px;">🔑 Tengeneza Kodi & Hifadhi Malipo</h3>
+            <label style="font-size:13px; color:#cbd5e1;">Ingiza Shop ID ya Mteja (Tarakimu 4):</label>
+            <input type="number" id="clientShopId" placeholder="Mfano: 4821">
+
+            <label style="font-size:13px; color:#cbd5e1;">Jina la Duka (Hiari - kwa kumbukumbu):</label>
+            <input type="text" id="clientShopName" placeholder="Mfano: Kwa Mama Juma">
+
+            <label style="font-size:13px; color:#cbd5e1;">Chagua Kifurushi Alicholipia:</label>
+            <select id="planSelect">
+                <option value="30">Mwezi 1 (Siku 30) - TZS 10,000</option>
+                <option value="365">Mwaka 1 (Siku 365) - TZS 100,000</option>
+            </select>
+
+            <button id="genBtn" onclick="tengenezaKodi()">🔑 Tengeneza Kodi & Rekodi Malipo</button>
+
+            <div id="resultBox" class="result">
+                <small>Kodi ya Kumpatia Mteja:</small>
+                <span id="generatedCode" class="code-text">0000-30</span>
+                <button style="background:#16a34a; font-size:14px;" onclick="kopiKodi()">📋 Kopi Kodi</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3 style="margin-top:0; font-size:16px;">🏪 Maduka Yaliyosajiliwa (<span id="shopCountBadge">0</span>)</h3>
+            <div id="shopsList"><p style="color:#94a3b8; font-size:13px;">Inapakia maduka...</p></div>
+        </div>
+
+        <div class="card">
+            <h3 style="margin-top:0; font-size:16px;">🧾 Malipo ya Hivi Karibuni</h3>
+            <div id="paymentsList"><p style="color:#94a3b8; font-size:13px;">Inapakia malipo...</p></div>
         </div>
     </div>
 
 <script>
-    const SECRET_MULTIPLIER = 7; // Lazima ifanane na ile iliyoko kwenye index.html
+    const SUPABASE_URL = "https://vcvpvlhfuxgjoehncxmm.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_kvx-q0eqVOg9Zqz75NgAmg_4-khqtFc";
+    const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-    function tengenezaKodi() {
+    const ADMIN_PIN = "2026";
+    const SECRET_MULTIPLIER = 7;
+
+    function funguaAdmin() {
+        const pin = document.getElementById('adminPinInput').value;
+        if (pin === ADMIN_PIN) {
+            document.getElementById('adminLock').classList.add('hidden');
+            document.getElementById('adminDashboard').classList.remove('hidden');
+            pakiaTaarifa();
+        } else {
+            alert('PIN ya Admin si sahihi!');
+        }
+    }
+
+    async function pakiaTaarifa() {
+        const { data: maduka } = await supabaseClient.from('maduka').select('*');
+        const shopsDiv = document.getElementById('shopsList');
+        if (maduka) {
+            document.getElementById('totalShops').textContent = maduka.length;
+            document.getElementById('shopCountBadge').textContent = maduka.length;
+            if (maduka.length === 0) {
+                shopsDiv.innerHTML = '<p style="color:#94a3b8; font-size:13px;">Hakuna duka lililosajiliwa bado.</p>';
+            } else {
+                shopsDiv.innerHTML = maduka.map(m => {
+                    const shopId = m.data?.shop?.id || '----';
+                    return `
+                        <div class="list-item">
+                            <div>
+                                <strong>${m.jina_duka || 'Duka Bila Jina'}</strong><br>
+                                <small style="color:#94a3b8;">📞 ${m.simu || 'Haina namba'} | ID: <b>${shopId}</b></small>
+                            </div>
+                            <span class="badge">Active</span>
+                        </div>`;
+                }).join('');
+            }
+        }
+
+        const { data: malipo } = await supabaseClient
+            .from('malipo')
+            .select('*')
+            .order('tarehe_malipo', { ascending: false });
+
+        const payDiv = document.getElementById('paymentsList');
+        if (malipo) {
+            const jumlaKipato = malipo.reduce((sum, item) => sum + Number(item.kiasi || 0), 0);
+            document.getElementById('totalRevenue').textContent = 'TZS ' + jumlaKipato.toLocaleString();
+
+            if (malipo.length === 0) {
+                payDiv.innerHTML = '<p style="color:#94a3b8; font-size:13px;">Hakuna rekodi ya malipo bado.</p>';
+            } else {
+                payDiv.innerHTML = malipo.slice(0, 10).map(p => `
+                    <div class="list-item">
+                        <div>
+                            <strong>ID: ${p.shop_id}</strong> ${p.jina_duka ? '(' + p.jina_duka + ')' : ''}<br>
+                            <small style="color:#94a3b8;">${p.kifurushi} | Kodi: <b>${p.kodi_ya_ufunguzi}</b></small>
+                        </div>
+                        <strong style="color:#4ade80;">+TZS ${Number(p.kiasi).toLocaleString()}</strong>
+                    </div>
+                `).join('');
+            }
+        }
+    }
+
+    async function tengenezaKodi() {
         const id = Number(document.getElementById('clientShopId').value);
+        const shopName = document.getElementById('clientShopName').value.trim();
         const plan = document.getElementById('planSelect').value;
         if (!id || id < 1000) return alert('Weka Shop ID sahihi ya tarakimu 4.');
 
         let code = "";
+        let kiasi = 0;
+        let kifurushiLabel = "";
+
         if (plan === "30") {
             code = String((id * SECRET_MULTIPLIER) + 1234) + "-30";
+            kiasi = 10000;
+            kifurushiLabel = "Mwezi 1 (Siku 30)";
         } else {
             code = String((id * SECRET_MULTIPLIER) + 9999) + "-365";
+            kiasi = 100000;
+            kifurushiLabel = "Mwaka 1 (Siku 365)";
         }
 
         document.getElementById('generatedCode').textContent = code;
         document.getElementById('resultBox').style.display = 'block';
+
+        const btn = document.getElementById('genBtn');
+        btn.textContent = 'Inahifadhi malipo...';
+        btn.disabled = true;
+
+        const { error } = await supabaseClient.from('malipo').insert([{
+            shop_id: String(id),
+            jina_duka: shopName || null,
+            kifurushi: kifurushiLabel,
+            kiasi: kiasi,
+            kodi_ya_ufunguzi: code
+        }]);
+
+        btn.textContent = '🔑 Tengeneza Kodi & Rekodi Malipo';
+        btn.disabled = false;
+
+        if (!error) pakiaTaarifa();
     }
 
     function kopiKodi() {
