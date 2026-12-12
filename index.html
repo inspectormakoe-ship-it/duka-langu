@@ -3,567 +3,418 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Duka Langu PRO - Mfumo wa Mauzo</title>
+  <title>Duka Langu PRO</title>
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#2563eb" />
-  <link rel="apple-touch-icon" href="https://flaticon.com" />
   <script src="https://tailwindcss.com"></script>
   <script src="https://jsdelivr.net"></script>
   <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { font-family: system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
     .tab-active { border-bottom: 3px solid #2563eb; color: #2563eb; font-weight: 700; }
-    .hide-scroll::-webkit-scrollbar { display: none; }
   </style>
 </head>
 <body class="bg-slate-100 text-slate-800 pb-24">
 
+  <!-- Skrini ya Kuingia / Kurudisha ID -->
+  <div id="loginScreen" class="hidden fixed inset-0 bg-slate-900 z-50 flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md rounded-2xl p-6 space-y-4">
+      <h2 class="text-xl font-bold text-center">🏪 Karibu Duka Langu PRO</h2>
+      <p class="text-xs text-slate-500 text-center">Ingiza namba yako ya simu kuanza au kurudisha ID yako ya zamani</p>
+      <input type="tel" id="regPhone" placeholder="Namba ya Simu (mf. 0712345678)" class="w-full p-3 border rounded-xl text-sm" />
+      <input type="text" id="regShopName" placeholder="Jina la Duka Lako" class="w-full p-3 border rounded-xl text-sm" />
+      <button id="loginBtn" onclick="ingiaDuka()" class="w-full bg-blue-600 text-white font-bold py-3 rounded-xl">🚀 Endelea</button>
+    </div>
+  </div>
+
   <!-- Header -->
-  <header class="bg-blue-600 text-white p-4 shadow-md sticky top-0 z-30">
+  <header class="bg-blue-600 text-white p-3.5 shadow sticky top-0 z-30">
     <div class="max-w-xl mx-auto flex justify-between items-center">
       <div>
-        <h1 class="text-lg font-bold tracking-tight" id="shopTitle">Duka Langu PRO</h1>
-        <p class="text-xs text-blue-100" id="statusBadge">Inafanya kazi (Offline/Online)</p>
+        <div class="flex items-center gap-2">
+          <h1 class="font-bold text-base" id="shopTitle">Duka Langu PRO</h1>
+          <span class="bg-blue-800 text-[11px] px-2 py-0.5 rounded-full" id="headerShopId">ID: ----</span>
+        </div>
+        <p class="text-[11px] text-blue-100" id="statusBadge">Offline / Online Tayari</p>
       </div>
-      <div class="flex gap-2">
-        <button id="installBtn" class="hidden bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold px-3 py-1.5 rounded-full shadow">
-          + Weka App
-        </button>
-        <button onclick="openSettings()" class="bg-blue-700 hover:bg-blue-800 p-2 rounded-full text-xs">
-          ⚙️ Mipangilio
-        </button>
+      <div class="flex gap-1.5">
+        <button onclick="wekaApp()" class="bg-emerald-500 text-white text-[11px] font-bold px-2.5 py-1.5 rounded-full">📲 Weka App</button>
+        <button onclick="alikaRafiki()" class="bg-indigo-500 text-white text-[11px] font-bold px-2.5 py-1.5 rounded-full">🎁 Alika</button>
+        <button onclick="document.getElementById('licenseModal').classList.remove('hidden')" class="bg-amber-500 text-white text-[11px] font-bold px-2.5 py-1.5 rounded-full">🔑</button>
       </div>
     </div>
   </header>
 
-  <!-- Navigation Tabs -->
-  <nav class="bg-white border-b sticky top-[64px] z-20 shadow-sm">
-    <div class="max-w-xl mx-auto flex overflow-x-auto hide-scroll text-sm text-slate-600">
-      <button onclick="switchTab('mauzo')" id="tab-mauzo" class="flex-1 py-3 px-3 text-center whitespace-nowrap tab-active">🛒 Mauzo</button>
-      <button onclick="switchTab('stoku')" id="tab-stoku" class="flex-1 py-3 px-3 text-center whitespace-nowrap">📦 Stoku</button>
-      <button onclick="switchTab('matumizi')" id="tab-matumizi" class="flex-1 py-3 px-3 text-center whitespace-nowrap">💸 Matumizi</button>
-      <button onclick="switchTab('ripoti')" id="tab-ripoti" class="flex-1 py-3 px-3 text-center whitespace-nowrap">📊 Ripoti</button>
-    </div>
+  <!-- Tabs -->
+  <nav class="bg-white border-b sticky top-[62px] z-20 flex text-xs text-slate-600 max-w-xl mx-auto">
+    <button onclick="switchTab('mauzo')" id="tab-mauzo" class="flex-1 py-3 tab-active">🛒 Mauzo</button>
+    <button onclick="switchTab('stoku')" id="tab-stoku" class="flex-1 py-3">📦 Stoku</button>
+    <button onclick="switchTab('matumizi')" id="tab-matumizi" class="flex-1 py-3">💸 Matumizi</button>
+    <button onclick="switchTab('ripoti')" id="tab-ripoti" class="flex-1 py-3">📊 Ripoti</button>
   </nav>
 
   <main class="max-w-xl mx-auto p-4 space-y-4">
-
-    <!-- TAB 1: MAUZO (POS) -->
+    <!-- MAUZO -->
     <section id="sec-mauzo" class="space-y-4">
-      <div class="bg-white p-4 rounded-xl shadow-sm space-y-3">
-        <div class="flex justify-between items-center">
-          <h2 class="font-bold text-slate-700">Rekodi Mauzo Mapya</h2>
-          <span class="text-xs bg-blue-50 text-blue-700 px-2 py-1 rounded font-medium" id="todayDate"></span>
-        </div>
-
-        <input type="text" id="searchProduct" oninput="renderSaleProducts()" placeholder="🔍 Tafuta bidhaa..." class="w-full p-2.5 border rounded-lg text-sm bg-slate-50 focus:outline-none focus:border-blue-500" />
-
-        <div id="saleProductList" class="grid grid-cols-2 gap-2 max-h-56 overflow-y-auto pt-1"></div>
+      <div class="bg-white p-4 rounded-xl shadow-sm space-y-2">
+        <input type="text" id="searchProduct" oninput="renderAll()" placeholder="🔍 Tafuta bidhaa..." class="w-full p-2.5 border rounded-lg text-sm bg-slate-50" />
+        <div id="saleProductList" class="grid grid-cols-2 gap-2 max-h-52 overflow-y-auto"></div>
       </div>
-
-      <!-- Kikapu (Cart) -->
       <div class="bg-white p-4 rounded-xl shadow-sm space-y-3">
-        <h3 class="font-bold text-slate-700 border-b pb-2 flex justify-between">
-          <span>🧾 Kikapu cha Mteja</span>
-          <button onclick="clearCart()" class="text-xs text-red-500 font-normal">Futa Kikapu</button>
-        </h3>
-        <div id="cartItems" class="space-y-2 text-sm text-slate-600">
-          <p class="text-center text-slate-400 py-2">Hakuna bidhaa kwenye kikapu</p>
+        <div class="flex justify-between font-bold text-sm border-b pb-2">
+          <span>🧾 Kikapu</span>
+          <button onclick="cart=[];renderAll()" class="text-xs text-red-500 font-normal">Futa</button>
         </div>
-
-        <div class="border-t pt-3 space-y-2">
-          <div class="flex justify-between font-bold text-base">
-            <span>Jumla Kuu:</span>
-            <span class="text-blue-600" id="cartTotal">TSh 0</span>
-          </div>
-          <input type="text" id="customerName" placeholder="Jina la Mteja (Hiari)" class="w-full p-2 border rounded-lg text-sm" />
-          <select id="paymentMethod" class="w-full p-2 border rounded-lg text-sm bg-white">
-            <option value="Taslimu (Cash)">💵 Taslimu (Cash)</option>
-            <option value="M-Pesa / Tigo Pesa / Airtel">📱 Simu (Mobile Money)</option>
-            <option value="Benki / Lipa Namba">🏦 Lipa Namba / Benki</option>
-            <option value="Mkopo (Deni)">📝 Mkopo (Deni)</option>
-          </select>
-          <button onclick="completeSale()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-xl shadow">
-            ✅ Kamilisha Mauzo
-          </button>
+        <div id="cartItems" class="space-y-2 text-xs"></div>
+        <div class="flex justify-between font-bold text-base border-t pt-2">
+          <span>Jumla:</span><span class="text-blue-600" id="cartTotal">TSh 0</span>
         </div>
+        <input type="text" id="customerName" placeholder="Jina la Mteja (Hiari)" class="w-full p-2 border rounded-lg text-sm" />
+        <select id="paymentMethod" class="w-full p-2 border rounded-lg text-sm bg-white">
+          <option value="Taslimu">💵 Taslimu (Cash)</option>
+          <option value="Simu">📱 M-Pesa / Tigo / Airtel</option>
+          <option value="Mkopo">📝 Mkopo (Deni)</option>
+        </select>
+        <button onclick="completeSale()" class="w-full bg-blue-600 text-white font-bold py-3 rounded-xl">✅ Kamilisha Mauzo</button>
       </div>
     </section>
 
-    <!-- TAB 2: STOKU (INVENTORY) -->
+    <!-- STOKU -->
     <section id="sec-stoku" class="hidden space-y-4">
-      <div class="bg-gradient-to-r from-slate-800 to-slate-700 text-white p-4 rounded-xl shadow-sm flex justify-between items-center">
-        <div>
-          <p class="text-xs text-slate-300">Thamani ya Mtaji wa Stoku</p>
-          <p class="text-xl font-bold" id="stockCapitalValue">TSh 0</p>
-        </div>
-        <div class="text-right">
-          <p class="text-xs text-slate-300">Aina za Bidhaa</p>
-          <p class="text-xl font-bold" id="totalProductCount">0</p>
-        </div>
+      <div class="bg-slate-800 text-white p-4 rounded-xl flex justify-between">
+        <div><p class="text-xs text-slate-300">Mtaji wa Stoku</p><p class="text-lg font-bold" id="stockCapital">TSh 0</p></div>
+        <div class="text-right"><p class="text-xs text-slate-300">Bidhaa</p><p class="text-lg font-bold" id="prodCount">0</p></div>
       </div>
-
-      <div class="bg-white p-4 rounded-xl shadow-sm space-y-3">
-        <h2 class="font-bold text-slate-700">➕ Ongeza / Sasisha Bidhaa</h2>
-        <input type="text" id="prodName" placeholder="Jina la Bidhaa (mf. Sukari 1kg)" class="w-full p-2.5 border rounded-lg text-sm" />
+      <div class="bg-white p-4 rounded-xl shadow-sm space-y-2">
+        <input type="text" id="prodName" placeholder="Jina la Bidhaa" class="w-full p-2.5 border rounded-lg text-sm" />
         <div class="grid grid-cols-2 gap-2">
-          <input type="number" id="prodBuy" placeholder="Bei ya Kununua (Mtaji)" class="w-full p-2.5 border rounded-lg text-sm" />
+          <input type="number" id="prodBuy" placeholder="Bei ya Kununua" class="w-full p-2.5 border rounded-lg text-sm" />
           <input type="number" id="prodSell" placeholder="Bei ya Kuuza" class="w-full p-2.5 border rounded-lg text-sm" />
         </div>
-        <input type="number" id="prodQty" placeholder="Idadi iliyopo (Stoku)" class="w-full p-2.5 border rounded-lg text-sm" />
-        <button onclick="addProduct()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 rounded-lg">
-          Hifadhi Bidhaa
-        </button>
+        <input type="number" id="prodQty" placeholder="Idadi (Stoku)" class="w-full p-2.5 border rounded-lg text-sm" />
+        <button onclick="addProduct()" class="w-full bg-emerald-600 text-white font-bold py-2.5 rounded-lg">➕ Hifadhi Bidhaa</button>
       </div>
-
-      <div class="bg-white p-4 rounded-xl shadow-sm space-y-2">
-        <h3 class="font-bold text-slate-700">Orodha ya Stoku</h3>
-        <div id="inventoryList" class="divide-y text-sm"></div>
-      </div>
+      <div class="bg-white p-4 rounded-xl shadow-sm divide-y text-sm" id="inventoryList"></div>
     </section>
 
-    <!-- TAB 3: MATUMIZI (EXPENSES) -->
+    <!-- MATUMIZI -->
     <section id="sec-matumizi" class="hidden space-y-4">
-      <div class="bg-white p-4 rounded-xl shadow-sm space-y-3">
-        <h2 class="font-bold text-slate-700">💸 Rekodi Matumizi ya Duka</h2>
-        <input type="text" id="expDesc" placeholder="Maelezo (mf. Chakula, Umeme, Usafiri)" class="w-full p-2.5 border rounded-lg text-sm" />
-        <input type="number" id="expAmount" placeholder="Kiasi (TSh)" class="w-full p-2.5 border rounded-lg text-sm" />
-        <button onclick="addExpense()" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-2.5 rounded-lg">
-          Hifadhi Matumizi
-        </button>
-      </div>
-
       <div class="bg-white p-4 rounded-xl shadow-sm space-y-2">
-        <h3 class="font-bold text-slate-700">Matumizi ya Hivi Karibuni</h3>
-        <div id="expenseList" class="divide-y text-sm"></div>
+        <input type="text" id="expDesc" placeholder="Maelezo ya Matumizi" class="w-full p-2.5 border rounded-lg text-sm" />
+        <input type="number" id="expAmount" placeholder="Kiasi (TSh)" class="w-full p-2.5 border rounded-lg text-sm" />
+        <button onclick="addExpense()" class="w-full bg-amber-600 text-white font-bold py-2.5 rounded-lg">💸 Hifadhi Matumizi</button>
       </div>
+      <div class="bg-white p-4 rounded-xl shadow-sm divide-y text-sm" id="expenseList"></div>
     </section>
 
-    <!-- TAB 4: RIPOTI & HESABU -->
+    <!-- RIPOTI -->
     <section id="sec-ripoti" class="hidden space-y-4">
       <div class="grid grid-cols-2 gap-3">
-        <div class="bg-white p-3.5 rounded-xl shadow-sm border-l-4 border-blue-600">
-          <p class="text-xs text-slate-500">Mauzo ya Leo</p>
-          <p class="text-lg font-bold text-slate-800" id="repSales">TSh 0</p>
-        </div>
-        <div class="bg-white p-3.5 rounded-xl shadow-sm border-l-4 border-emerald-500">
-          <p class="text-xs text-slate-500">Faida Ghafi (Leo)</p>
-          <p class="text-lg font-bold text-emerald-600" id="repGrossProfit">TSh 0</p>
-        </div>
-        <div class="bg-white p-3.5 rounded-xl shadow-sm border-l-4 border-amber-500">
-          <p class="text-xs text-slate-500">Matumizi (Leo)</p>
-          <p class="text-lg font-bold text-amber-600" id="repExpenses">TSh 0</p>
-        </div>
-        <div class="bg-white p-3.5 rounded-xl shadow-sm border-l-4 border-indigo-600">
-          <p class="text-xs text-slate-500">Faida Halisi (Net)</p>
-          <p class="text-lg font-bold text-indigo-700" id="repNetProfit">TSh 0</p>
-        </div>
+        <div class="bg-white p-3 rounded-xl border-l-4 border-blue-600"><p class="text-xs text-slate-500">Mauzo Leo</p><p class="font-bold" id="repSales">TSh 0</p></div>
+        <div class="bg-white p-3 rounded-xl border-l-4 border-emerald-500"><p class="text-xs text-slate-500">Faida Halisi</p><p class="font-bold text-emerald-600" id="repProfit">TSh 0</p></div>
+        <div class="bg-white p-3 rounded-xl border-l-4 border-amber-500"><p class="text-xs text-slate-500">Matumizi Leo</p><p class="font-bold text-amber-600" id="repExp">TSh 0</p></div>
+        <div class="bg-white p-3 rounded-xl border-l-4 border-indigo-600"><p class="text-xs text-slate-500">Droo (Cash)</p><p class="font-bold text-indigo-700" id="repDrawer">TSh 0</p></div>
       </div>
-
-      <div class="bg-blue-50 border border-blue-200 p-4 rounded-xl flex justify-between items-center">
-        <div>
-          <p class="text-xs text-blue-700 font-semibold">Salio la Droo (Taslimu ya Leo)</p>
-          <p class="text-xl font-bold text-blue-900" id="repDrawer">TSh 0</p>
-        </div>
-        <button onclick="closeDaySummary()" class="bg-blue-600 text-white text-xs font-bold px-3 py-2 rounded-lg shadow">
-          🔒 Funga Hesabu
-        </button>
-      </div>
-
-      <!-- Bidhaa 5 Zinazoongoza -->
+      <button onclick="fungaHesabu()" class="w-full bg-blue-600 text-white font-bold py-2.5 rounded-xl text-sm">🔒 Tuma Ripoti ya Kufunga Hesabu (WhatsApp)</button>
       <div class="bg-white p-4 rounded-xl shadow-sm space-y-2">
-        <h3 class="font-bold text-slate-700">🏆 Bidhaa 5 Zinazoongoza kwa Mauzo</h3>
-        <div id="topProductsList" class="divide-y text-sm"></div>
+        <h3 class="font-bold text-sm">🏆 Bidhaa 5 Zinazoongoza</h3>
+        <div id="topProductsList" class="divide-y text-xs"></div>
       </div>
-
-      <!-- Historia ya Mauzo & Risiti -->
       <div class="bg-white p-4 rounded-xl shadow-sm space-y-2">
-        <h3 class="font-bold text-slate-700">📜 Historia ya Mauzo (Risiti & Kufuta)</h3>
-        <div id="salesHistoryList" class="divide-y text-sm"></div>
+        <h3 class="font-bold text-sm">📜 Historia & Risiti za WhatsApp</h3>
+        <div id="salesHistoryList" class="divide-y text-xs"></div>
       </div>
     </section>
-
   </main>
 
-  <!-- Modal ya Mipangilio -->
-  <div id="settingsModal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
-    <div class="bg-white w-full max-w-md rounded-2xl p-5 space-y-3">
-      <h3 class="font-bold text-lg">⚙️ Mipangilio ya Duka & Wingu</h3>
-      <div>
-        <label class="text-xs text-slate-500">Jina la Duka Lako</label>
-        <input type="text" id="cfgShopName" class="w-full p-2 border rounded-lg text-sm" />
-      </div>
-      <div>
-        <label class="text-xs text-slate-500">PIN ya Kufuta Mauzo (Chaguo-msingi: 1234)</label>
-        <input type="password" id="cfgPin" class="w-full p-2 border rounded-lg text-sm" />
-      </div>
-      <div>
-        <label class="text-xs text-slate-500">Supabase Project URL (Hiari)</label>
-        <input type="text" id="cfgSupaUrl" placeholder="https://supabase.co" class="w-full p-2 border rounded-lg text-sm" />
-      </div>
-      <div>
-        <label class="text-xs text-slate-500">Supabase Anon Key (Hiari)</label>
-        <input type="text" id="cfgSupaKey" placeholder="eyJhbGci..." class="w-full p-2 border rounded-lg text-sm" />
-      </div>
-      <div class="flex gap-2 pt-2">
-        <button onclick="saveSettings()" class="flex-1 bg-blue-600 text-white py-2 rounded-lg font-bold text-sm">Hifadhi</button>
-        <button onclick="closeSettings()" class="flex-1 bg-slate-200 text-slate-700 py-2 rounded-lg font-bold text-sm">Funga</button>
+  <!-- Modal ya Kifurushi -->
+  <div id="licenseModal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md rounded-2xl p-5 space-y-3 text-center">
+      <h3 class="font-bold text-lg">🔑 Kifurushi cha Duka</h3>
+      <p class="text-xs text-slate-500">Shop ID Yako: <b class="text-blue-600 text-lg" id="modalShopId">----</b></p>
+      <p class="text-xs text-emerald-600 font-semibold" id="modalExpiryText"></p>
+      <input type="text" id="codeInput" placeholder="Weka Kodi (mf. 46620-30)" class="w-full p-2.5 border rounded-lg text-center font-bold uppercase" />
+      <div class="flex gap-2">
+        <button onclick="wezeshaKodi()" class="flex-1 bg-emerald-600 text-white py-2 rounded-lg font-bold text-sm">Fungua</button>
+        <button onclick="document.getElementById('licenseModal').classList.add('hidden')" class="flex-1 bg-slate-200 py-2 rounded-lg font-bold text-sm">Funga</button>
       </div>
     </div>
   </div>
-
   <script>
-    // Data Storagelet products = JSON.parse(localStorage.getItem('dl_products')) || [];
+    const SUPABASE_URL = "https://supabase.co";
+    const SUPABASE_KEY = "sb_publishable_kvx-q0eqVOg9Zqz75NgAmg_4-khqtFc";
+    const sb = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
+    const MULTIPLIER = 7;
+
+    let shop = JSON.parse(localStorage.getItem('dl_shop')) || null;
+    let products = JSON.parse(localStorage.getItem('dl_products')) || [];
     let sales = JSON.parse(localStorage.getItem('dl_sales')) || [];
     let expenses = JSON.parse(localStorage.getItem('dl_expenses')) || [];
-    let config = JSON.parse(localStorage.getItem('dl_config')) || {
-      shopName: 'Duka Langu PRO',
-      pin: '1234',
-      supaUrl: '',
-      supaKey: ''
-    };
     let cart = [];
-    let supabaseClient = null;
+    let deferredPrompt = null;
 
-    // Init
-    document.getElementById('todayDate').innerText = new Date().toLocaleDateString('sw-TZ');
-    document.getElementById('shopTitle').innerText = config.shopName;
-    initSupabase();
-    renderAll();
+    // 1. Sajili Service Worker (Kwa ajili ya kufanya kazi 100% bila bando)
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
 
-    function initSupabase() {
-      if (config.supaUrl && config.supaKey && window.supabase) {
-        try {
-          supabaseClient = window.supabase.createClient(config.supaUrl, config.supaKey);
-          document.getElementById('statusBadge').innerText = '☁️ Imeunganishwa na Supabase';
-        } catch (e) { console.error(e); }
+    // 2. Sikiliza kitufe cha kuweka App kwenye skrini
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+    });
+
+    async function wekaApp() {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
+      } else {
+        alert('📲 Kuweka Duka Langu PRO kwenye skrini yako:\n\n• Android (Chrome): Bonyeza vidoti 3 (⋮) juu kulia kisha chagua "Add to Home screen" au "Install app".\n• iPhone (Safari): Bonyeza alama ya Share (⬆️) chini kisha chagua "Add to Home Screen".');
       }
     }
 
-    function saveData() {
+    // 3. Alika Rafiki (Tuma Link)
+    function alikaRafiki() {
+      const link = window.location.origin + window.location.pathname;
+      const ujumbe = `🚀 Tumia *Duka Langu PRO* kusimamia mauzo, stoku, na faida ya duka lako hata bila bando! Fungua hapa: ${link}`;
+      if (navigator.share) {
+        navigator.share({ title: 'Duka Langu PRO', text: ujumbe, url: link }).catch(() => {});
+      } else {
+        window.open(`https://wa.me{encodeURIComponent(ujumbe)}`, '_blank');
+      }
+    }
+
+    // 4. Anza Mfumo & Rudisha ID ya Zamani
+    window.addEventListener('DOMContentLoaded', async () => {
+      if (!shop || !shop.phone) {
+        document.getElementById('loginScreen').classList.remove('hidden');
+      } else {
+        sasishaHeader();
+        renderAll();
+        if (navigator.onLine && sb) await vutaWingu();
+      }
+    });
+
+    function sasishaHeader() {
+      if (!shop) return;
+      document.getElementById('shopTitle').innerText = shop.name || 'Duka Langu PRO';
+      document.getElementById('headerShopId').innerText = 'ID: ' + (shop.id || '----');
+      document.getElementById('modalShopId').innerText = shop.id || '----';
+      if (shop.expiryDate) {
+        const siku = Math.ceil((new Date(shop.expiryDate) - new Date()) / 86400000);
+        document.getElementById('modalExpiryText').innerText = siku > 0 ? `Zimebaki siku ${siku}` : 'Kifurushi kimeisha!';
+      }
+    }
+
+    async function ingiaDuka() {
+      const phone = document.getElementById('regPhone').value.trim();
+      const name = document.getElementById('regShopName').value.trim();
+      if (!phone || phone.length < 9) return alert('Weka namba sahihi ya simu.');
+
+      const btn = document.getElementById('loginBtn');
+      btn.disabled = true; btn.innerText = 'Inatafuta...';
+
+      if (sb && navigator.onLine) {
+        const { data } = await sb.from('maduka').select('*').eq('simu', phone);
+        if (data && data.length > 0) {
+          const rec = data[0];
+          const cData = rec.data || {};
+          const oldId = cData.shop?.id || cData.shopId || cData.id || rec.shop_id || Math.floor(1000 + Math.random() * 9000);
+          shop = { id: oldId, name: rec.jina_duka || name || 'Duka Langu', phone, expiryDate: cData.shop?.expiryDate || null };
+          if (cData.products) products = cData.products;
+          if (cData.sales) sales = cData.sales;
+          if (cData.expenses) expenses = cData.expenses;
+          saveAll();
+          alert(`🎉 Karibu tena ${shop.name}! ID yako (${shop.id}) imerudishwa.`);
+        } else {
+          const newId = Math.floor(1000 + Math.random() * 9000);
+          shop = { id: newId, name: name || 'Duka Langu', phone, expiryDate: new Date(Date.now() + 7 * 86400000).toISOString() };
+          await sb.from('maduka').insert([{ simu: phone, jina_duka: shop.name, data: { shop, products, sales, expenses } }]);
+          saveAll();
+          alert(`✅ Usajili umekamilika! Shop ID yako ni: ${newId}`);
+        }
+      } else {
+        const newId = Math.floor(1000 + Math.random() * 9000);
+        shop = { id: newId, name: name || 'Duka Langu', phone, expiryDate: new Date(Date.now() + 7 * 86400000).toISOString() };
+        saveAll();
+      }
+
+      btn.disabled = false; btn.innerText = '🚀 Endelea';
+      document.getElementById('loginScreen').classList.add('hidden');
+      sasishaHeader(); renderAll();
+    }
+
+    async function vutaWingu() {
+      try {
+        const { data } = await sb.from('maduka').select('*').eq('simu', shop.phone);
+        if (data && data.length > 0) {
+          const cData = data[0].data || {};
+          const cloudId = cData.shop?.id || cData.shopId || cData.id || data[0].shop_id;
+          if (cloudId && shop.id !== cloudId) { shop.id = cloudId; localStorage.setItem('dl_shop', JSON.stringify(shop)); sasishaHeader(); }
+          document.getElementById('statusBadge').innerText = '☁️ Online (Imeunganishwa)';
+        }
+      } catch (e) { document.getElementById('statusBadge').innerText = '📴 Offline (Inafanya kazi)'; }
+    }
+
+    async function saveAll() {
+      localStorage.setItem('dl_shop', JSON.stringify(shop));
       localStorage.setItem('dl_products', JSON.stringify(products));
       localStorage.setItem('dl_sales', JSON.stringify(sales));
       localStorage.setItem('dl_expenses', JSON.stringify(expenses));
       renderAll();
+      if (sb && navigator.onLine && shop?.phone) {
+        try {
+          await sb.from('maduka').update({ jina_duka: shop.name, data: { shop, products, sales, expenses } }).eq('simu', shop.phone);
+          document.getElementById('statusBadge').innerText = '☁️ Imehifadhiwa wingu';
+        } catch (e) { document.getElementById('statusBadge').innerText = '📴 Imehifadhiwa kwenye simu'; }
+      } else {
+        document.getElementById('statusBadge').innerText = '📴 Offline (Imehifadhiwa simuni)';
+      }
     }
 
-    function fmt(num) {
-      return 'TSh ' + Number(num || 0).toLocaleString();
+    function wezeshaKodi() {
+      const parts = document.getElementById('codeInput').value.trim().split('-');
+      if (parts.length !== 2) return alert('Kodi si sahihi!');
+      const num = Number(parts[0]), days = Number(parts[1]);
+      if (num === Number(shop.id) * MULTIPLIER && (days === 30 || days === 365)) {
+        const base = (shop.expiryDate && new Date(shop.expiryDate) > new Date()) ? new Date(shop.expiryDate) : new Date();
+        shop.expiryDate = new Date(base.getTime() + days * 86400000).toISOString();
+        saveAll(); sasishaHeader();
+        document.getElementById('licenseModal').classList.add('hidden');
+        alert(`🎉 Kifurushi cha siku ${days} kimewashwa!`);
+      } else { alert('❌ Kodi si sahihi kwa ID: ' + shop.id); }
     }
 
-    function switchTab(tab) {
-      ['mauzo', 'stoku', 'matumizi', 'ripoti'].forEach(t => {
-        document.getElementById('sec-' + t).classList.add('hidden');
-        document.getElementById('tab-' + t).classList.remove('tab-active');
+    function fmt(n) { return 'TSh ' + Number(n || 0).toLocaleString(); }
+
+    function switchTab(t) {
+      ['mauzo', 'stoku', 'matumizi', 'ripoti'].forEach(x => {
+        document.getElementById('sec-' + x).classList.add('hidden');
+        document.getElementById('tab-' + x).classList.remove('tab-active');
       });
-      document.getElementById('sec-' + tab).classList.remove('hidden');
-      document.getElementById('tab-' + tab).classList.add('tab-active');
+      document.getElementById('sec-' + t).classList.remove('hidden');
+      document.getElementById('tab-' + t).classList.add('tab-active');
       renderAll();
     }
 
-    // Stoku Functions
     function addProduct() {
       const name = document.getElementById('prodName').value.trim();
       const buy = Number(document.getElementById('prodBuy').value);
       const sell = Number(document.getElementById('prodSell').value);
       const qty = Number(document.getElementById('prodQty').value);
-
-      if (!name || sell <= 0) return alert('Tafadhali jaza jina la bidhaa na bei ya kuuza.');
-
-      const existing = products.find(p => p.name.toLowerCase() === name.toLowerCase());
-      if (existing) {
-        existing.buy = buy || existing.buy;
-        existing.sell = sell;
-        existing.qty += qty;
-      } else {
-        products.push({ id: Date.now(), name, buy, sell, qty });
-      }
-
-      document.getElementById('prodName').value = '';
-      document.getElementById('prodBuy').value = '';
-      document.getElementById('prodSell').value = '';
-      document.getElementById('prodQty').value = '';
-      saveData();
-      alert('Bidhaa imehifadhiwa!');
-    }
-
-    function deleteProduct(id) {
-      if (confirm('Unataka kufuta bidhaa hii kwenye stoku?')) {
-        products = products.filter(p => p.id !== id);
-        saveData();
-      }
-    }
-
-    // Mauzo & Cart
-    function renderSaleProducts() {
-      const q = document.getElementById('searchProduct').value.toLowerCase();
-      const list = document.getElementById('saleProductList');
-      const filtered = products.filter(p => p.name.toLowerCase().includes(q));
-
-      if (filtered.length === 0) {
-        list.innerHTML = '<p class="col-span-2 text-center text-xs text-slate-400 py-3">Hakuna bidhaa. Nenda kwenye Stoku uongeze bidhaa.</p>';
-        return;
-      }
-
-      list.innerHTML = filtered.map(p => `
-        <button onclick="addToCart(${p.id})" class="text-left p-2.5 border rounded-lg hover:bg-blue-50 transition ${p.qty <= 0 ? 'opacity-50' : ''}">
-          <p class="font-bold text-xs text-slate-800 truncate">${p.name}</p>
-          <p class="text-blue-600 font-bold text-xs">${fmt(p.sell)}</p>
-          <p class="text-[11px] text-slate-400">Stoku: ${p.qty}</p>
-        </button>
-      `).join('');
+      if (!name || sell <= 0) return alert('Jaza jina na bei ya kuuza.');
+      const ex = products.find(p => p.name.toLowerCase() === name.toLowerCase());
+      if (ex) { ex.buy = buy || ex.buy; ex.sell = sell; ex.qty += qty; }
+      else { products.push({ id: Date.now(), name, buy, sell, qty }); }
+      ['prodName', 'prodBuy', 'prodSell', 'prodQty'].forEach(i => document.getElementById(i).value = '');
+      saveAll(); alert('Bidhaa imehifadhiwa!');
     }
 
     function addToCart(id) {
-      const prod = products.find(p => p.id === id);
-      if (!prod || prod.qty <= 0) return alert('Bidhaa hii imeisha kwenye stoku!');
-
-      const inCart = cart.find(c => c.id === id);
-      if (inCart) {
-        if (inCart.qty + 1 > prod.qty) return alert('Stoku haitoshi!');
-        inCart.qty++;
-      } else {
-        cart.push({ id: prod.id, name: prod.name, buy: prod.buy, sell: prod.sell, qty: 1 });
-      }
-      renderCart();
+      const p = products.find(x => x.id === id);
+      if (!p || p.qty <= 0) return alert('Stoku imeisha!');
+      const c = cart.find(x => x.id === id);
+      if (c) { if (c.qty + 1 > p.qty) return alert('Stoku haitoshi!'); c.qty++; }
+      else { cart.push({ id: p.id, name: p.name, buy: p.buy, sell: p.sell, qty: 1 }); }
+      renderAll();
     }
 
-    function clearCart() {
-      cart = [];
-      renderCart();
-    }
-
-    function renderCart() {
-      const el = document.getElementById('cartItems');
-      if (cart.length === 0) {
-        el.innerHTML = '<p class="text-center text-slate-400 py-2">Hakuna bidhaa kwenye kikapu</p>';
-        document.getElementById('cartTotal').innerText = 'TSh 0';
-        return;
-      }
-      let total = 0;
-      el.innerHTML = cart.map((c, idx) => {
-        total += c.sell * c.qty;
-        return `
-          <div class="flex justify-between items-center bg-slate-50 p-2 rounded">
-            <div>
-              <p class="font-semibold text-xs">${c.name}</p>
-              <p class="text-[11px] text-slate-500">${c.qty} x ${fmt(c.sell)}</p>
-            </div>
-            <div class="flex items-center gap-2">
-              <span class="font-bold text-xs">${fmt(c.sell * c.qty)}</span>
-              <button onclick="cart.splice(${idx},1);renderCart()" class="text-red-500 font-bold px-1">×</button>
-            </div>
-          </div>
-        `;
-      }).join('');
-      document.getElementById('cartTotal').innerText = fmt(total);
-    }
-
-    async function completeSale() {
-      if (cart.length === 0) return alert('Weka bidhaa kwenye kikapu kwanza.');
-
-      const customer = document.getElementById('customerName').value.trim() || 'Mteja wa Kawaida';
+    function completeSale() {
+      if (cart.length === 0) return alert('Kikapu hakina bidhaa.');
+      const customer = document.getElementById('customerName').value.trim() || 'Mteja';
       const method = document.getElementById('paymentMethod').value;
       let total = 0, profit = 0;
-
-      cart.forEach(item => {
-        total += item.sell * item.qty;
-        profit += (item.sell - (item.buy || 0)) * item.qty;
-        const p = products.find(pr => pr.id === item.id);
-        if (p) p.qty -= item.qty;
+      cart.forEach(i => {
+        total += i.sell * i.qty;
+        profit += (i.sell - (i.buy || 0)) * i.qty;
+        const p = products.find(x => x.id === i.id);
+        if (p) p.qty -= i.qty;
       });
-
-      const saleRecord = {
-        id: Date.now(),
-        date: new Date().toISOString().split('T')[0],
-        time: new Date().toLocaleTimeString('sw-TZ', { hour: '2-digit', minute: '2-digit' }),
-        customer,
-        method,
-        items: [...cart],
-        total,
-        profit
-      };
-
-      sales.unshift(saleRecord);
-      if (supabaseClient) {
-        try { await supabaseClient.from('sales').insert([saleRecord]); } catch (e) {}
-      }
-
-      cart = [];
-      document.getElementById('customerName').value = '';
-      saveData();
-      alert('✅ Mauzo yamekamilika!');
+      sales.unshift({ id: Date.now(), date: new Date().toISOString().split('T')[0], time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }), customer, method, items: [...cart], total, profit });
+      cart = []; document.getElementById('customerName').value = '';
+      saveAll(); alert('✅ Mauzo yamekamilika!');
     }
 
-    // Matumizi
     function addExpense() {
       const desc = document.getElementById('expDesc').value.trim();
       const amount = Number(document.getElementById('expAmount').value);
-      if (!desc || amount <= 0) return alert('Jaza maelezo na kiasi cha matumizi.');
-
-      expenses.unshift({
-        id: Date.now(),
-        date: new Date().toISOString().split('T')[0],
-        desc,
-        amount
-      });
-      document.getElementById('expDesc').value = '';
-      document.getElementById('expAmount').value = '';
-      saveData();
-      alert('Matumizi yamehifadhiwa!');
+      if (!desc || amount <= 0) return alert('Jaza maelezo na kiasi.');
+      expenses.unshift({ id: Date.now(), date: new Date().toISOString().split('T')[0], desc, amount });
+      document.getElementById('expDesc').value = ''; document.getElementById('expAmount').value = '';
+      saveAll(); alert('Matumizi yamehifadhiwa!');
     }
 
-    // Void Sale (PIN)
-    function voidSale(id) {
-      const enteredPin = prompt('Weka PIN ya mwenye duka kufuta mauzo haya:');
-      if (enteredPin !== config.pin) return alert('❌ PIN si sahihi!');
-
-      const sale = sales.find(s => s.id === id);
-      if (!sale) return;
-
-      sale.items.forEach(item => {
-        const p = products.find(pr => pr.id === item.id);
-        if (p) p.qty += item.qty;
-      });
-
-      sales = sales.filter(s => s.id !== id);
-      saveData();
-      alert('Mauzo yamefutwa na stoku imerudishwa.');
-    }
-
-    // WhatsApp Receipt
-    function sendWhatsAppReceipt(id) {
+    function risitiWhatsApp(id) {
       const s = sales.find(x => x.id === id);
       if (!s) return;
-      let text = `*RISITI - ${config.shopName}*\nTarehe: ${s.date} ${s.time}\nMteja: ${s.customer}\nMalipo: ${s.method}\n------------------\n`;
-      s.items.forEach(i => {
-        text += `• ${i.name} (${i.qty}x) = ${fmt(i.sell * i.qty)}\n`;
-      });
-      text += `------------------\n*JUMLA: ${fmt(s.total)}*\nAsante kwa kuja!`;
-      window.open(`https://wa.me{encodeURIComponent(text)}`, '_blank');
+      let txt = `*RISITI - ${shop?.name || 'Duka'}*\nTarehe: ${s.date} ${s.time}\nMteja: ${s.customer}\n----------\n`;
+      s.items.forEach(i => txt += `• ${i.name} (${i.qty}x) = ${fmt(i.sell * i.qty)}\n`);
+      txt += `----------\n*JUMLA: ${fmt(s.total)}*\nAsante!`;
+      window.open(`https://wa.me{encodeURIComponent(txt)}`, '_blank');
     }
 
-    function closeDaySummary() {
-      const today = new Date().toISOString().split('T')[0];
-      const tSales = sales.filter(s => s.date === today).reduce((a, b) => a + b.total, 0);
-      const tExp = expenses.filter(e => e.date === today).reduce((a, b) => a + b.amount, 0);
-      const msg = `📊 *UFUNGAJI WA HESABU (${today})*\nDuka: ${config.shopName}\nMauzo ya Leo: ${fmt(tSales)}\nMatumizi ya Leo: ${fmt(tExp)}\nBaki ya Droo: ${fmt(tSales - tExp)}`;
+    function futaMauzo(id) {
+      if (prompt('Weka PIN (1234) kufuta mauzo:') !== '1234') return alert('PIN si sahihi!');
+      const s = sales.find(x => x.id === id);
+      if (s) s.items.forEach(i => { const p = products.find(x => x.id === i.id); if (p) p.qty += i.qty; });
+      sales = sales.filter(x => x.id !== id);
+      saveAll(); alert('Mauzo yamefutwa.');
+    }
+
+    function fungaHesabu() {
+      const leo = new Date().toISOString().split('T')[0];
+      const m = sales.filter(x => x.date === leo).reduce((a, b) => a + b.total, 0);
+      const e = expenses.filter(x => x.date === leo).reduce((a, b) => a + b.amount, 0);
+      const msg = `📊 *HESABU YA LEO (${leo})*\nDuka: ${shop?.name}\nMauzo: ${fmt(m)}\nMatumizi: ${fmt(e)}\nDroo: ${fmt(m - e)}`;
       window.open(`https://wa.me{encodeURIComponent(msg)}`, '_blank');
     }
 
-    // Render Everything
     function renderAll() {
-      renderSaleProducts();
-      renderCart();
+      const q = (document.getElementById('searchProduct')?.value || '').toLowerCase();
+      document.getElementById('saleProductList').innerHTML = products.filter(p => p.name.toLowerCase().includes(q)).map(p => `
+        <button onclick="addToCart(${p.id})" class="text-left p-2 border rounded-lg hover:bg-blue-50 ${p.qty <= 0 ? 'opacity-50' : ''}">
+          <p class="font-bold text-xs truncate">${p.name}</p>
+          <p class="text-blue-600 font-bold text-xs">${fmt(p.sell)}</p>
+          <p class="text-[10px] text-slate-400">Stoku: ${p.qty}</p>
+        </button>`).join('') || '<p class="col-span-2 text-center text-xs text-slate-400 py-2">Ongeza bidhaa kwenye Stoku kwanza.</p>';
 
-      // Inventory
-      let capital = 0;
-      products.forEach(p => capital += (p.buy || 0) * p.qty);
-      document.getElementById('stockCapitalValue').innerText = fmt(capital);
-      document.getElementById('totalProductCount').innerText = products.length;
+      let tot = 0;
+      document.getElementById('cartItems').innerHTML = cart.map((c, i) => {
+        tot += c.sell * c.qty;
+        return `<div class="flex justify-between bg-slate-50 p-2 rounded"><span>${c.name} (${c.qty}x)</span><b>${fmt(c.sell * c.qty)} <button onclick="cart.splice(${i},1);renderAll()" class="text-red-500 ml-1">×</button></b></div>`;
+      }).join('') || '<p class="text-center text-slate-400">Kikapu ni tupu</p>';
+      document.getElementById('cartTotal').innerText = fmt(tot);
 
+      let mtaji = 0; products.forEach(p => mtaji += (p.buy || 0) * p.qty);
+      document.getElementById('stockCapital').innerText = fmt(mtaji);
+      document.getElementById('prodCount').innerText = products.length;
       document.getElementById('inventoryList').innerHTML = products.map(p => `
-        <div class="py-2.5 flex justify-between items-center">
-          <div>
-            <p class="font-bold text-slate-800">${p.name}</p>
-            <p class="text-xs text-slate-500">Mtaji: ${fmt(p.buy)} | Kuuza: ${fmt(p.sell)} | Stoku: <b>${p.qty}</b></p>
-          </div>
-          <button onclick="deleteProduct(${p.id})" class="text-red-500 text-xs px-2 py-1 border border-red-200 rounded">Futa</button>
-        </div>
-      `).join('') || '<p class="text-slate-400 text-xs py-2">Hakuna bidhaa bado.</p>';
+        <div class="py-2 flex justify-between items-center">
+          <div><b>${p.name}</b><p class="text-xs text-slate-500">Bei: ${fmt(p.sell)} | Stoku: ${p.qty}</p></div>
+          <button onclick="products=products.filter(x=>x.id!==${p.id});saveAll()" class="text-red-500 text-xs">Futa</button>
+        </div>`).join('') || '<p class="text-xs text-slate-400">Hakuna bidhaa.</p>';
 
-      // Expenses
       document.getElementById('expenseList').innerHTML = expenses.map(e => `
-        <div class="py-2 flex justify-between">
-          <div>
-            <p class="font-medium">${e.desc}</p>
-            <p class="text-[11px] text-slate-400">${e.date}</p>
-          </div>
-          <span class="font-bold text-amber-600">${fmt(e.amount)}</span>
-        </div>
-      `).join('') || '<p class="text-slate-400 text-xs py-2">Hakuna matumizi yaliyorekodiwa.</p>';
+        <div class="py-2 flex justify-between"><span>${e.desc} <small class="text-slate-400">(${e.date})</small></span><b class="text-amber-600">${fmt(e.amount)}</b></div>`).join('') || '<p class="text-xs text-slate-400">Hakuna matumizi.</p>';
 
-      // Reports (Today)
-      const today = new Date().toISOString().split('T')[0];
-      const todaySales = sales.filter(s => s.date === today);
-      const todayExps = expenses.filter(e => e.date === today);
+      const leo = new Date().toISOString().split('T')[0];
+      const sLeo = sales.filter(x => x.date === leo), eLeo = expenses.filter(x => x.date === leo);
+      const jumlaS = sLeo.reduce((a, b) => a + b.total, 0), faidaG = sLeo.reduce((a, b) => a + b.profit, 0), jumlaE = eLeo.reduce((a, b) => a + b.amount, 0);
+      const cashS = sLeo.filter(x => x.method === 'Taslimu').reduce((a, b) => a + b.total, 0);
+      document.getElementById('repSales').innerText = fmt(jumlaS);
+      document.getElementById('repProfit').innerText = fmt(faidaG - jumlaE);
+      document.getElementById('repExp').innerText = fmt(jumlaE);
+      document.getElementById('repDrawer').innerText = fmt(cashS - jumlaE);
 
-      const sumSales = todaySales.reduce((a, b) => a + b.total, 0);
-      const sumGross = todaySales.reduce((a, b) => a + b.profit, 0);
-      const sumExp = todayExps.reduce((a, b) => a + b.amount, 0);
-      const cashSales = todaySales.filter(s => s.method.includes('Taslimu')).reduce((a, b) => a + b.total, 0);
+      const tally = {}; sales.forEach(s => s.items.forEach(i => tally[i.name] = (tally[i.name] || 0) + i.qty));
+      document.getElementById('topProductsList').innerHTML = Object.entries(tally).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([k, v], i) => `<div class="py-1.5 flex justify-between"><span>#${i + 1} ${k}</span><b>${v}</b></div>`).join('') || '<p class="text-slate-400">Hakuna takwimu.</p>';
 
-      document.getElementById('repSales').innerText = fmt(sumSales);
-      document.getElementById('repGrossProfit').innerText = fmt(sumGross);
-      document.getElementById('repExpenses').innerText = fmt(sumExp);
-      document.getElementById('repNetProfit').innerText = fmt(sumGross - sumExp);
-      document.getElementById('repDrawer').innerText = fmt(cashSales - sumExp);
-
-      // Top 5 Products
-      const tally = {};
-      sales.forEach(s => s.items.forEach(i => {
-        tally[i.name] = (tally[i.name] || 0) + i.qty;
-      }));
-      const top5 = Object.entries(tally).sort((a, b) => b[1] - a[1]).slice(0, 5);
-      document.getElementById('topProductsList').innerHTML = top5.map(([name, qty], i) => `
-        <div class="py-2 flex justify-between text-xs">
-          <span><b>#${i + 1}</b> ${name}</span>
-          <span class="font-bold text-blue-600">${qty} zimeuzwa</span>
-        </div>
-      `).join('') || '<p class="text-slate-400 text-xs py-2">Bado hakuna takwimu.</p>';
-
-      // Sales History
-      document.getElementById('salesHistoryList').innerHTML = sales.slice(0, 20).map(s => `
-        <div class="py-2.5 flex justify-between items-center">
-          <div>
-            <p class="font-bold text-xs">${s.customer} - ${fmt(s.total)}</p>
-            <p class="text-[11px] text-slate-400">${s.date} ${s.time} • ${s.method}</p>
-          </div>
-          <div class="flex gap-1.5">
-            <button onclick="sendWhatsAppReceipt(${s.id})" class="bg-emerald-500 text-white text-[11px] px-2 py-1 rounded">WhatsApp</button>
-            <button onclick="voidSale(${s.id})" class="bg-red-100 text-red-600 text-[11px] px-2 py-1 rounded">Futa</button>
-          </div>
-        </div>
-      `).join('') || '<p class="text-slate-400 text-xs py-2">Hakuna mauzo bado.</p>';
+      document.getElementById('salesHistoryList').innerHTML = sales.slice(0, 15).map(s => `
+        <div class="py-2 flex justify-between items-center">
+          <div><b>${s.customer} - ${fmt(s.total)}</b><p class="text-[10px] text-slate-400">${s.date} ${s.time}</p></div>
+          <div class="flex gap-1"><button onclick="risitiWhatsApp(${s.id})" class="bg-emerald-500 text-white px-2 py-1 rounded">WA</button><button onclick="futaMauzo(${s.id})" class="bg-red-100 text-red-600 px-2 py-1 rounded">Futa</button></div>
+        </div>`).join('') || '<p class="text-slate-400">Hakuna mauzo.</p>';
     }
-
-    // Settings
-    function openSettings() {
-      document.getElementById('cfgShopName').value = config.shopName;
-      document.getElementById('cfgPin').value = config.pin;
-      document.getElementById('cfgSupaUrl').value = config.supaUrl;
-      document.getElementById('cfgSupaKey').value = config.supaKey;
-      document.getElementById('settingsModal').classList.remove('hidden');
-    }
-    function closeSettings() {
-      document.getElementById('settingsModal').classList.add('hidden');
-    }
-    function saveSettings() {
-      config.shopName = document.getElementById('cfgShopName').value.trim() || 'Duka Langu PRO';
-      config.pin = document.getElementById('cfgPin').value.trim() || '1234';
-      config.supaUrl = document.getElementById('cfgSupaUrl').value.trim();
-      config.supaKey = document.getElementById('cfgSupaKey').value.trim();
-      localStorage.setItem('dl_config', JSON.stringify(config));
-      document.getElementById('shopTitle').innerText = config.shopName;
-      initSupabase();
-      closeSettings();
-      alert('Mipangilio imehifadhiwa!');
-    }
-
-    // PWA Install Prompt
-    let deferredPrompt;
-    window.addEventListener('beforeinstallprompt', (e) => {
-      e.preventDefault();
-      deferredPrompt = e;
-      document.getElementById('installBtn').classList.remove('hidden');
-    });
-
-    document.getElementById('installBtn').addEventListener('click', async () => {
-      if (!deferredPrompt) return;
-      deferredPrompt.prompt();
-      await deferredPrompt.userChoice;
-      deferredPrompt = null;
-      document.getElementById('installBtn').classList.add('hidden');
-    });
   </script>
 </body>
 </html>
