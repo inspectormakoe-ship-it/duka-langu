@@ -108,7 +108,7 @@
 
                 <div class="price-box">
                     <small style="color:var(--primary-dark); font-weight:bold;">KIFURUSHI CHA MWEZI</small>
-                    <h2 style="margin:6px 0; font-size:28px;">TZS 10,000 <small style="font-size:14px; font-weight:normal;">/ mwezi</small></h2>
+                    <h2 style="margin:6px 0; font-size:28px;">TZS 5,000 <small style="font-size:14px; font-weight:normal;">/ mwezi</small></h2>
                     <p style="font-size:13px; color:#334155; margin:0 0 12px;">Siku 7 za kwanza ni BURE kabisa! Bidhaa zisizo na kikomo + Hali ya Muuzaji + Risiti.</p>
                     <button onclick="funguaLogin(true)">Anza Siku 7 Bure Sasa →</button>
                 </div>
@@ -135,15 +135,15 @@
         </div>
     </div>
 
-    <!-- 3. LOCK SCREEN (MUDA WA MAJARIBIO / KIFURUSHI UMEISHA) -->
+    <!-- 3. LOCK SCREEN -->
     <div id="lockView" class="container hidden">
         <div class="lock-box">
             <h2 style="color:var(--danger); margin-top:0;">🔒 Muda wa Kifurushi Umeisha</h2>
             <p style="font-size:14px; color:#334155;">Taarifa zako zote za mauzo na stoku ziko salama. Lipia kifurushi ili kuendelea kutumia mfumo.</p>
             
             <div class="pay-info">
-                <strong>Jinsi ya Kulipia (TZS 10,000 / Mwezi):</strong>
-                <p style="margin:6px 0;">1. Tuma <b>TZS 10,000</b> kwenda namba ya Msimamizi:</p>
+                <strong>Jinsi ya Kulipia (TZS 5,000 / Mwezi):</strong>
+                <p style="margin:6px 0;">1. Tuma <b>TZS 5,000</b> kwenda namba ya Msimamizi:</p>
                 <p style="margin:4px 0; font-size:15px;">📱 Namba: <b>0770614241 (Tigo Pesa)</b><br>👤 Jina: <b>SEMEN PAUL MAKOYE</b></p>
                 <p style="margin:6px 0;">2. Tuma Namba ya Duka lako (Shop ID): <b id="lockShopId" style="font-size:16px; color:var(--primary-dark);">0000</b> kwenda WhatsApp/SMS ya msimamizi.</p>
                 <p style="margin:6px 0 0;">3. Ingiza <b>Kodi ya Kufungulia (Activation Code)</b> utakayopewa hapa chini:</p>
@@ -218,8 +218,8 @@
                     <h3 style="margin-top:0;">➕ Ongeza Bidhaa Mpya</h3>
                     <input type="text" id="prodName" placeholder="Jina la Bidhaa (Mfano: Sukari 1kg)">
                     <div style="display:flex; gap:8px;">
-                        <input type="number" id="prodBuy" placeholder="Bei ya Jumla (Manunuzi)">
-                        <input type="number" id="prodSell" placeholder="Bei ya Kuuza">
+                        <input type="number" id="prodBuy" placeholder="Bei ya Jumla (Bidhaa 1)">
+                        <input type="number" id="prodSell" placeholder="Bei ya Kuuza (Bidhaa 1)">
                     </div>
                     <div style="display:flex; gap:8px;">
                         <input type="number" id="prodQty" placeholder="Idadi Iliyopo">
@@ -243,16 +243,22 @@
                 </div>
             </div>
 
-            <!-- TAB 4: RIPOTI & KIBUBU -->
+            <!-- TAB 4: RIPOTI, KUFUNGA HESABU & KIBUBU -->
             <div id="tab-ripoti" class="tab-content hidden">
                 <div class="box">
-                    <h3 style="margin-top:0;">📊 Mwenendo wa Biashara Leo</h3>
+                    <h3 style="margin-top:0;">📊 Mwenendo wa Biashara (Zamu ya Sasa)</h3>
                     <div class="stat-grid">
                         <div class="stat-card"><small>💵 Taslimu (Droo)</small><strong id="statCash">TZS 0</strong></div>
                         <div class="stat-card"><small>📱 Lipa Simu</small><strong id="statMobile">TZS 0</strong></div>
                         <div class="stat-card"><small>📈 Faida Halisi</small><strong id="statProfit" style="color:#16a34a;">TZS 0</strong></div>
                         <div class="stat-card"><small>📒 Madeni Nje</small><strong id="statDebt" style="color:var(--danger);">TZS 0</strong></div>
                     </div>
+                    <button onclick="fungaHesabuLeo()" style="background:#0f172a; margin-top:6px;">🔒 Funga Hesabu ya Leo (Weka Sifuri kwa Kesho)</button>
+                </div>
+
+                <div class="box">
+                    <h3 style="margin-top:0;">📅 Historia ya Kufunga Hesabu</h3>
+                    <div id="closingsList"><p style="color:#64748b; font-size:13px;">Bado hujafunga hesabu ya siku yoyote.</p></div>
                 </div>
 
                 <div class="box">
@@ -279,7 +285,6 @@
     </div>
 
 <script>
-    // --- SUPABASE CONFIG ---
     const SUPABASE_URL = "https://vcvpvlhfuxgjoehncxmm.supabase.co";
     const SUPABASE_KEY = "sb_publishable_kvx-q0eqVOg9Zqz75NgAmg_4-khqtFc";
     const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
@@ -293,7 +298,6 @@
 
     function pesa(num) { return 'TZS ' + Number(num || 0).toLocaleString(); }
 
-    // --- KAGUA MTANDAO ---
     function kaguaMtandao() {
         const el = document.getElementById('netStatus');
         if (navigator.onLine) {
@@ -325,7 +329,6 @@
         tumaSupabase();
     }
 
-    // --- AUTH & NAVIGATION ---
     function funguaLogin(isReg) {
         document.getElementById('landingView').classList.add('hidden');
         document.getElementById('authView').classList.remove('hidden');
@@ -353,6 +356,7 @@
             products: [],
             sales: [],
             debts: [],
+            closings: [],
             kibubu: { saved: 0, goal: 100000 }
         };
 
@@ -395,6 +399,7 @@
     }
 
     function anzishaApp() {
+        if (!db.closings) db.closings = [];
         document.getElementById('landingView').classList.add('hidden');
         document.getElementById('authView').classList.add('hidden');
 
@@ -402,7 +407,7 @@
             document.getElementById('appView').classList.add('hidden');
             document.getElementById('lockView').classList.remove('hidden');
             document.getElementById('lockShopId').textContent = db.shop.id;
-            const msg = encodeURIComponent(`Habari SEMEN PAUL MAKOYE, nimelipia kifurushi cha Duka Langu PRO. Duka: ${db.shop.name}, Shop ID: ${db.shop.id}`);
+            const msg = encodeURIComponent(`Habari SEMEN PAUL MAKOYE, nimelipia TZS 5,000 kwa kifurushi cha Duka Langu PRO. Duka: ${db.shop.name}, Shop ID: ${db.shop.id}`);
             document.getElementById('whatsappAdminBtn').href = `https://wa.me/255770614241?text=${msg}`;
             return;
         }
@@ -442,7 +447,6 @@
         }
     }
 
-    // --- HALI YA MUUZAJI (STAFF MODE) ---
     function badiliHali() {
         if (!isStaffMode) {
             isStaffMode = true;
@@ -476,7 +480,6 @@
         if (btn) btn.classList.add('act');
     }
 
-    // --- STOKU ---
     function hifadhiBidhaa() {
         const name = document.getElementById('prodName').value.trim();
         const buy = Number(document.getElementById('prodBuy').value);
@@ -485,6 +488,11 @@
         const exp = document.getElementById('prodExp').value;
 
         if (!name || !sell || !qty) return alert('Jaza jina, bei ya kuuza na idadi ya bidhaa.');
+
+        if (buy > sell) {
+            const ok = confirm(`Tahadhari: Bei ya Jumla (${pesa(buy)}) ni kubwa kuliko Bei ya Kuuza (${pesa(sell)}). Hii itasababisha hasara. Hakikisha unaweka bei ya bidhaa MOJA. Je, unataka kuendelea hivyo hivyo?`);
+            if (!ok) return;
+        }
 
         db.products.push({ id: Date.now(), name, buy: buy || 0, sell, qty, exp });
         hifadhiDB();
@@ -546,7 +554,6 @@
         }
     }
 
-    // --- MAUZO & KIKAPU ---
     function ongezaKikapu() {
         const id = Number(document.getElementById('sellProductSelect').value);
         const qty = Number(document.getElementById('sellQty').value);
@@ -628,7 +635,8 @@
             items: [...cart],
             total: totalSell,
             profit: totalSell - totalBuy,
-            method
+            method,
+            closed: false
         };
         db.sales.unshift(saleRecord);
 
@@ -660,7 +668,6 @@
         sasishaKilaKitu();
     }
 
-    // --- WADENI ---
     function onyeshaWadeni() {
         const list = document.getElementById('debtorsList');
         if (db.debts.length === 0) {
@@ -695,7 +702,8 @@
                 items: [{ name: `Malipo ya Deni (${debt.name})`, qty: 1, sell: debt.amount }],
                 total: debt.amount,
                 profit: 0,
-                method: 'Taslimu'
+                method: 'Taslimu',
+                closed: false
             });
             db.debts.splice(idx, 1);
             hifadhiDB();
@@ -703,10 +711,46 @@
         }
     }
 
-    // --- RIPOTI & KIBUBU ---
+    // --- KUFUNGA HESABU YA LEO ---
+    function fungaHesabuLeo() {
+        const openSales = db.sales.filter(s => !s.closed);
+        if (openSales.length === 0) return alert('Hakuna mauzo mapya ya kufunga kwa sasa.');
+
+        let cash = 0, mobile = 0, profit = 0;
+        openSales.forEach(s => {
+            if (s.method === 'Taslimu') cash += s.total;
+            if (s.method === 'Lipa Simu') mobile += s.total;
+            profit += (s.profit || 0);
+        });
+
+        const totalAll = cash + mobile;
+        if (!confirm(`Unakaribia kufunga hesabu ya leo:
+
+💵 Taslimu: ${pesa(cash)}
+📱 Lipa Simu: ${pesa(mobile)}
+💰 Jumla ya Pesa: ${pesa(totalAll)}
+📈 Faida Halisi: ${pesa(profit)}
+
+Kaunta ya leo itarudi TZS 0. Endelea?`)) return;
+
+        db.closings.unshift({
+            id: Date.now(),
+            date: new Date().toLocaleString('sw-TZ'),
+            cash,
+            mobile,
+            total: totalAll,
+            profit
+        });
+
+        openSales.forEach(s => s.closed = true);
+        hifadhiDB();
+        sasishaKilaKitu();
+        alert('Hesabu ya leo imefungwa na kuhifadhiwa salama!');
+    }
+
     function sasishaRipoti() {
         let cash = 0, mobile = 0, profit = 0;
-        db.sales.forEach(s => {
+        db.sales.filter(s => !s.closed).forEach(s => {
             if (s.method === 'Taslimu') cash += s.total;
             if (s.method === 'Lipa Simu') mobile += s.total;
             profit += (s.profit || 0);
@@ -717,6 +761,20 @@
         document.getElementById('statMobile').textContent = pesa(mobile);
         document.getElementById('statProfit').textContent = pesa(profit);
         document.getElementById('statDebt').textContent = pesa(totalDebt);
+
+        const closeDiv = document.getElementById('closingsList');
+        closeDiv.innerHTML = (db.closings || []).slice(0, 10).map(c => `
+            <div class="item-row">
+                <div>
+                    <strong>${c.date}</strong><br>
+                    <small style="color:#64748b;">Taslimu: ${pesa(c.cash)} | Simu: ${pesa(c.mobile)}</small>
+                </div>
+                <div style="text-align:right;">
+                    <strong style="color:var(--primary-dark);">${pesa(c.total)}</strong><br>
+                    <small style="color:#16a34a;">Faida: ${pesa(c.profit)}</small>
+                </div>
+            </div>
+        `).join('') || '<p style="color:#64748b; font-size:13px;">Bado hujafunga hesabu ya siku yoyote.</p>';
 
         const saved = db.kibubu?.saved || 0;
         const goal = db.kibubu?.goal || 100000;
@@ -730,7 +788,7 @@
             <div class="item-row">
                 <div>
                     <strong>${s.items.map(i => `${i.name} (x${i.qty})`).join(', ')}</strong><br>
-                    <small style="color:#64748b;">${s.date} • ${s.method}</small>
+                    <small style="color:#64748b;">${s.date} • ${s.method} ${s.closed ? '• [Imefungwa]' : ''}</small>
                 </div>
                 <strong style="color:var(--primary-dark);">${pesa(s.total)}</strong>
             </div>
