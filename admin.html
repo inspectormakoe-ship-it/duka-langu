@@ -62,8 +62,8 @@
 
             <label style="font-size:13px; color:#cbd5e1;">Chagua Kifurushi Alicholipia:</label>
             <select id="planSelect">
-                <option value="30">Mwezi 1 (Siku 30) - TZS 10,000</option>
-                <option value="365">Mwaka 1 (Siku 365) - TZS 100,000</option>
+                <option value="30">Mwezi 1 (Siku 30) - TZS 5,000</option>
+                <option value="365">Mwaka 1 (Siku 365) - TZS 50,000</option>
             </select>
 
             <button id="genBtn" onclick="tengenezaKodi()">🔑 Tengeneza Kodi & Rekodi Malipo</button>
@@ -166,11 +166,11 @@
 
         if (plan === "30") {
             code = String((id * SECRET_MULTIPLIER) + 1234) + "-30";
-            kiasi = 10000;
+            kiasi = 5000;
             kifurushiLabel = "Mwezi 1 (Siku 30)";
         } else {
             code = String((id * SECRET_MULTIPLIER) + 9999) + "-365";
-            kiasi = 100000;
+            kiasi = 50000;
             kifurushiLabel = "Mwaka 1 (Siku 365)";
         }
 
