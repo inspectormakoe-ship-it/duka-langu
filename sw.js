@@ -1,12 +1,11 @@
-const CACHE_NAME = 'duka-langu-pro-v2';
+const CACHE_NAME = 'duka-langu-pro-v5';
 const ASSETS = [
   './',
   './index.html',
-  './manifest.json',
-  'https://tailwindcss.com',
-  'https://jsdelivr.net'
+  './manifest.json'
 ];
 
+// 1. Hifadhi mafaili muhimu simuni wakati wa kuweka App
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
@@ -16,6 +15,7 @@ self.addEventListener('install', (event) => {
   self.skipWaiting();
 });
 
+// 2. Futa cache za zamani (v1, v2, v3, v4) ili mabadiliko mapya yaonekane
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((keys) => {
@@ -27,24 +27,23 @@ self.addEventListener('activate', (event) => {
   self.clients.claim();
 });
 
+// 3. Fungua haraka hata bila internet (Network First, fallback to Cache)
 self.addEventListener('fetch', (event) => {
-  if (event.request.method !== 'GET') return;
-  // Usihifadhi maombi ya API ya Supabase kwenye cache ya faili
-  if (event.request.url.includes('supabase.co')) return;
+  if (event.request.method !== 'GET' || event.request.url.includes('supabase.co')) {
+    return;
+  }
 
   event.respondWith(
-    caches.match(event.request).then((cachedResponse) => {
-      const fetchPromise = fetch(event.request)
-        .then((networkResponse) => {
-          if (networkResponse && networkResponse.status === 200) {
-            const responseClone = networkResponse.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, responseClone));
-          }
-          return networkResponse;
-        })
-        .catch(() => cachedResponse);
-
-      return cachedResponse || fetchPromise;
-    })
+    fetch(event.request)
+      .then((response) => {
+        const resClone = response.clone();
+        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, resClone));
+        return response;
+      })
+      .catch(() => {
+        return caches.match(event.request).then((cachedRes) => {
+          return cachedRes || caches.match('./index.html');
+        });
+      })
   );
 });
