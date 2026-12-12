@@ -1,8 +1,9 @@
 {
   "name": "Duka Langu PRO - Mfumo wa Mauzo",
   "short_name": "Duka Langu",
-  "description": "Mfumo wa kisasa wa kusimamia mauzo, stoku, na matumizi ya duka.",
+  "description": "Mfumo wa kisasa wa kusimamia mauzo, stoku, na matumizi ya duka hata bila bando.",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#0f172a",
   "theme_color": "#2563eb",
