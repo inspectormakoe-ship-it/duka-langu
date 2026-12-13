@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin - Duka Langu PRO</title>
-    <script src="https://jsdelivr.net" async></script>
+    <script id="sbAdminLib" async></script>
     <style>
         body { font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; padding: 16px; max-width: 540px; margin: 0 auto; padding-bottom: 50px; }
         .card { background: #1e293b; padding: 18px; border-radius: 14px; border: 1px solid #334155; margin-top: 16px; }
@@ -143,7 +143,10 @@
         </div>
     </div>
 <script>
-    const SUPABASE_URL = "https://supabase.co";
+    const ADMIN_SB_LIB = "https://" + "cdn.jsdelivr.net/npm/@" + "supabase/supabase-js@2";
+    document.getElementById("sbAdminLib").src = ADMIN_SB_LIB;
+
+    const SUPABASE_URL = "https://" + "vcvpvlhfuxgjoehncxmm.supabase.co";
     const SUPABASE_KEY = "sb_publishable_kvx-q0eqVOg9Zqz75NgAmg_4-khqtFc";
     const ADMIN_PIN = "2026";
     const SECRET_MULTIPLIER = 7;
@@ -432,7 +435,7 @@
         if (num.startsWith('0')) num = '255' + num.slice(1);
         const hali = siku > 0 ? `kifurushi chako kinakaribia kuisha (zimebaki siku ${siku})` : `kifurushi chako kimeisha muda`;
         const msg = `Habari *${shopName}*, tunakukumbusha kwa upendo kuwa ${hali} kwenye mfumo wa *Duka Langu PRO*.\n\nLipia *TSh 5,000* (Mwezi 1) au *TSh 50,000* (Mwaka 1) ili uendelee kutunza hesabu zako salama. Asante!`;
-        window.open(`https://wa.me{num}?text=${encodeURIComponent(msg)}`, '_blank');
+        window.open("https://" + "wa.me/" + num + "?text=" + encodeURIComponent(msg), '_blank');
     }
 
     async function tengenezaKodi() {
@@ -496,7 +499,7 @@
         let num = (phone || '').replace(/\D/g, '');
         if (num.startsWith('0')) num = '255' + num.slice(1);
         const msg = `🎉 Hongera *${shopName}*!\nMalipo yako ya *${label}* kwenye *Duka Langu PRO* yamekamilika.\n\n🔑 Kodi yako ya kufungua ni: *${code}*\n\n*Jinsi ya kuweka:*\n1. Fungua Duka Langu PRO\n2. Bonyeza kitufe cha *🔑 Kifurushi* juu kulia\n3. Andika kodi *${code}* kisha bonyeza *Fungua*.\n\nAsante kwa kufanya nasi biashara!`;
-        window.open(`https://wa.me{num}?text=${encodeURIComponent(msg)}`, '_blank');
+        window.open("https://" + "wa.me/" + num + "?text=" + encodeURIComponent(msg), '_blank');
     }
 </script>
 </body>
