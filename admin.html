@@ -71,7 +71,6 @@
             </div>
         </div>
 
-        <!-- MPYA: Tangazo kwa Maduka Yote -->
         <div class="card">
             <h3 style="margin-top:0; font-size:15px;">📢 Tangazo / Ujumbe kwa Maduka Yote</h3>
             <textarea id="broadcastText" rows="2" placeholder="Andika ujumbe wa tangazo utakaoonekana kwa wenye maduka wote..."></textarea>
@@ -144,10 +143,11 @@
             <div id="paymentsList"><p style="color:#94a3b8; font-size:13px;">Inapakia malipo...</p></div>
         </div>
     </div>
+
 <script>
     const SUPABASE_URL = "https://supabase.co";
     const SUPABASE_KEY = "sb_publishable_kvx-q0eqVOg9Zqz75NgAmg_4-khqtFc";
-    const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    const supabaseClient = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
 
     const ADMIN_PIN = "2026";
     const SECRET_MULTIPLIER = 7;
@@ -182,6 +182,7 @@
     }
 
     async function pakiaTaarifa() {
+        if (!supabaseClient) return alert('Hakuna mtandao au maktaba ya Supabase haijapakia.');
         const { data: maduka } = await supabaseClient.from('maduka').select('*');
         if (maduka) {
             const sysRec = maduka.find(m => m.simu === 'SYSTEM_ANNOUNCEMENT');
@@ -264,7 +265,6 @@
             }
         }
     }
-
     async function tumaTangazo() {
         const msg = document.getElementById('broadcastText').value.trim();
         if (!msg) return alert('Andika ujumbe wa tangazo kwanza.');
@@ -350,6 +350,7 @@
                 </div>`;
         }).join('');
     }
+
     async function badiliHaliDuka(phone, shopName) {
         const rec = allMaduka.find(m => m.simu === phone);
         if (!rec || !rec.data || !rec.data.shop) return alert('Taarifa za duka hazijapatikana.');
