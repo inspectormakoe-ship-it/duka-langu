@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin - Duka Langu PRO</title>
-    <script src="https://jsdelivr.net"></script>
+    <script src="https://jsdelivr.net" async></script>
     <style>
         body { font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; padding: 16px; max-width: 540px; margin: 0 auto; padding-bottom: 50px; }
         .card { background: #1e293b; padding: 18px; border-radius: 14px; border: 1px solid #334155; margin-top: 16px; }
@@ -32,7 +32,6 @@
     </style>
 </head>
 <body>
-
     <div id="adminLock" class="card" style="text-align:center; margin-top:50px;">
         <h2 style="margin-top:0;">🔐 Ingia Dashibodi ya Admin</h2>
         <p style="color:#94a3b8; font-size:13px;">Weka Namba ya Siri (PIN) ya Msimamizi kuendelea</p>
@@ -143,14 +142,18 @@
             <div id="paymentsList"><p style="color:#94a3b8; font-size:13px;">Inapakia malipo...</p></div>
         </div>
     </div>
-
 <script>
     const SUPABASE_URL = "https://supabase.co";
     const SUPABASE_KEY = "sb_publishable_kvx-q0eqVOg9Zqz75NgAmg_4-khqtFc";
-    const supabaseClient = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
-
     const ADMIN_PIN = "2026";
     const SECRET_MULTIPLIER = 7;
+
+    function getClient() {
+        if (window.supabase && typeof window.supabase.createClient === 'function') {
+            return window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+        }
+        return null;
+    }
 
     let allMaduka = [];
     let allMalipo = [];
@@ -182,8 +185,12 @@
     }
 
     async function pakiaTaarifa() {
-        if (!supabaseClient) return alert('Hakuna mtandao au maktaba ya Supabase haijapakia.');
-        const { data: maduka } = await supabaseClient.from('maduka').select('*');
+        const db = getClient();
+        if (!db) {
+            setTimeout(pakiaTaarifa, 800);
+            return;
+        }
+        const { data: maduka } = await db.from('maduka').select('*');
         if (maduka) {
             const sysRec = maduka.find(m => m.simu === 'SYSTEM_ANNOUNCEMENT');
             if (sysRec && sysRec.jina_duka) {
@@ -203,7 +210,7 @@
             renderShopsList();
         }
 
-        const { data: malipo } = await supabaseClient
+        const { data: malipo } = await db
             .from('malipo')
             .select('*')
             .order('tarehe_malipo', { ascending: false });
@@ -265,10 +272,12 @@
             }
         }
     }
+
     async function tumaTangazo() {
+        const db = getClient();
         const msg = document.getElementById('broadcastText').value.trim();
         if (!msg) return alert('Andika ujumbe wa tangazo kwanza.');
-        const { error } = await supabaseClient.from('maduka').upsert({
+        const { error } = await db.from('maduka').upsert({
             simu: 'SYSTEM_ANNOUNCEMENT',
             jina_duka: msg,
             data: { updatedAt: new Date().toISOString() }
@@ -278,13 +287,13 @@
     }
 
     async function futaTangazo() {
-        const { error } = await supabaseClient.from('maduka').delete().eq('simu', 'SYSTEM_ANNOUNCEMENT');
+        const db = getClient();
+        const { error } = await db.from('maduka').delete().eq('simu', 'SYSTEM_ANNOUNCEMENT');
         if (!error) {
             document.getElementById('broadcastText').value = '';
             alert('🗑️ Tangazo limeondolewa.');
         }
     }
-
     function renderShopsList() {
         const shopsDiv = document.getElementById('shopsList');
         const q = (document.getElementById('searchShopInput')?.value || '').toLowerCase();
@@ -352,6 +361,7 @@
     }
 
     async function badiliHaliDuka(phone, shopName) {
+        const db = getClient();
         const rec = allMaduka.find(m => m.simu === phone);
         if (!rec || !rec.data || !rec.data.shop) return alert('Taarifa za duka hazijapatikana.');
         const currentlySuspended = !!rec.data.shop.suspended;
@@ -361,7 +371,7 @@
         if (!confirm(msg)) return;
 
         rec.data.shop.suspended = !currentlySuspended;
-        const { error } = await supabaseClient.from('maduka').update({ data: rec.data }).eq('simu', phone);
+        const { error } = await db.from('maduka').update({ data: rec.data }).eq('simu', phone);
         if (error) alert('❌ Hitilafu: ' + error.message);
         else {
             alert(rec.data.shop.suspended ? '🚫 Duka limezuiwa.' : '✅ Duka limefunguliwa.');
@@ -395,6 +405,7 @@
     }
 
     async function ongezaSikuHewani(phone, shopName) {
+        const db = getClient();
         if (!phone) return alert('Duka hili halina namba ya simu.');
         const sikuStr = prompt(`Unataka kuongeza siku ngapi hewani (Cloud) kwa duka la "${shopName}"?`, "30");
         const days = Number(sikuStr);
@@ -407,7 +418,7 @@
         const base = currentExp > new Date() ? currentExp : new Date();
         rec.data.shop.expiryDate = new Date(base.getTime() + days * 86400000).toISOString();
 
-        const { error } = await supabaseClient.from('maduka').update({ data: rec.data }).eq('simu', phone);
+        const { error } = await db.from('maduka').update({ data: rec.data }).eq('simu', phone);
         if (error) {
             alert('❌ Imeshindwa kusasisha hewani: ' + error.message);
         } else {
@@ -425,6 +436,7 @@
     }
 
     async function tengenezaKodi() {
+        const db = getClient();
         const id = Number(document.getElementById('clientShopId').value);
         const shopName = document.getElementById('clientShopName').value.trim();
         const phone = document.getElementById('clientPhone').value.trim();
@@ -459,7 +471,7 @@
 
         const jinaLaKuhifadhi = wakala ? `${shopName || 'Duka'} [Wakala: ${wakala}]` : (shopName || null);
 
-        const { error } = await supabaseClient.from('malipo').insert([{
+        const { error } = await db.from('malipo').insert([{
             shop_id: String(id),
             jina_duka: jinaLaKuhifadhi,
             kifurushi: kifurushiLabel,
