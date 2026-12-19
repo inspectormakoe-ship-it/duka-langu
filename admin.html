@@ -2,144 +2,562 @@
 <html lang="sw">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin - Duka Langu PRO</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Admin Enterprise PRO (100+) - Duka Langu PRO</title>
     <script id="sbAdminLib" async></script>
     <style>
-        body { font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; padding: 16px; max-width: 540px; margin: 0 auto; padding-bottom: 50px; }
-        .card { background: #1e293b; padding: 18px; border-radius: 14px; border: 1px solid #334155; margin-top: 16px; }
-        input, select, textarea, button { width: 100%; padding: 12px; margin: 6px 0; border-radius: 8px; border: 1px solid #475569; box-sizing: border-box; font-size: 14px; font-family: inherit; }
-        input, select, textarea { background: #0f172a; color: #fff; }
-        button { background: #0d9488; color: #fff; font-weight: bold; border: none; cursor: pointer; }
-        button:active { transform: scale(0.98); }
-        .btn-sm { width: auto; padding: 6px 10px; margin: 2px; font-size: 11px; border-radius: 6px; }
-        .result { background: #064e3b; border: 1px solid #10b981; padding: 14px; border-radius: 10px; text-align: center; margin-top: 14px; display: none; }
-        .code-text { font-size: 26px; font-weight: bold; letter-spacing: 2px; color: #6ee7b7; display: block; margin: 6px 0; }
-        .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
-        .stat-box { background: #1e293b; border: 1px solid #334155; padding: 12px; border-radius: 12px; text-align: center; }
-        .stat-box small { color: #94a3b8; display: block; font-size: 11px; margin-bottom: 4px; }
-        .stat-box strong { font-size: 18px; color: #38bdf8; }
-        .list-item { background: #0f172a; padding: 10px 12px; border-radius: 8px; border: 1px solid #334155; margin-bottom: 8px; font-size: 13px; }
-        .flex-between { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
-        .badge { background: #0d9488; color: #fff; padding: 2px 8px; border-radius: 12px; font-size: 11px; white-space: nowrap; }
-        .badge-red { background: #dc2626; color: #fff; padding: 2px 8px; border-radius: 12px; font-size: 11px; white-space: nowrap; }
-        .badge-amber { background: #d97706; color: #fff; padding: 2px 8px; border-radius: 12px; font-size: 11px; white-space: nowrap; }
-        .badge-gray { background: #475569; color: #fff; padding: 2px 8px; border-radius: 12px; font-size: 11px; white-space: nowrap; }
-        .filter-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-bottom: 10px; }
-        .flt-btn { background: #0f172a; border: 1px solid #475569; padding: 8px 4px; font-size: 12px; margin: 0; }
-        .flt-active { background: #0d9488; border-color: #0d9488; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: system-ui, -apple-system, sans-serif; background: #090d16; color: #f8fafc; padding: 12px; max-width: 620px; margin: 0 auto; padding-bottom: 85px; line-height: 1.4; }
         .hidden { display: none !important; }
+        .card { background: #131b2e; padding: 15px; border-radius: 14px; border: 1px solid #26334d; margin-top: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.25); }
+        .card h3 { font-size: 15px; color: #f1f5f9; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+        .sub-card { background: #0d1322; padding: 11px; border-radius: 10px; border: 1px solid #1e293b; margin-top: 8px; }
+        label.lbl { display: block; font-size: 11px; color: #94a3b8; font-weight: 700; margin-top: 6px; margin-bottom: 3px; }
+        input, select, textarea { width: 100%; padding: 10px 12px; margin: 4px 0; border-radius: 9px; border: 1px solid #334155; font-size: 13px; font-family: inherit; background: #090d16; color: #f8fafc; outline: none; }
+        input:focus, select:focus, textarea:focus { border-color: #10b981; }
+        button { width: 100%; padding: 11px 12px; margin: 4px 0; border-radius: 9px; border: none; font-size: 13px; font-weight: 700; color: #fff; background: #0d9488; cursor: pointer; transition: transform 0.1s, opacity 0.15s; }
+        button:active { transform: scale(0.98); }
+        .btn-sm { width: auto; padding: 6px 9px; margin: 2px; font-size: 11px; border-radius: 7px; font-weight: 700; display: inline-flex; align-items: center; gap: 3px; }
+        .btn-xs { width: auto; padding: 4px 7px; margin: 1px; font-size: 10px; border-radius: 6px; font-weight: 700; }
+        .bg-emerald { background: #059669; } .bg-blue { background: #2563eb; } .bg-indigo { background: #4f46e5; }
+        .bg-purple { background: #7e22ce; } .bg-amber { background: #d97706; } .bg-red { background: #dc2626; }
+        .bg-rose { background: #be123c; } .bg-slate { background: #334155; } .bg-cyan { background: #0891b2; }
+
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+        .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+        .flex-between { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+        .flex-wrap { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+
+        .top-bar { background: linear-gradient(135deg, #064e3b 0%, #1e1b4b 100%); padding: 14px; border-radius: 14px; border: 1px solid #10b98144; position: sticky; top: 6px; z-index: 35; }
+        .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+        .stat-box { background: #131b2e; border: 1px solid #26334d; padding: 11px; border-radius: 12px; text-align: center; }
+        .stat-box small { color: #94a3b8; display: block; font-size: 11px; margin-bottom: 3px; }
+        .stat-box strong { font-size: 17px; color: #38bdf8; }
+
+        .nav-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-top: 12px; background: #131b2e; padding: 5px; border-radius: 12px; border: 1px solid #26334d; position: sticky; top: 82px; z-index: 30; }
+        .nav-tab { background: transparent; color: #94a3b8; padding: 9px 4px; margin: 0; font-size: 11px; border-radius: 8px; text-align: center; }
+        .nav-tab-active { background: #059669; color: #fff; box-shadow: 0 2px 6px rgba(5,150,105,0.4); }
+
+        .sub-pills { display: flex; gap: 5px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 8px; }
+        .sub-pill { background: #090d16; border: 1px solid #334155; color: #cbd5e1; padding: 6px 10px; font-size: 11px; border-radius: 99px; white-space: nowrap; width: auto; margin: 0; }
+        .sub-pill-active { background: #2563eb; border-color: #3b82f6; color: #fff; }
+
+        .list-item { background: #090d16; padding: 11px; border-radius: 10px; border: 1px solid #26334d; margin-bottom: 8px; font-size: 12px; }
+        .badge { background: #059669; color: #fff; padding: 2px 8px; border-radius: 99px; font-size: 10px; font-weight: 700; white-space: nowrap; }
+        .badge-red { background: #dc2626; color: #fff; padding: 2px 8px; border-radius: 99px; font-size: 10px; font-weight: 700; white-space: nowrap; }
+        .badge-amber { background: #d97706; color: #fff; padding: 2px 8px; border-radius: 99px; font-size: 10px; font-weight: 700; white-space: nowrap; }
+        .badge-gray { background: #475569; color: #fff; padding: 2px 8px; border-radius: 99px; font-size: 10px; font-weight: 700; white-space: nowrap; }
+        .badge-purple { background: #6d28d9; color: #fff; padding: 2px 8px; border-radius: 99px; font-size: 10px; font-weight: 700; white-space: nowrap; }
+        .badge-type { background: #1e1b4b; color: #a5b4fc; border: 1px solid #4338ca; padding: 2px 7px; border-radius: 6px; font-size: 10px; font-weight: 700; display: inline-block; margin: 2px 2px 2px 0; }
+
+        .result { background: #064e3b; border: 1px solid #10b981; padding: 14px; border-radius: 11px; text-align: center; margin-top: 10px; display: none; }
+        .code-text { font-size: 25px; font-weight: 800; letter-spacing: 2px; color: #6ee7b7; display: block; margin: 5px 0; }
+        .progress-bg { width: 100%; height: 10px; background: #090d16; border-radius: 99px; overflow: hidden; border: 1px solid #334155; margin: 6px 0; }
+        .progress-fill { height: 100%; background: linear-gradient(90deg, #10b981, #38bdf8); transition: width 0.4s; }
+
+        .fixed-modal { position: fixed; inset: 0; background: rgba(0,0,0,0.82); z-index: 60; display: flex; align-items: center; justify-content: center; padding: 12px; }
+        .modal-box { background: #131b2e; border: 1px solid #475569; width: 100%; max-width: 480px; border-radius: 16px; padding: 15px; max-height: 90vh; display: flex; flex-direction: column; overflow-y: auto; }
+        .chat-scroll { flex: 1; overflow-y: auto; min-height: 180px; max-height: 300px; background: #090d16; padding: 10px; border-radius: 10px; border: 1px solid #26334d; margin: 8px 0; display: flex; flex-direction: column; gap: 8px; }
+        .text-xs { font-size: 11px; } .text-muted { color: #94a3b8; } .text-green { color: #4ade80; } .text-red { color: #f87171; } .text-amber { color: #fbbf24; }
     </style>
 </head>
 <body>
-    <div id="adminLock" class="card" style="text-align:center; margin-top:50px;">
-        <h2 style="margin-top:0;">🔐 Ingia Dashibodi ya Admin</h2>
-        <p style="color:#94a3b8; font-size:13px;">Weka Namba ya Siri (PIN) ya Msimamizi kuendelea</p>
-        <input type="password" id="adminPinInput" placeholder="Weka PIN yako (2026)" style="text-align:center; letter-spacing:4px;">
-        <button onclick="funguaAdmin()">🔓 Fungua Dashibodi</button>
+    <!-- SKRINI YA KUINGIA (ADMIN MKUU / SUB-ADMIN + 2FA) -->
+    <div id="adminLock" class="card" style="text-align:center; margin-top:35px;">
+        <div style="font-size:32px; margin-bottom:6px;">👑</div>
+        <h2 style="font-size:20px; margin-bottom:4px;">Admin Enterprise PRO</h2>
+        <p class="text-xs text-muted" style="margin-bottom:12px;">Duka Langu PRO • Mfumo Kamili wa Usimamizi (Maboresho 100+)</p>
+        <input type="password" id="adminPinInput" placeholder="Weka PIN ya Admin (2026) au Msaidizi" style="text-align:center; letter-spacing:4px; font-size:16px;">
+        <div id="twoFactorBox" class="hidden" style="margin-top:6px;">
+            <label class="lbl" id="twoFactorPrompt">🛡️ Swali la Usalama (2FA):</label>
+            <input type="text" id="twoFactorAnsInput" placeholder="Jibu la usalama..." style="text-align:center;">
+        </div>
+        <button onclick="funguaAdmin()" class="bg-emerald" style="margin-top:8px;">🔓 Fungua Dashibodi</button>
     </div>
-
+    <!-- DASHIBODI KUU YA ADMIN -->
     <div id="adminDashboard" class="hidden">
-        <div class="flex-between">
+        <!-- HEADER YA JUU -->
+        <div class="top-bar flex-between">
             <div>
-                <h2 style="margin:0; font-size:18px;">📊 Admin - Duka Langu</h2>
-                <p style="color:#94a3b8; font-size:12px; margin:2px 0 0;">Usimamizi wa Maduka, Malipo & Mawakala</p>
+                <div class="flex-wrap">
+                    <strong style="font-size:16px;" id="dashTitleTxt">👑 Admin PRO - Duka Langu</strong>
+                    <span id="adminRoleBadge" class="badge bg-emerald">Admin Mkuu</span>
+                    <span id="liveSyncBadge" class="badge bg-blue">🟢 Live</span>
+                </div>
+                <p class="text-xs" style="color:#a7f3d0; margin-top:2px;">Maduka 42+, Sauti, Mabalozi &amp; Usimamizi wa Wingu</p>
             </div>
-            <div style="display:flex; gap:4px;">
-                <button onclick="exportAdminCSV()" class="btn-sm" style="background:#2563eb;">📥 Excel</button>
-                <button onclick="pakiaTaarifa()" class="btn-sm" style="background:#334155;">🔄 Upya</button>
+            <div class="flex-wrap">
+                <button onclick="toggleAdminLang()" id="langToggleBtn" class="btn-xs bg-indigo">🌐 EN</button>
+                <button onclick="openSandboxShop()" class="btn-xs bg-amber" title="Jaribu App ya Wateja">🧪 Test</button>
+                <button onclick="exportAdminCSV()" class="btn-xs bg-blue">📥 CSV</button>
+                <button onclick="pakiaTaarifa()" class="btn-xs bg-slate">🔄</button>
             </div>
         </div>
 
-        <div class="stats-grid">
+        <!-- TAKWIMU KUU 4 -->
+        <div class="stats-grid" id="topStatsGrid">
             <div class="stat-box">
-                <small>🏪 Jumla ya Maduka</small>
-                <strong id="totalShops">0</strong>
+                <small>🏪 Jumla ya Maduka / Hai</small>
+                <strong id="totalShops">0</strong> <span class="text-xs">(<span id="activeExpiredStats">0/0</span>)</span>
             </div>
             <div class="stat-box">
-                <small>🟢 Hai / 🔴 Yameisha</small>
-                <strong id="activeExpiredStats" style="font-size:15px;">0 / 0</strong>
+                <small>📡 Hewani Leo / Uaminifu</small>
+                <strong id="liveRetentionStat" style="font-size:14px; color:#a78bfa;">0 / 0%</strong>
             </div>
-            <div class="stat-box">
-                <small>📅 Kipato Mwezi Huu</small>
+            <div class="stat-box" id="revMonthBox">
+                <small>📅 Kipato Mwezi Huu (<span id="growthPctBadge">0%</span>)</small>
                 <strong id="monthRevenue" style="color:#38bdf8;">TZS 0</strong>
             </div>
-            <div class="stat-box">
-                <small>💰 Jumla ya Kipato</small>
+            <div class="stat-box" id="revTotalBox">
+                <small>💰 Jumla ya Kipato (Net)</small>
                 <strong id="totalRevenue" style="color:#4ade80;">TZS 0</strong>
             </div>
         </div>
 
-        <div class="card">
-            <h3 style="margin-top:0; font-size:15px;">📢 Tangazo / Ujumbe kwa Maduka Yote</h3>
-            <textarea id="broadcastText" rows="2" placeholder="Andika ujumbe wa tangazo utakaoonekana kwa wenye maduka wote..."></textarea>
-            <div style="display:grid; grid-template-columns: 2fr 1fr; gap:8px;">
-                <button onclick="tumaTangazo()" style="background:#4f46e5; font-size:13px;">📣 Weka Tangazo Hewani</button>
-                <button onclick="futaTangazo()" style="background:#475569; font-size:13px;">🗑️ Ondoa</button>
+        <!-- LENGO LA MAPATO LA MWEZI -->
+        <div class="card" id="goalTrackerCard" style="padding:11px 14px;">
+            <div class="flex-between">
+                <span class="text-xs" style="font-weight:700;">🎯 Lengo la Mapato Mwezi Huu: <b id="goalTargetTxt" class="text-green">TZS 500,000</b></span>
+                <span class="text-xs text-amber" id="goalPctTxt">0%</span>
+            </div>
+            <div class="progress-bg"><div id="goalProgressFill" class="progress-fill" style="width:0%;"></div></div>
+            <div class="flex-between text-xs text-muted">
+                <span>Utabiri Mwezi Ujao: <b id="forecastNextMonth" style="color:#38bdf8;">TZS 0</b></span>
+                <span>Trial ➔ Malipo: <b id="trialConvRate" class="text-green">0%</b></span>
             </div>
         </div>
 
-        <div class="card">
-            <h3 style="margin-top:0; font-size:16px;">🔑 Tengeneza Kodi & Hifadhi Malipo</h3>
-            <label style="font-size:12px; color:#cbd5e1;">Shop ID ya Mteja (Tarakimu 4):</label>
-            <input type="number" id="clientShopId" placeholder="Mfano: 4821">
+        <!-- VICHUPO VIKUU 4 (TABS) -->
+        <div class="nav-tabs">
+            <button id="atab-maduka" class="nav-tab nav-tab-active" onclick="switchAdminTab('maduka')">🏪 Maduka</button>
+            <button id="atab-msaada" class="nav-tab" onclick="switchAdminTab('msaada')">🎧 Msaada <span id="unreadChatsBadge" class="badge-red hidden">0</span></button>
+            <button id="atab-fedha" class="nav-tab" onclick="switchAdminTab('fedha')">💰 Fedha &amp; Wakala</button>
+            <button id="atab-mfumo" class="nav-tab" onclick="switchAdminTab('mfumo')">📊 Takwimu &amp; Mfumo</button>
+        </div>
 
-            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px;">
-                <div>
-                    <label style="font-size:12px; color:#cbd5e1;">Jina la Duka:</label>
-                    <input type="text" id="clientShopName" placeholder="Mf. Kwa Mama Juma">
+        <!-- ========================================================= -->
+        <!-- TAB 1: MADUKA, KODI, ORODHA & UENDESHAJI WA WATEJA        -->
+        <!-- ========================================================= -->
+        <div id="asec-maduka">
+            <!-- TENGENEZA KODI & WASHA KIFURUSHI -->
+            <div class="card">
+                <h3>🔑 Tengeneza Kodi, Risiti &amp; Washa Kifurushi</h3>
+                <div class="grid-2">
+                    <div>
+                        <label class="lbl">Shop ID ya Mteja (Tarakimu 4):</label>
+                        <input type="number" id="clientShopId" placeholder="Mf. 4821">
+                    </div>
+                    <div>
+                        <label class="lbl">Simu ya Mteja:</label>
+                        <input type="tel" id="clientPhone" placeholder="Mf. 0712345678">
+                    </div>
                 </div>
-                <div>
-                    <label style="font-size:12px; color:#cbd5e1;">Simu ya Mteja:</label>
-                    <input type="tel" id="clientPhone" placeholder="Mf. 0712345678">
+                <div class="grid-2">
+                    <div>
+                        <label class="lbl">Jina la Duka:</label>
+                        <input type="text" id="clientShopName" placeholder="Mf. Kwa Mama Juma">
+                    </div>
+                    <div>
+                        <label class="lbl">Jina la Balozi / Wakala (Hiari):</label>
+                        <input type="text" id="agentName" list="agentsDatalist" placeholder="Mf. Juma (Balozi)">
+                        <datalist id="agentsDatalist"></datalist>
+                    </div>
+                </div>
+
+                <div class="grid-2">
+                    <div>
+                        <label class="lbl">Chagua Kifurushi / Bei:</label>
+                        <select id="planSelect" onchange="toggleCustomDays()"></select>
+                    </div>
+                    <div>
+                        <label class="lbl">Njia ya Malipo / Namba Muamala:</label>
+                        <input type="text" id="txnRefInput" placeholder="mf. M-Pesa BJK9823KL">
+                    </div>
+                </div>
+
+                <div id="customDaysBox" class="grid-2 hidden">
+                    <div>
+                        <label class="lbl">Idadi ya Siku za Ofa / Mkopo:</label>
+                        <input type="number" id="customDaysInput" placeholder="Mf. 15">
+                    </div>
+                    <div>
+                        <label class="lbl">Kiasi Kilicholipwa (TZS):</label>
+                        <input type="number" id="customAmtInput" placeholder="0 (Bure) au kiasi">
+                    </div>
+                </div>
+
+                <div class="grid-2" style="margin-top:4px;">
+                    <label style="display:flex;align-items:center;gap:6px;font-size:11px;background:#090d16;padding:8px;border-radius:8px;border:1px solid #334155;">
+                        <input type="checkbox" id="autoActivateCloudChk" checked style="width:auto;">
+                        <span>⚡ Washa Hewani Moja kwa Moja</span>
+                    </label>
+                    <label style="display:flex;align-items:center;gap:6px;font-size:11px;background:#090d16;padding:8px;border-radius:8px;border:1px solid #334155;">
+                        <input type="checkbox" id="isCreditSubChk" style="width:auto;">
+                        <span>📝 Ni Mkopo wa Kifurushi (BNPL)</span>
+                    </label>
+                </div>
+
+                <button id="genBtn" onclick="tengenezaKodi()" class="bg-emerald" style="margin-top:6px;">🔑 Tengeneza Kodi &amp; Rekodi Malipo</button>
+
+                <div id="resultBox" class="result">
+                    <small>Kodi ya Kumpatia Mteja:</small>
+                    <span id="generatedCode" class="code-text">0000-30</span>
+                    <div class="grid-4" style="margin-top:8px;">
+                        <button class="bg-emerald" style="font-size:11px;padding:8px 3px;" onclick="kopiKodi()">📋 Kopi</button>
+                        <button class="bg-blue" style="font-size:11px;padding:8px 3px;" onclick="tumaKodiWhatsApp()">💬 WA</button>
+                        <button class="bg-indigo" style="font-size:11px;padding:8px 3px;" onclick="tumaKodiSMS()">✉️ SMS</button>
+                        <button class="bg-amber" style="font-size:11px;padding:8px 3px;" onclick="printSubInvoice()">🧾 Risiti</button>
+                    </div>
                 </div>
             </div>
 
-            <label style="font-size:12px; color:#cbd5e1;">Chagua Kifurushi Alicholipia:</label>
-            <select id="planSelect" onchange="toggleCustomDays()">
-                <option value="30">Mwezi 1 (Siku 30) - TZS 5,000</option>
-                <option value="365">Mwaka 1 (Siku 365) - TZS 50,000</option>
-                <option value="custom">🎁 Ofa / Siku Maalum (Bure / Rufaa)</option>
+            <!-- ORODHA YA MADUKA & VICHUJIO VYOTE -->
+            <div class="card">
+                <h3>
+                    <span>🏪 Maduka Yaliyosajiliwa (<span id="shopCountBadge">0</span>)</span>
+                    <button onclick="openBulkActionModal()" class="btn-xs bg-purple">🚀 Hatua za Pamoja (Bulk)</button>
+                </h3>
+                <input type="text" id="searchShopInput" oninput="renderShopsList()" placeholder="🔍 Tafuta jina la duka, simu, Shop ID, au mkoa...">
+                <div class="grid-2">
+                    <select id="typeFilterSelect" onchange="renderShopsList()" style="font-size:11px;padding:8px;">
+                        <option value="all">🌐 Aina Zote za Maduka (42+)</option>
+                        <option value="general">🏪 Duka la Kawaida</option>
+                        <option value="phone">📱 Duka la Simu &amp; Electronics</option>
+                        <option value="clothes">👕 Duka la Nguo &amp; Boutique</option>
+                        <option value="cosmetics">💄 Duka la Vipodozi &amp; Saluni</option>
+                        <option value="wakala">🏧 Duka la Wakala</option>
+                        <option value="custom_group">🌟 Maduka Maalum 37+ (Hardware, n.k.)</option>
+                    </select>
+                    <select id="smartFilterSelect" onchange="renderShopsList()" style="font-size:11px;padding:8px;">
+                        <option value="all">🎯 Hali Zote (Kawaida)</option>
+                        <option value="active">🟢 Hai Pekee</option>
+                        <option value="expiring_soon">⏳ Yanaisha Kesho / Siku 3</option>
+                        <option value="expired">🔴 Yameisha Muda</option>
+                        <option value="winback">🔄 Win-Back (Yameisha &gt; Siku 15)</option>
+                        <option value="dormant">💤 Yaliyolala (Hakuna Mauzo)</option>
+                        <option value="vip">👑 VIP / Stoku Kubwa (&gt;50)</option>
+                        <option value="weak_pin">⚠️ PIN Dhaifu (1234/0000)</option>
+                        <option value="promise">📅 Yenye Ahadi ya Kulipa</option>
+                    </select>
+                </div>
+                <div id="shopsList" style="margin-top:8px;"><p class="text-xs text-muted">Inapakia maduka...</p></div>
+            </div>
+        </div>
+        <!-- ========================================================= -->
+        <!-- TAB 2: MSAADA WA MOJA KWA MOJA (SAUTI), MATANGAZO & POLL  -->
+        <!-- ========================================================= -->
+        <div id="asec-msaada" class="hidden">
+            <!-- KIKASHA CHA MSAADA (LIVE SUPPORT + VOICE) -->
+            <div class="card">
+                <h3>
+                    <span>🎧 Kikasha cha Msaada (Ujumbe &amp; Sauti)</span>
+                    <button onclick="cleanupOldSupportAudio()" class="btn-xs bg-amber" title="Safisha Sauti za Zamani">🧹 Safisha Sauti</button>
+                </h3>
+                <div class="grid-2" style="margin-bottom:6px;">
+                    <label style="display:flex;align-items:center;gap:6px;font-size:11px;background:#090d16;padding:7px;border-radius:8px;border:1px solid #334155;">
+                        <input type="checkbox" id="autoResponderToggle" onchange="saveAdminConfig()" style="width:auto;">
+                        <span>🤖 Auto-Reply (Nje ya Muda)</span>
+                    </label>
+                    <button onclick="pakiaTaarifa()" class="btn-xs bg-blue" style="justify-content:center;padding:8px;">🔄 Angalia Ujumbe Mpya</button>
+                </div>
+                <div id="supportThreadsList"><p class="text-xs text-muted">Hakuna mazungumzo ya msaada bado.</p></div>
+            </div>
+
+            <!-- MATANGAZO YA JUMLA, RATIBA & MAINTENANCE MODE -->
+            <div class="card">
+                <h3>📢 Matangazo, Kura ya Maoni &amp; Hali ya Mfumo</h3>
+                <textarea id="broadcastText" rows="2" placeholder="Andika tangazo litakaloonekana kwa maduka yote..."></textarea>
+                <div class="grid-2">
+                    <div>
+                        <label class="lbl">Tarehe ya Kujifuta Tangazo (Hiari):</label>
+                        <input type="date" id="broadcastExpiryDate">
+                    </div>
+                    <div style="display:flex;flex-direction:column;justify-content:end;">
+                        <label style="display:flex;align-items:center;gap:6px;font-size:11px;background:#450a0a;padding:9px;border-radius:8px;border:1px solid #dc2626;">
+                            <input type="checkbox" id="maintenanceModeChk" onchange="toggleMaintenanceMode()" style="width:auto;">
+                            <span>🛠️ Hali ya Matengenezo</span>
+                        </label>
+                    </div>
+                </div>
+                <div class="grid-3">
+                    <button onclick="tumaTangazo()" class="bg-indigo" style="font-size:11px;">📣 Weka Hewani</button>
+                    <button onclick="forceClientsRefresh()" class="bg-amber" style="font-size:11px;">🔄 Force Refresh</button>
+                    <button onclick="futaTangazo()" class="bg-slate" style="font-size:11px;">🗑️ Ondoa</button>
+                </div>
+            </div>
+
+            <!-- UJUMBE BINAFSI KWA DUKA MOJA (TARGETED BANNER) -->
+            <div class="card">
+                <h3>🎯 Ujumbe Binafsi kwa Duka Moja</h3>
+                <div class="grid-2">
+                    <input type="tel" id="targetShopPhone" placeholder="Simu ya Duka (07...)">
+                    <input type="text" id="targetShopMsg" placeholder="Ujumbe maalum kwa duka hili...">
+                </div>
+                <button onclick="sendTargetedShopMessage()" class="bg-purple">📩 Tuma Ujumbe Binafsi</button>
+            </div>
+
+            <!-- KURA YA MAONI & MAOMBI YA VIPENGELE (POLLS & FEATURE REQUESTS) -->
+            <div class="card">
+                <h3>📊 Kura ya Maoni (Poll) &amp; Mapendekezo</h3>
+                <input type="text" id="pollQuestionInput" placeholder="Swali (mf. Ungependa tuongeze kipengele gani mwezi ujao?)">
+                <button onclick="publishQuickPoll()" class="bg-cyan">🗳️ Tangaza Swali kwa Wateja</button>
+                <div id="featureRequestsList" style="margin-top:8px;"></div>
+            </div>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- TAB 3: FEDHA, MABALOZI, VIFURUSHI, VOCHA & GHARAMA        -->
+        <!-- ========================================================= -->
+        <div id="asec-fedha" class="hidden">
+            <!-- NAMBA ZA MALIPO ZA KAMPUNI & LINK YA APP -->
+            <div class="card">
+                <h3>💳 Maelekezo ya Malipo &amp; Link ya App</h3>
+                <textarea id="paymentInstructionsTxt" rows="2" placeholder="mf. Lipa Namba M-Pesa: 556677 (Duka Langu PRO) au Yas: 0712345678"></textarea>
+                <div class="grid-3">
+                    <button onclick="savePaymentInstructions()" class="bg-emerald" style="font-size:11px;">💾 Hifadhi</button>
+                    <button onclick="copyPaymentInstructions()" class="bg-blue" style="font-size:11px;">📋 Kopi Lipa No</button>
+                    <button onclick="shareClientAppLink()" class="bg-indigo" style="font-size:11px;">📲 Tuma Link App</button>
+                </div>
+            </div>
+
+            <!-- USIMAMIZI WA VIFURUSHI & KUPONI ZA PUNGUZO -->
+            <div class="card">
+                <h3>🏷️ Vifurushi (Dynamic Pricing) &amp; Vocha za Mabalozi</h3>
+                <div class="grid-3">
+                    <input type="text" id="newPkgName" placeholder="Jina (mf. Miezi 6)">
+                    <input type="number" id="newPkgDays" placeholder="Siku (180)">
+                    <input type="number" id="newPkgPrice" placeholder="Bei (25000)">
+                </div>
+                <button onclick="addCustomPackage()" class="bg-blue">➕ Ongeza Kifurushi Kipya</button>
+                <div id="customPackagesList" style="margin-top:6px;"></div>
+
+                <div class="sub-card">
+                    <strong class="text-xs" style="color:#fbbf24;">🎟️ Tengeneza Vocha / Kuponi ya Malipo ya Awali</strong>
+                    <div class="grid-3">
+                        <input type="text" id="promoCodeInp" placeholder="Kodi (EID2026)">
+                        <input type="number" id="promoDaysInp" placeholder="Siku (30)">
+                        <input type="text" id="promoAgentInp" placeholder="Balozi (Hiari)">
+                    </div>
+                    <button onclick="createPromoVoucher()" class="bg-amber">🎟️ Unda Vocha / Kuponi</button>
+                    <div id="promoVouchersList" style="margin-top:6px;"></div>
+                </div>
+            </div>
+
+            <!-- USIMAMIZI WA MABALOZI / MAWAKALA (TIERS, PAYOUTS, CREDITS, ID) -->
+            <div class="card">
+                <h3>🤝 Mabalozi, Viwango vya Kamisheni &amp; Malipo</h3>
+                <div class="grid-3">
+                    <input type="text" id="regAgentName" placeholder="Jina la Balozi">
+                    <input type="tel" id="regAgentPhone" placeholder="Simu (07...)">
+                    <select id="regAgentTier">
+                        <option value="25">Kawaida (25%)</option>
+                        <option value="30" selected>Balozi Mkuu (30%)</option>
+                        <option value="40">Mshirika Kanda (40%)</option>
+                    </select>
+                </div>
+                <button onclick="registerAffiliateAgent()" class="bg-indigo">🤝 Sajili Balozi &amp; Unda Kitambulisho</button>
+                <div id="agentsList" style="margin-top:8px;"><p class="text-xs text-muted">Hakuna rekodi za mawakala bado.</p></div>
+            </div>
+
+            <!-- GHARAMA ZA ADMIN & AKIBA YA KODI YA KAMPUNI -->
+            <div class="card">
+                <h3>💸 Gharama za Uendeshaji za Admin &amp; Kodi TRA</h3>
+                <div class="grid-2">
+                    <input type="text" id="adminExpDesc" placeholder="Maelezo (mf. Bando, Matangazo IG)">
+                    <input type="number" id="adminExpAmt" placeholder="Kiasi (TZS)">
+                </div>
+                <button onclick="addAdminExpense()" class="bg-rose">💸 Rekodi Gharama ya Admin</button>
+                <div id="adminNetProfitSummary" class="sub-card text-xs"></div>
+                <div id="adminExpensesList" style="margin-top:6px;"></div>
+            </div>
+
+            <!-- MALIPO YA HIVI KARIBUNI & MIKOPO YA VIFURUSHI (BNPL) -->
+            <div class="card">
+                <h3>🧾 Malipo ya Hivi Karibuni &amp; Mikopo (BNPL)</h3>
+                <input type="text" id="searchPaymentInput" oninput="renderPaymentsList()" placeholder="🔍 Tafuta malipo kwa Shop ID, Jina, Balozi au Namba Muamala...">
+                <div id="paymentsList" style="margin-top:8px;"><p class="text-xs text-muted">Inapakia malipo...</p></div>
+            </div>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- TAB 4: TAKWIMU ZA SOKO, USALAMA, LOGS & MIPANGILIO        -->
+        <!-- ========================================================= -->
+        <div id="asec-mfumo" class="hidden">
+            <!-- ORODHA YA UKAGUZI WA KILA SIKU WA ADMIN (DAILY CHECKLIST) -->
+            <div class="card">
+                <h3>📋 Orodha ya Ukaguzi wa Kila Siku wa Admin</h3>
+                <div id="dailyChecklistBox" class="text-xs"></div>
+            </div>
+
+            <!-- TAKWIMU ZA SEKTA, BIDHAA ZINAZOUZWA SANA & SIKU BORA -->
+            <div class="card">
+                <h3>📊 Takwimu za Soko, Sekta &amp; Bidhaa Zinazovuma</h3>
+                <div id="marketAnalyticsBox" class="text-xs"></div>
+            </div>
+
+            <!-- USALAMA, BLACKLIST, RECYCLE BIN & BACKUP -->
+            <div class="card">
+                <h3>🛡️ Usalama, Blacklist &amp; Tupio la Maduka</h3>
+                <div class="grid-2">
+                    <input type="tel" id="blacklistPhoneInp" placeholder="Namba ya Kuzuia (07...)">
+                    <input type="text" id="blacklistReasonInp" placeholder="Sababu (mf. Utapeli)">
+                </div>
+                <button onclick="addRegistrationBlacklist()" class="bg-red">🚫 Zuia Namba Kujisajili</button>
+                <div id="blacklistDisplayBox" style="margin-top:6px;"></div>
+
+                <div class="sub-card">
+                    <strong class="text-xs text-amber">🗑️ Tupio la Maduka Yaliyofutwa (Admin Recycle Bin)</strong>
+                    <div id="adminRecycleBinList" style="margin-top:6px;"></div>
+                </div>
+
+                <div class="grid-2" style="margin-top:8px;">
+                    <button onclick="downloadFullCloudSnapshot()" class="bg-blue" style="font-size:11px;">💾 Full Database JSON</button>
+                    <button onclick="shareDailyAdminSummaryWA()" class="bg-emerald" style="font-size:11px;">📤 Ripoti ya Siku WA</button>
+                </div>
+            </div>
+
+            <!-- MIPANGILIO YA PIN, 2FA & LENGO LA MAPATO -->
+            <div class="card">
+                <h3>⚙️ Mipangilio ya Admin, PIN &amp; Lengo la Mwezi</h3>
+                <div class="grid-2">
+                    <div>
+                        <label class="lbl">PIN Mpya ya Admin Mkuu:</label>
+                        <input type="text" id="cfgAdminPin" placeholder="2026">
+                    </div>
+                    <div>
+                        <label class="lbl">PIN ya Msaidizi (Sub-Admin):</label>
+                        <input type="text" id="cfgSubAdminPin" placeholder="mf. 1111">
+                    </div>
+                </div>
+                <div class="grid-2">
+                    <div>
+                        <label class="lbl">Swali la Siri (2FA - Hiari):</label>
+                        <input type="text" id="cfg2FaQ" placeholder="mf. Mji uliozaliwa?">
+                    </div>
+                    <div>
+                        <label class="lbl">Jibu la Siri (2FA):</label>
+                        <input type="text" id="cfg2FaA" placeholder="mf. Dar">
+                    </div>
+                </div>
+                <div>
+                    <label class="lbl">Lengo la Mapato la Mwezi (TZS):</label>
+                    <input type="number" id="cfgMonthlyGoal" placeholder="500000">
+                </div>
+                <button onclick="saveSecurityAndGoalSettings()" class="bg-emerald">💾 Hifadhi Mipangilio Yote</button>
+            </div>
+
+            <!-- KUMBUKUMBU YA MATENDO YA ADMIN (AUDIT TRAIL) -->
+            <div class="card">
+                <h3>📜 Kumbukumbu ya Matendo ya Admin (Audit Log)</h3>
+                <div id="adminAuditLogsList" style="max-height:220px;overflow-y:auto;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODALS ZOTE ZA ADMIN (CHAT+SAUTI, INSPECTOR, CRM, N.K.)   -->
+    <!-- ========================================================= -->
+    <!-- 1. MODAL YA KUJIBU MESEJI & KUREKODI SAUTI -->
+    <div id="adminChatModal" class="fixed-modal hidden">
+        <div class="modal-box">
+            <div class="flex-between" style="border-bottom:1px solid #334155; padding-bottom:8px;">
+                <div>
+                    <strong id="chatModalTitle" style="font-size:15px; color:#38bdf8;">Mteja</strong>
+                    <div id="chatModalSub" class="text-xs text-muted">Simu / Shop ID</div>
+                </div>
+                <div class="flex-wrap">
+                    <select id="chatPrioritySelect" onchange="updateChatPriority()" style="width:auto;padding:4px 6px;font-size:10px;margin:0;">
+                        <option value="normal">🟢 Kawaida</option>
+                        <option value="tech">🟡 Kiufundi</option>
+                        <option value="urgent">🔴 Dharura</option>
+                    </select>
+                    <button onclick="deleteSupportThread()" class="btn-xs bg-red">🗑️</button>
+                    <button onclick="closeAdminChat()" class="btn-xs bg-slate">✖</button>
+                </div>
+            </div>
+            <!-- MAJIBU YA HARAKA (QUICK TEMPLATES) -->
+            <div class="sub-pills" style="margin-top:6px;">
+                <button class="sub-pill" onclick="insertQuickReply('Habari! Ili kulipia kifurushi (TSh 5,000/mwezi au 50,000/mwaka), tuma malipo kisha utume Shop ID yako hapa.')">💳 Jinsi ya Kulipia</button>
+                <button class="sub-pill" onclick="insertQuickReply('Kuweka App kwenye simu: Bonyeza vidoti 3 juu kulia kisha chagua Add to Home Screen.')">📲 Weka App</button>
+                <button class="sub-pill" onclick="insertQuickReply('Tumeshakubadilishia PIN ya Bosi kuwa 1234. Tafadhali jaribu sasa.')">🔐 PIN Mpya</button>
+                <button class="sub-pill" onclick="sendSavedVoiceNote()">🎙️ Tuma Sauti Iliyohifadhiwa</button>
+            </div>
+            <div id="adminChatMessages" class="chat-scroll"></div>
+            <div id="adminRecBanner" class="hidden" style="background:#7f1d1d;color:#fecaca;padding:5px;border-radius:7px;font-size:11px;text-align:center;margin-bottom:4px;">🔴 Inarekodi sauti ya Admin... Bonyeza "Tuma Sauti" ukimaliza!</div>
+            <div style="display:flex; gap:5px;">
+                <input type="text" id="adminReplyInput" placeholder="Andika jibu kwa mteja..." style="margin:0;">
+                <button id="adminVoiceBtn" onclick="toggleAdminVoiceRecord()" class="bg-blue" style="width:auto;padding:0 11px;margin:0;" title="Rekodi Sauti">🎙️</button>
+                <button onclick="sendAdminReply()" class="bg-emerald" style="width:auto;padding:0 14px;margin:0;">Tuma</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. MODAL YA KUKAGUA NDANI YA DUKA (SHOP INSPECTOR + CRM + DATA FIX) -->
+    <div id="shopInspectorModal" class="fixed-modal hidden">
+        <div class="modal-box">
+            <div class="flex-between" style="border-bottom:1px solid #334155; padding-bottom:8px;">
+                <strong id="inspTitle" style="font-size:15px; color:#38bdf8;">🔍 Ukaguzi wa Duka</strong>
+                <button onclick="document.getElementById('shopInspectorModal').classList.add('hidden')" class="btn-xs bg-slate">✖</button>
+            </div>
+            <div id="inspBody" class="text-xs" style="margin-top:8px; display:flex; flex-direction:column; gap:8px;"></div>
+        </div>
+    </div>
+
+    <!-- 3. MODAL YA KUBADILISHA AINA YA DUKA -->
+    <div id="changeTypeModal" class="fixed-modal hidden">
+        <div class="modal-box">
+            <h3 style="margin-top:0; color:#38bdf8;">🔄 Badilisha Aina ya Duka</h3>
+            <p id="changeTypeShopLabel" class="text-xs text-muted">Duka</p>
+            <input type="hidden" id="changeTypePhone">
+            <select id="newShopTypeSelect">
+                <option value="general">🏪 Duka la Kawaida (Rejareja &amp; Jumla)</option>
+                <option value="phone">📱 Duka la Simu &amp; Electronics</option>
+                <option value="clothes">👕 Duka la Nguo, Viatu &amp; Boutique</option>
+                <option value="cosmetics">💄 Duka la Vipodozi, Urembo &amp; Saluni</option>
+                <option value="wakala">🏧 Duka la Wakala (M-Pesa/Yas/Benki)</option>
+                <optgroup label="🌟 Maduka Maalum 37+">
+                    <option value="hardware">🏗️ Hardware</option><option value="electrical">⚡ Umeme &amp; Sola</option>
+                    <option value="plumbing">🚰 Mabomba</option><option value="glass">🪟 Vioo &amp; Aluminiamu</option>
+                    <option value="timber">🪵 Mbao</option><option value="paint">🎨 Rangi</option>
+                    <option value="furniture">🛋️ Samani</option><option value="pharmacy">💊 Pharmacy</option>
+                    <option value="agrovet">🌱 Agrovet</option><option value="irrigation">💧 Umwagiliaji</option>
+                    <option value="herbal">🍯 Asali/Viungo</option><option value="restaurant">🍽️ Mgahawa/Baa</option>
+                    <option value="butchery">🥩 Butchery</option><option value="bakery">🎂 Bakery</option>
+                    <option value="nafaka">🌾 Nafaka/Kusaga</option><option value="depot">🥤 Soda/Maji Depot</option>
+                    <option value="cookingoil">🛢️ Mafuta Kupima</option><option value="gas">🔥 Gesi LPG</option>
+                    <option value="spares">⚙️ Spea Magari</option><option value="carwash">🚿 Car Wash</option>
+                    <option value="tyres">🛞 Matairi/Oili</option><option value="bicycle">🚲 Baiskeli</option>
+                    <option value="stationery">🖨️ Stationery</option><option value="bookshop">📚 Bookshop</option>
+                    <option value="itshop">💻 IT &amp; CCTV</option><option value="studio">📸 Studio</option>
+                    <option value="gaming">🎮 Gaming/PS</option><option value="mattress">🛏️ Magodoro</option>
+                    <option value="utensils">🍽️ Vyombo</option><option value="packaging">🛍️ Vifungashio</option>
+                    <option value="laundry">🧺 Dobi</option><option value="tailoring">🧵 Cherehani</option>
+                    <option value="cobbler">👞 Viatu/Cobbler</option><option value="sports">⚽ Michezo/Jezi</option>
+                    <option value="optics">👓 Miwani/Vito</option><option value="nailstudio">💅 Nail Studio</option>
+                    <option value="gifts">💐 Maua/Zawadi</option>
+                </optgroup>
             </select>
-
-            <div id="customDaysBox" class="hidden">
-                <label style="font-size:12px; color:#fbbf24;">Weka Idadi ya Siku za Ofa (mf. 7 au 15):</label>
-                <input type="number" id="customDaysInput" placeholder="Mfano: 15">
-            </div>
-
-            <label style="font-size:12px; color:#cbd5e1;">Jina la Wakala / Balozi Aliyemleta (Hiari):</label>
-            <input type="text" id="agentName" placeholder="Mfano: Juma (Balozi)">
-
-            <button id="genBtn" onclick="tengenezaKodi()">🔑 Tengeneza Kodi & Rekodi Malipo</button>
-
-            <div id="resultBox" class="result">
-                <small>Kodi ya Kumpatia Mteja:</small>
-                <span id="generatedCode" class="code-text">0000-30</span>
-                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin-top:8px;">
-                    <button style="background:#16a34a; font-size:13px;" onclick="kopiKodi()">📋 Kopi Kodi</button>
-                    <button style="background:#2563eb; font-size:13px;" onclick="tumaKodiWhatsApp()">💬 Tuma WhatsApp</button>
-                </div>
+            <div class="grid-2" style="margin-top:8px;">
+                <button onclick="saveNewShopType()" class="bg-emerald">💾 Hifadhi</button>
+                <button onclick="document.getElementById('changeTypeModal').classList.add('hidden')" class="bg-slate">Funga</button>
             </div>
         </div>
-        <div class="card">
-            <h3 style="margin-top:0; font-size:16px;">🏪 Maduka Yaliyosajiliwa (<span id="shopCountBadge">0</span>)</h3>
-            <input type="text" id="searchShopInput" oninput="renderShopsList()" placeholder="🔍 Tafuta jina la duka, simu, au Shop ID...">
-            <div class="filter-row">
-                <button id="sflt-all" onclick="setShopFilter('all')" class="flt-btn flt-active">Yote</button>
-                <button id="sflt-active" onclick="setShopFilter('active')" class="flt-btn">🟢 Hai</button>
-                <button id="sflt-expired" onclick="setShopFilter('expired')" class="flt-btn">🔴 Yameisha</button>
+    </div>
+
+    <!-- 4. MODAL YA HATUA ZA PAMOJA (BULK ACTIONS & BLASTS) -->
+    <div id="bulkActionModal" class="fixed-modal hidden">
+        <div class="modal-box">
+            <div class="flex-between" style="border-bottom:1px solid #334155; padding-bottom:8px;">
+                <strong style="font-size:15px; color:#a855f7;">🚀 Hatua za Pamoja (Bulk Operations)</strong>
+                <button onclick="document.getElementById('bulkActionModal').classList.add('hidden')" class="btn-xs bg-slate">✖</button>
             </div>
-            <div id="shopsList"><p style="color:#94a3b8; font-size:13px;">Inapakia maduka...</p></div>
-        </div>
-
-        <div class="card">
-            <h3 style="margin-top:0; font-size:16px;">🤝 Utendaji wa Mawakala / Mabalozi</h3>
-            <div id="agentsList"><p style="color:#94a3b8; font-size:13px;">Hakuna rekodi za mawakala bado.</p></div>
-        </div>
-
-        <div class="card">
-            <h3 style="margin-top:0; font-size:16px;">🧾 Malipo ya Hivi Karibuni</h3>
-            <div id="paymentsList"><p style="color:#94a3b8; font-size:13px;">Inapakia malipo...</p></div>
+            <div style="margin-top:8px; display:flex; flex-direction:column; gap:8px;">
+                <button onclick="grantBulkFreeDays()" class="bg-emerald">🎁 Toa Siku za Bure kwa Maduka Yote Hai</button>
+                <button onclick="sendWelcomeBlastToday()" class="bg-blue">📲 Pongezi kwa Waliojisajili Leo (Welcome Blast)</button>
+                <button onclick="copyBulkExpiredPhones()" class="bg-amber">✉️ Kopi Namba za Walioisha Muda (Bulk SMS)</button>
+                <button onclick="cleanEmptyTrialShops()" class="bg-red">🧹 Safisha Akaunti Tupu za Majaribio (&gt; Siku 30)</button>
+            </div>
         </div>
     </div>
 <script>
@@ -148,8 +566,23 @@
 
     const SUPABASE_URL = "https://" + "vcvpvlhfuxgjoehncxmm.supabase.co";
     const SUPABASE_KEY = "sb_publishable_kvx-q0eqVOg9Zqz75NgAmg_4-khqtFc";
-    const ADMIN_PIN = "2026";
     const SECRET_MULTIPLIER = 7;
+
+    const SHOP_TYPE_LABELS = {
+        general: '🏪 Kawaida', phone: '📱 Simu & Electronics', clothes: '👕 Nguo & Boutique',
+        cosmetics: '💄 Vipodozi & Saluni', wakala: '🏧 Wakala', hardware: '🏗️ Hardware',
+        electrical: '⚡ Umeme & Sola', plumbing: '🚰 Mabomba', glass: '🪟 Vioo/Aluminiamu',
+        timber: '🪵 Mbao', paint: '🎨 Rangi', furniture: '🛋️ Samani', pharmacy: '💊 Pharmacy',
+        agrovet: '🌱 Agrovet', irrigation: '💧 Umwagiliaji', herbal: '🍯 Asali/Viungo',
+        restaurant: '🍽️ Mgahawa/Baa', butchery: '🥩 Butchery', bakery: '🎂 Bakery',
+        nafaka: '🌾 Nafaka/Kusaga', depot: '🥤 Soda/Maji Depot', cookingoil: '🛢️ Mafuta Kupima',
+        gas: '🔥 Gesi LPG', spares: '⚙️ Spea Magari', carwash: '🚿 Car Wash', tyres: '🛞 Matairi/Oili',
+        bicycle: '🚲 Baiskeli', stationery: '🖨️ Stationery', bookshop: '📚 Bookshop',
+        itshop: '💻 IT & CCTV', studio: '📸 Studio', gaming: '🎮 Gaming/PS', mattress: '🛏️ Magodoro',
+        utensils: '🍽️ Vyombo', packaging: '🛍️ Vifungashio', laundry: '🧺 Dobi',
+        tailoring: '🧵 Cherehani', cobbler: '👞 Viatu/Cobbler', sports: '⚽ Michezo/Jezi',
+        optics: '👓 Miwani/Vito', nailstudio: '💅 Nail Studio', gifts: '💐 Maua/Zawadi'
+    };
 
     function getClient() {
         if (window.supabase && typeof window.supabase.createClient === 'function') {
@@ -158,284 +591,876 @@
         return null;
     }
 
-    let allMaduka = [];
-    let allMalipo = [];
-    let shopFilter = 'all';
-    let lastGeneratedInfo = { code: '', shopName: '', phone: '', label: '' };
+    let adminCfg = JSON.parse(localStorage.getItem('dl_admin_cfg')) || {
+        adminPin: '2026', subAdminPin: '', twoFaQ: '', twoFaA: '', monthlyGoal: 500000,
+        paymentInfo: 'Lipa Namba M-Pesa: 556677 (Duka Langu PRO)',
+        packages: [
+            { id: '30', name: 'Mwezi 1 (Siku 30)', days: 30, price: 5000 },
+            { id: '365', name: 'Mwaka 1 (Siku 365)', days: 365, price: 50000 }
+        ],
+        agents: [], payouts: [], vouchers: [], expenses: [], blacklist: [],
+        recycleBin: [], auditLogs: [], notes: {}, promises: {}, callLogs: {},
+        autoResponder: false, maintenanceMode: false, savedVoice: ''
+    };
+
+    let allMaduka = [], allSupportThreads = [], allMalipo = [];
+    let currentAdminRole = 'super'; // 'super' au 'sub'
+    let adminLang = 'sw';
+    let activeChatKey = null;
+    let lastGeneratedInfo = { code: '', shopName: '', phone: '', label: '', kiasi: 0, days: 30, wakala: '', txnRef: '' };
+
+    // KUREJESHA USALAMA & AUTO-LOCK YA ADMIN (DAKIKA 5)
+    let adminIdleTimer = null;
+    function resetAdminIdle() {
+        if (adminIdleTimer) clearTimeout(adminIdleTimer);
+        if (document.getElementById('adminDashboard').classList.contains('hidden')) return;
+        adminIdleTimer = setTimeout(() => {
+            document.getElementById('adminDashboard').classList.add('hidden');
+            document.getElementById('adminLock').classList.remove('hidden');
+            document.getElementById('adminPinInput').value = '';
+        }, 300000);
+    }
+    ['click', 'touchstart', 'keydown'].forEach(ev => window.addEventListener(ev, resetAdminIdle));
+
+    window.addEventListener('DOMContentLoaded', () => {
+        if (adminCfg.twoFaQ) {
+            document.getElementById('twoFactorBox').classList.remove('hidden');
+            document.getElementById('twoFactorPrompt').textContent = '🛡️ Swali la Siri (2FA): ' + adminCfg.twoFaQ;
+        }
+        populatePackageDropdown();
+    });
 
     function funguaAdmin() {
-        const pin = document.getElementById('adminPinInput').value;
-        if (pin === ADMIN_PIN) {
-            document.getElementById('adminLock').classList.add('hidden');
-            document.getElementById('adminDashboard').classList.remove('hidden');
-            pakiaTaarifa();
+        const pin = document.getElementById('adminPinInput').value.trim();
+        const masterPin = String(adminCfg.adminPin || '2026');
+        const subPin = String(adminCfg.subAdminPin || '');
+
+        if (adminCfg.twoFaQ && adminCfg.twoFaA) {
+            const ans = document.getElementById('twoFactorAnsInput').value.trim().toLowerCase();
+            if (ans !== adminCfg.twoFaA.trim().toLowerCase()) return alert('❌ Jibu la 2FA si sahihi!');
+        }
+
+        if (pin === masterPin) {
+            currentAdminRole = 'super';
+        } else if (subPin && pin === subPin) {
+            currentAdminRole = 'sub';
         } else {
-            alert('PIN ya Admin si sahihi!');
+            return alert('❌ PIN ya Admin si sahihi!');
+        }
+
+        document.getElementById('adminLock').classList.add('hidden');
+        document.getElementById('adminDashboard').classList.remove('hidden');
+        applyAdminRolePermissions();
+        resetAdminIdle();
+        pakiaTaarifa();
+        startRealtimeListener();
+    }
+
+    function applyAdminRolePermissions() {
+        const badge = document.getElementById('adminRoleBadge');
+        if (currentAdminRole === 'sub') {
+            badge.textContent = '🛡️ Msaidizi (Staff)';
+            badge.className = 'badge bg-amber';
+            document.getElementById('revMonthBox').classList.add('hidden');
+            document.getElementById('revTotalBox').classList.add('hidden');
+            document.getElementById('goalTrackerCard').classList.add('hidden');
+        } else {
+            badge.textContent = '👑 Admin Mkuu';
+            badge.className = 'badge bg-emerald';
+            document.getElementById('revMonthBox').classList.remove('hidden');
+            document.getElementById('revTotalBox').classList.remove('hidden');
+            document.getElementById('goalTrackerCard').classList.remove('hidden');
         }
     }
 
-    function toggleCustomDays() {
-        const plan = document.getElementById('planSelect').value;
-        document.getElementById('customDaysBox').classList.toggle('hidden', plan !== 'custom');
+    function toggleAdminLang() {
+        adminLang = adminLang === 'sw' ? 'en' : 'sw';
+        document.getElementById('langToggleBtn').textContent = adminLang === 'sw' ? '🌐 EN' : '🌐 SW';
+        document.getElementById('atab-maduka').textContent = adminLang === 'sw' ? '🏪 Maduka' : '🏪 Shops';
+        document.getElementById('atab-msaada').innerHTML = (adminLang === 'sw' ? '🎧 Msaada ' : '🎧 Support ') + '<span id="unreadChatsBadge" class="badge-red hidden">0</span>';
+        document.getElementById('atab-fedha').textContent = adminLang === 'sw' ? '💰 Fedha & Wakala' : '💰 Finance & Agents';
+        document.getElementById('atab-mfumo').textContent = adminLang === 'sw' ? '📊 Takwimu & Mfumo' : '📊 Analytics & System';
     }
 
-    function setShopFilter(f) {
-        shopFilter = f;
-        ['all', 'active', 'expired'].forEach(x => {
-            document.getElementById('sflt-' + x).classList.toggle('flt-active', x === f);
+    function switchAdminTab(tab) {
+        ['maduka', 'msaada', 'fedha', 'mfumo'].forEach(t => {
+            document.getElementById('asec-' + t).classList.add('hidden');
+            document.getElementById('atab-' + t).classList.remove('nav-tab-active');
         });
-        renderShopsList();
+        document.getElementById('asec-' + tab).classList.remove('hidden');
+        document.getElementById('atab-' + tab).classList.add('nav-tab-active');
+    }
+
+    function logAdminAction(actionTxt) {
+        adminCfg.auditLogs.unshift({
+            time: new Date().toLocaleString([], { dateStyle: 'short', timeStyle: 'short' }),
+            role: currentAdminRole === 'super' ? 'Admin' : 'Msaidizi',
+            action: actionTxt
+        });
+        if (adminCfg.auditLogs.length > 80) adminCfg.auditLogs.pop();
+        saveAdminConfig();
+    }
+
+    async function saveAdminConfig() {
+        adminCfg.autoResponder = !!document.getElementById('autoResponderToggle')?.checked;
+        localStorage.setItem('dl_admin_cfg', JSON.stringify(adminCfg));
+        const db = getClient();
+        if (db && navigator.onLine) {
+            try {
+                await db.from('maduka').upsert({
+                    simu: 'ADMIN_CONFIG',
+                    jina_duka: 'Admin Enterprise Settings',
+                    data: adminCfg
+                }, { onConflict: 'simu' });
+            } catch (e) {}
+        }
+    }
+
+    function playAdminDing() {
+        try {
+            const ctx = new (window.AudioContext || window.webkitAudioContext)();
+            const osc = ctx.createOscillator(), gain = ctx.createGain();
+            osc.type = 'triangle'; osc.frequency.value = 960; gain.gain.value = 0.08;
+            osc.connect(gain); gain.connect(ctx.destination);
+            osc.start(); setTimeout(() => { osc.stop(); ctx.close(); }, 160);
+        } catch (e) {}
+    }
+
+    let realtimeSub = null;
+    function startRealtimeListener() {
+        const db = getClient();
+        if (!db || realtimeSub) return;
+        try {
+            realtimeSub = db.channel('admin-live-changes')
+                .on('postgres_changes', { event: '*', schema: 'public', table: 'maduka' }, payload => {
+                    playAdminDing();
+                    pakiaTaarifa();
+                })
+                .subscribe();
+        } catch (e) {}
+    }
+
+    function getShopMetrics(m) {
+        const d = m.data || {};
+        const type = d.shop?.shopType || 'general';
+        if (type === 'phone') return { items: (d.modPhone?.devices || []).length, txns: (d.modPhone?.sales || []).length, itemLbl: 'Vifaa', txnLbl: 'Mauzo' };
+        if (type === 'clothes') return { items: (d.modClothes?.items || []).length, txns: (d.modClothes?.sales || []).length, itemLbl: 'Nguo', txnLbl: 'Mauzo' };
+        if (type === 'cosmetics') return { items: (d.modCosmetics?.items || []).length, txns: (d.modCosmetics?.sales || []).length, itemLbl: 'Vipodozi', txnLbl: 'Mauzo' };
+        if (type === 'wakala') return { items: Object.keys(d.modWakala?.balances || {}).length, txns: (d.modWakala?.txns || []).length, itemLbl: 'Akaunti', txnLbl: 'Miamala' };
+        if (type !== 'general' && d.modCustom) return { items: (d.modCustom.products || []).length, txns: (d.modCustom.sales || []).length, itemLbl: 'Bidhaa', txnLbl: 'Mauzo' };
+        return { items: (d.products || []).length, txns: (d.sales || []).length, itemLbl: 'Bidhaa', txnLbl: 'Mauzo' };
+    }
+
+    function getCustomerHealthScore(m, metrics) {
+        const exp = m.data?.shop?.expiryDate;
+        const siku = exp ? Math.ceil((new Date(exp) - new Date()) / 86400000) : 0;
+        let score = 20;
+        if (siku > 0) score += 30;
+        if (metrics.items >= 10) score += 25; else if (metrics.items > 0) score += 10;
+        if (metrics.txns >= 20) score += 25; else if (metrics.txns > 0) score += 10;
+        return Math.min(100, score);
     }
 
     async function pakiaTaarifa() {
         const db = getClient();
-        if (!db) {
-            setTimeout(pakiaTaarifa, 800);
-            return;
-        }
+        if (!db) { setTimeout(pakiaTaarifa, 800); return; }
+
         const { data: maduka } = await db.from('maduka').select('*');
         if (maduka) {
-            const sysRec = maduka.find(m => m.simu === 'SYSTEM_ANNOUNCEMENT');
-            if (sysRec && sysRec.jina_duka) {
-                document.getElementById('broadcastText').value = sysRec.jina_duka;
+            const cfgRec = maduka.find(m => m.simu === 'ADMIN_CONFIG');
+            if (cfgRec && cfgRec.data) {
+                adminCfg = Object.assign(adminCfg, cfgRec.data);
+                localStorage.setItem('dl_admin_cfg', JSON.stringify(adminCfg));
+                populatePackageDropdown();
             }
 
-            allMaduka = maduka.filter(m => m.simu !== 'SYSTEM_ANNOUNCEMENT');
-            let hai = 0, yameisha = 0;
+            const sysRec = maduka.find(m => m.simu === 'SYSTEM_ANNOUNCEMENT');
+            if (sysRec && sysRec.jina_duka) document.getElementById('broadcastText').value = sysRec.jina_duka;
+
+            allSupportThreads = maduka.filter(m => (m.simu || '').startsWith('SUPPORT_'));
+            allMaduka = maduka.filter(m => !['SYSTEM_ANNOUNCEMENT', 'ADMIN_CONFIG'].includes(m.simu) && !(m.simu || '').startsWith('SUPPORT_'));
+
+            let hai = 0, yameisha = 0, activeToday = 0;
+            const todayStr = new Date().toISOString().split('T')[0];
+
             allMaduka.forEach(m => {
                 const exp = m.data?.shop?.expiryDate;
                 const siku = exp ? Math.ceil((new Date(exp) - new Date()) / 86400000) : 0;
                 if (siku > 0 && !m.data?.shop?.suspended) hai++; else yameisha++;
+                const allS = [...(m.data?.sales || []), ...(m.data?.modCustom?.sales || []), ...(m.data?.modPhone?.sales || []), ...(m.data?.modClothes?.sales || []), ...(m.data?.modCosmetics?.sales || []), ...(m.data?.modWakala?.txns || [])];
+                if (allS.some(s => s.date === todayStr)) activeToday++;
             });
+
             document.getElementById('totalShops').textContent = allMaduka.length;
-            document.getElementById('shopCountBadge').textContent = allMaduka.length;
-            document.getElementById('activeExpiredStats').innerHTML = `<span style="color:#4ade80;">${hai}</span> / <span style="color:#f87171;">${yameisha}</span>`;
+            document.getElementById('activeExpiredStats').innerHTML = `<span style="color:#4ade80;">${hai}</span>/<span style="color:#f87171;">${yameisha}</span>`;
+
+            const { data: malipo } = await db.from('malipo').select('*').order('tarehe_malipo', { ascending: false });
+            allMalipo = malipo || [];
+
+            // KOKOTOA MAPATO, UKUAJI, RETENTION, TRIAL CONVERSION & UTABIRI
+            const nowMonth = todayStr.slice(0, 7);
+            const prevDate = new Date(); prevDate.setMonth(prevDate.getMonth() - 1);
+            const prevMonth = prevDate.toISOString().slice(0, 7);
+
+            const grossRev = allMalipo.filter(p => !p.refunded).reduce((s, x) => s + Number(x.kiasi || 0), 0);
+            const totalExp = (adminCfg.expenses || []).reduce((s, x) => s + Number(x.amt || 0), 0);
+            const monthRev = allMalipo.filter(p => !p.refunded && (p.tarehe_malipo || '').startsWith(nowMonth)).reduce((s, x) => s + Number(x.kiasi || 0), 0);
+            const prevMonthRev = allMalipo.filter(p => !p.refunded && (p.tarehe_malipo || '').startsWith(prevMonth)).reduce((s, x) => s + Number(x.kiasi || 0), 0);
+
+            const growthPct = prevMonthRev > 0 ? Math.round(((monthRev - prevMonthRev) / prevMonthRev) * 100) : (monthRev > 0 ? 100 : 0);
+            document.getElementById('growthPctBadge').textContent = (growthPct >= 0 ? '+' : '') + growthPct + '%';
+            document.getElementById('monthRevenue').textContent = 'TZS ' + monthRev.toLocaleString();
+            document.getElementById('totalRevenue').textContent = 'TZS ' + Math.max(0, grossRev - totalExp).toLocaleString();
+
+            const paidShopIds = new Set(allMalipo.filter(p => Number(p.kiasi) > 0).map(p => String(p.shop_id)));
+            const convRate = allMaduka.length > 0 ? Math.round((paidShopIds.size / allMaduka.length) * 100) : 0;
+            const shopPayCounts = {};
+            allMalipo.filter(p => Number(p.kiasi) > 0).forEach(p => { shopPayCounts[p.shop_id] = (shopPayCounts[p.shop_id] || 0) + 1; });
+            const repeatShops = Object.values(shopPayCounts).filter(c => c > 1).length;
+            const retentionRate = paidShopIds.size > 0 ? Math.round((repeatShops / paidShopIds.size) * 100) : 0;
+
+            document.getElementById('liveRetentionStat').textContent = `${activeToday} / ${retentionRate}%`;
+            document.getElementById('trialConvRate').textContent = convRate + '%';
+            document.getElementById('forecastNextMonth').textContent = 'TZS ' + (hai * 5000).toLocaleString();
+
+            const goal = Number(adminCfg.monthlyGoal) || 500000;
+            const goalPct = Math.min(100, Math.round((monthRev / goal) * 100));
+            document.getElementById('goalTargetTxt').textContent = 'TZS ' + goal.toLocaleString();
+            document.getElementById('goalPctTxt').textContent = goalPct + '%';
+            document.getElementById('goalProgressFill').style.width = goalPct + '%';
+
+            // SYNC SETTINGS UI
+            document.getElementById('paymentInstructionsTxt').value = adminCfg.paymentInfo || '';
+            document.getElementById('autoResponderToggle').checked = !!adminCfg.autoResponder;
+            document.getElementById('maintenanceModeChk').checked = !!adminCfg.maintenanceMode;
+            document.getElementById('cfgAdminPin').value = adminCfg.adminPin || '2026';
+            document.getElementById('cfgSubAdminPin').value = adminCfg.subAdminPin || '';
+            document.getElementById('cfg2FaQ').value = adminCfg.twoFaQ || '';
+            document.getElementById('cfg2FaA').value = adminCfg.twoFaA || '';
+            document.getElementById('cfgMonthlyGoal').value = goal;
+
             renderShopsList();
-        }
-
-        const { data: malipo } = await db
-            .from('malipo')
-            .select('*')
-            .order('tarehe_malipo', { ascending: false });
-
-        const payDiv = document.getElementById('paymentsList');
-        const agentsDiv = document.getElementById('agentsList');
-        if (malipo) {
-            allMalipo = malipo;
-            const nowMonth = new Date().toISOString().slice(0, 7);
-            const jumlaKipato = malipo.reduce((sum, item) => sum + Number(item.kiasi || 0), 0);
-            const kipatoMwezi = malipo
-                .filter(item => (item.tarehe_malipo || '').startsWith(nowMonth))
-                .reduce((sum, item) => sum + Number(item.kiasi || 0), 0);
-
-            document.getElementById('totalRevenue').textContent = 'TZS ' + jumlaKipato.toLocaleString();
-            document.getElementById('monthRevenue').textContent = 'TZS ' + kipatoMwezi.toLocaleString();
-
-            const agentStats = {};
-            malipo.forEach(p => {
-                let wakala = p.wakala || '';
-                if (!wakala && p.jina_duka && p.jina_duka.includes('[Wakala:')) {
-                    const m = p.jina_duka.match(/\[Wakala:\s*(.+?)\]/);
-                    if (m) wakala = m[1];
-                }
-                if (wakala && Number(p.kiasi) > 0) {
-                    if (!agentStats[wakala]) agentStats[wakala] = { count: 0, total: 0 };
-                    agentStats[wakala].count += 1;
-                    agentStats[wakala].total += Number(p.kiasi);
-                }
-            });
-
-            const agentEntries = Object.entries(agentStats);
-            if (agentEntries.length > 0) {
-                agentsDiv.innerHTML = agentEntries.map(([name, st]) => `
-                    <div class="list-item flex-between">
-                        <div>
-                            <strong>🤝 ${name}</strong><br>
-                            <small style="color:#94a3b8;">Wateja: <b>${st.count}</b> | Mauzo: TZS ${st.total.toLocaleString()}</small>
-                        </div>
-                        <span class="badge" style="background:#4f46e5;">Kamisheni 30%: TZS ${Math.round(st.total * 0.3).toLocaleString()}</span>
-                    </div>
-                `).join('');
-            } else {
-                agentsDiv.innerHTML = '<p style="color:#94a3b8; font-size:13px;">Hakuna rekodi za mawakala bado.</p>';
-            }
-
-            if (malipo.length === 0) {
-                payDiv.innerHTML = '<p style="color:#94a3b8; font-size:13px;">Hakuna rekodi ya malipo bado.</p>';
-            } else {
-                payDiv.innerHTML = malipo.slice(0, 15).map(p => `
-                    <div class="list-item flex-between">
-                        <div>
-                            <strong>ID: ${p.shop_id}</strong> ${p.jina_duka ? '(' + p.jina_duka + ')' : ''}<br>
-                            <small style="color:#94a3b8;">${p.kifurushi} | Kodi: <b>${p.kodi_ya_ufunguzi}</b></small>
-                        </div>
-                        <strong style="color:#4ade80;">+TZS ${Number(p.kiasi).toLocaleString()}</strong>
-                    </div>
-                `).join('');
-            }
+            renderSupportThreads();
+            renderAgentsAndFinance();
+            renderAnalyticsAndSystem();
         }
     }
 
-    async function tumaTangazo() {
-        const db = getClient();
-        const msg = document.getElementById('broadcastText').value.trim();
-        if (!msg) return alert('Andika ujumbe wa tangazo kwanza.');
-        const { error } = await db.from('maduka').upsert({
-            simu: 'SYSTEM_ANNOUNCEMENT',
-            jina_duka: msg,
-            data: { updatedAt: new Date().toISOString() }
-        }, { onConflict: 'simu' });
-        if (error) alert('❌ Imeshindwa kuweka tangazo: ' + error.message);
-        else alert('📣 Tangazo limewekwa hewani kwa maduka yote!');
-    }
+    // =========================================================
+    // MSAADA WA MOJA KWA MOJA (UJUMBE + KUREKODI SAUTI YA ADMIN)
+    // =========================================================
+    function renderSupportThreads() {
+        const div = document.getElementById('supportThreadsList');
+        const badge = document.getElementById('unreadChatsBadge');
+        const unreadCount = allSupportThreads.filter(t => t.data?.unreadAdmin).length;
+        if (unreadCount > 0) { badge.textContent = unreadCount; badge.classList.remove('hidden'); }
+        else badge.classList.add('hidden');
 
-    async function futaTangazo() {
-        const db = getClient();
-        const { error } = await db.from('maduka').delete().eq('simu', 'SYSTEM_ANNOUNCEMENT');
-        if (!error) {
-            document.getElementById('broadcastText').value = '';
-            alert('🗑️ Tangazo limeondolewa.');
-        }
-    }
-    function renderShopsList() {
-        const shopsDiv = document.getElementById('shopsList');
-        const q = (document.getElementById('searchShopInput')?.value || '').toLowerCase();
-
-        const filtered = allMaduka.filter(m => {
-            const shopId = String(m.data?.shop?.id || '');
-            const name = (m.jina_duka || '').toLowerCase();
-            const phone = (m.simu || '').toLowerCase();
-            const matchText = name.includes(q) || phone.includes(q) || shopId.includes(q);
-            if (!matchText) return false;
-
-            const exp = m.data?.shop?.expiryDate;
-            const siku = exp ? Math.ceil((new Date(exp) - new Date()) / 86400000) : 0;
-            if (shopFilter === 'active') return siku > 0 && !m.data?.shop?.suspended;
-            if (shopFilter === 'expired') return siku <= 0 || m.data?.shop?.suspended;
-            return true;
-        });
-
-        if (filtered.length === 0) {
-            shopsDiv.innerHTML = '<p style="color:#94a3b8; font-size:13px;">Hakuna duka lililopatikana.</p>';
+        if (allSupportThreads.length === 0) {
+            div.innerHTML = '<p class="text-xs text-muted">Hakuna ujumbe wowote kutoka kwa wateja bado.</p>';
             return;
         }
-
-        shopsDiv.innerHTML = filtered.map(m => {
-            const shopId = m.data?.shop?.id || '----';
-            const isSuspended = !!m.data?.shop?.suspended;
-            const exp = m.data?.shop?.expiryDate;
-            const siku = exp ? Math.ceil((new Date(exp) - new Date()) / 86400000) : 0;
-
-            const prodCount = Array.isArray(m.data?.products) ? m.data.products.length : 0;
-            const salesCount = Array.isArray(m.data?.sales) ? m.data.sales.length : 0;
-
-            let badgeHtml = '';
-            if (isSuspended) {
-                badgeHtml = `<span class="badge-gray">🚫 Limezuiwa</span>`;
-            } else if (siku > 3) {
-                badgeHtml = `<span class="badge">Hai (${siku}d)</span>`;
-            } else if (siku > 0) {
-                badgeHtml = `<span class="badge-amber">Inaisha (${siku}d)</span>`;
-            } else {
-                badgeHtml = `<span class="badge-red">Kimeisha</span>`;
-            }
-
-            const safeName = (m.jina_duka || 'Duka Langu').replace(/'/g, "\\'");
-            const safePhone = (m.simu || '').replace(/'/g, "\\'");
-
+        const sorted = allSupportThreads.slice().sort((a, b) => (b.data?.unreadAdmin ? 1 : 0) - (a.data?.unreadAdmin ? 1 : 0));
+        div.innerHTML = sorted.map(t => {
+            const d = t.data || {};
+            const msgs = Array.isArray(d.messages) ? d.messages : [];
+            const lastMsg = msgs.length > 0 ? msgs[msgs.length - 1] : null;
+            const isUnread = !!d.unreadAdmin;
+            const prio = d.priority || 'normal';
+            const prioBadge = prio === 'urgent' ? '<span class="badge-red">🔴 Dharura</span>' : (prio === 'tech' ? '<span class="badge-amber">🟡 Kiufundi</span>' : '');
+            const preview = lastMsg ? (lastMsg.audio ? '🎙️ Ujumbe wa Sauti' : (lastMsg.text || '')) : 'Mazungumzo mapya';
             return `
-                <div class="list-item" style="${isSuspended ? 'opacity:0.7;border-color:#dc2626;' : ''}">
+                <div class="list-item" style="${isUnread ? 'border-color:#ef4444;background:#1e1629;' : ''}">
                     <div class="flex-between">
                         <div>
-                            <strong>${m.jina_duka || 'Duka Bila Jina'}</strong><br>
-                            <small style="color:#94a3b8;">📞 ${m.simu || 'Haina namba'} | ID: <b>${shopId}</b></small><br>
-                            <small style="color:#38bdf8;">📦 Bidhaa: <b>${prodCount}</b> | 🛒 Mauzo: <b>${salesCount}</b></small>
+                            <strong>${t.jina_duka || t.simu}</strong> ${prioBadge} ${isUnread ? '<span class="badge-red">Mpya</span>' : ''}
+                            <div class="text-xs text-muted" style="margin-top:3px;">${preview}</div>
                         </div>
-                        ${badgeHtml}
-                    </div>
-                    <div style="margin-top:8px; display:flex; flex-wrap:wrap; gap:4px;">
-                        <button onclick="jazaFomuKodi('${shopId}', '${safeName}', '${safePhone}')" class="btn-sm" style="background:#0d9488;">🔑 Mpe Kodi</button>
-                        <button onclick="ongezaSikuHewani('${safePhone}', '${safeName}')" class="btn-sm" style="background:#4f46e5;">⚡ +Siku</button>
-                        ${safePhone ? `<button onclick="kumbushaMtejaLipia('${safePhone}', '${safeName}', ${siku})" class="btn-sm" style="background:#d97706;">💬 Kumbusha</button>` : ''}
-                        ${safePhone ? `<button onclick="badiliHaliDuka('${safePhone}', '${safeName}')" class="btn-sm" style="background:${isSuspended ? '#16a34a' : '#dc2626'};">${isSuspended ? '✅ Fungua' : '🚫 Zuia'}</button>` : ''}
+                        <button onclick="openAdminChat('${t.simu}')" class="btn-sm bg-emerald">💬 Fungua</button>
                     </div>
                 </div>`;
         }).join('');
     }
 
-    async function badiliHaliDuka(phone, shopName) {
-        const db = getClient();
-        const rec = allMaduka.find(m => m.simu === phone);
-        if (!rec || !rec.data || !rec.data.shop) return alert('Taarifa za duka hazijapatikana.');
-        const currentlySuspended = !!rec.data.shop.suspended;
-        const msg = currentlySuspended
-            ? `Unataka KUFUNGUA akaunti ya duka "${shopName}" ili liendelee kutumika?`
-            : `Unataka KUZUIA (Suspend) akaunti ya duka "${shopName}" kwa muda?`;
-        if (!confirm(msg)) return;
+    async function openAdminChat(chatKey) {
+        activeChatKey = chatKey;
+        const thread = allSupportThreads.find(t => t.simu === chatKey);
+        if (!thread) return;
+        const d = thread.data || {};
+        document.getElementById('chatModalTitle').textContent = d.shopName || thread.jina_duka || 'Mteja';
+        document.getElementById('chatModalSub').textContent = `Simu: ${d.phone || chatKey.replace('SUPPORT_', '')} • Shop ID: ${d.shopId || '----'}`;
+        document.getElementById('chatPrioritySelect').value = d.priority || 'normal';
+        renderChatMessagesBox(d.messages || []);
+        document.getElementById('adminChatModal').classList.remove('hidden');
 
-        rec.data.shop.suspended = !currentlySuspended;
-        const { error } = await db.from('maduka').update({ data: rec.data }).eq('simu', phone);
-        if (error) alert('❌ Hitilafu: ' + error.message);
-        else {
-            alert(rec.data.shop.suspended ? '🚫 Duka limezuiwa.' : '✅ Duka limefunguliwa.');
-            pakiaTaarifa();
+        if (d.unreadAdmin) {
+            d.unreadAdmin = false;
+            const db = getClient();
+            if (db) { await db.from('maduka').update({ data: d }).eq('simu', chatKey); renderSupportThreads(); }
         }
     }
 
-    function exportAdminCSV() {
-        let csv = 'Jina la Duka,Namba ya Simu,Shop ID,Siku Zilizobaki,Idadi ya Bidhaa,Idadi ya Mauzo,Hali\n';
-        allMaduka.forEach(m => {
-            const shopId = m.data?.shop?.id || '-';
+    function renderChatMessagesBox(msgs) {
+        const box = document.getElementById('adminChatMessages');
+        box.innerHTML = msgs.length ? msgs.map(m => {
+            const isAdmin = m.sender === 'admin';
+            return `
+                <div style="display:flex;flex-direction:column;align-items:${isAdmin ? 'flex-end' : 'flex-start'};">
+                    <div style="max-width:85%;padding:8px 11px;border-radius:11px;font-size:12px;background:${isAdmin ? '#065f46' : '#1e293b'};border:1px solid ${isAdmin ? '#10b981' : '#475569'};">
+                        <div style="font-size:10px;color:#94a3b8;font-weight:700;margin-bottom:2px;">${isAdmin ? '👑 Admin' : '👤 Mteja'} • ${m.time || ''}</div>
+                        ${m.text ? `<div>${m.text}</div>` : ''}
+                        ${m.audio ? `<audio controls src="${m.audio}" style="width:210px;height:32px;margin-top:4px;"></audio>` : ''}
+                    </div>
+                </div>`;
+        }).join('') : '<p class="text-xs text-muted" style="text-align:center;">Hakuna ujumbe bado.</p>';
+        box.scrollTop = box.scrollHeight;
+    }
+
+    function insertQuickReply(txt) { document.getElementById('adminReplyInput').value = txt; }
+
+    async function pushAdminChatMsg(msgObj) {
+        if (!activeChatKey) return;
+        const thread = allSupportThreads.find(t => t.simu === activeChatKey);
+        if (!thread) return;
+        const d = thread.data || {};
+        if (!Array.isArray(d.messages)) d.messages = [];
+        d.messages.push(msgObj);
+        d.unreadAdmin = false; d.unreadClient = true;
+        renderChatMessagesBox(d.messages);
+        const db = getClient();
+        if (db) { await db.from('maduka').update({ data: d }).eq('simu', activeChatKey); renderSupportThreads(); }
+    }
+
+    function sendAdminReply() {
+        const inp = document.getElementById('adminReplyInput'), txt = inp.value.trim();
+        if (!txt) return;
+        inp.value = '';
+        pushAdminChatMsg({ sender: 'admin', text: txt, time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) });
+    }
+
+    let adminMediaRec = null, adminAudioChunks = [], isAdminRec = false;
+    async function toggleAdminVoiceRecord() {
+        const btn = document.getElementById('adminVoiceBtn'), ban = document.getElementById('adminRecBanner');
+        if (!isAdminRec) {
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                adminMediaRec = new MediaRecorder(stream); adminAudioChunks = [];
+                adminMediaRec.ondataavailable = e => { if (e.data.size > 0) adminAudioChunks.push(e.data); };
+                adminMediaRec.onstop = () => {
+                    stream.getTracks().forEach(t => t.stop());
+                    const reader = new FileReader();
+                    reader.onloadend = () => {
+                        adminCfg.savedVoice = reader.result; saveAdminConfig();
+                        pushAdminChatMsg({ sender: 'admin', text: '🎙️ Ujumbe wa Sauti Kutoka Admin', audio: reader.result, time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) });
+                    };
+                    reader.readAsDataURL(new Blob(adminAudioChunks, { type: 'audio/webm' }));
+                };
+                adminMediaRec.start(); isAdminRec = true; btn.textContent = '⏹️'; btn.className = 'bg-red'; ban.classList.remove('hidden');
+            } catch (e) { alert('Ruhusu maikrofoni (Microphone) kwenye kivinjari.'); }
+        } else {
+            if (adminMediaRec) adminMediaRec.stop();
+            isAdminRec = false; btn.textContent = '🎙️'; btn.className = 'bg-blue'; ban.classList.add('hidden');
+        }
+    }
+
+    function sendSavedVoiceNote() {
+        if (!adminCfg.savedVoice) return alert('Bado hujarekodi sauti yoyote. Bonyeza 🎙️ kurekodi kwanza.');
+        pushAdminChatMsg({ sender: 'admin', text: '🎙️ Maelekezo ya Sauti', audio: adminCfg.savedVoice, time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) });
+    }
+
+    async function updateChatPriority() {
+        if (!activeChatKey) return;
+        const thread = allSupportThreads.find(t => t.simu === activeChatKey);
+        if (!thread) return;
+        thread.data.priority = document.getElementById('chatPrioritySelect').value;
+        const db = getClient();
+        if (db) { await db.from('maduka').update({ data: thread.data }).eq('simu', activeChatKey); renderSupportThreads(); }
+    }
+
+    async function deleteSupportThread() {
+        if (!activeChatKey || !confirm('Futa mazungumzo haya yote ya msaada?')) return;
+        const db = getClient();
+        if (db) {
+            await db.from('maduka').delete().eq('simu', activeChatKey);
+            logAdminAction('Alifuta mazungumzo ya msaada: ' + activeChatKey);
+            closeAdminChat(); pakiaTaarifa();
+        }
+    }
+
+    async function cleanupOldSupportAudio() {
+        const db = getClient();
+        if (!db || !confirm('Safisha faili za sauti kwenye mazungumzo yote ili kuokoa nafasi ya Supabase?')) return;
+        for (const t of allSupportThreads) {
+            if (t.data && Array.isArray(t.data.messages)) {
+                t.data.messages.forEach(m => { if (m.audio) { delete m.audio; m.text = (m.text || 'Sauti') + ' [Imesafishwa]'; } });
+                await db.from('maduka').update({ data: t.data }).eq('simu', t.simu);
+            }
+        }
+        logAdminAction('Alisafisha faili za sauti za zamani');
+        alert('🧹 Sauti zote za zamani zimesafishwa!'); pakiaTaarifa();
+    }
+
+    function closeAdminChat() { activeChatKey = null; document.getElementById('adminChatModal').classList.add('hidden'); }
+
+    // MATANGAZO, MAINTENANCE MODE, TARGETED BANNER & POLLS
+    async function tumaTangazo() {
+        const db = getClient();
+        const msg = document.getElementById('broadcastText').value.trim();
+        const expDate = document.getElementById('broadcastExpiryDate').value;
+        if (!msg) return alert('Andika ujumbe wa tangazo kwanza.');
+        const finalMsg = expDate ? `${msg} (Mwisho: ${expDate})` : msg;
+        await db.from('maduka').upsert({ simu: 'SYSTEM_ANNOUNCEMENT', jina_duka: finalMsg, data: { updatedAt: new Date().toISOString(), expiry: expDate } }, { onConflict: 'simu' });
+        logAdminAction('Aliweka tangazo hewani'); alert('📣 Tangazo limewekwa hewani!');
+    }
+
+    async function futaTangazo() {
+        const db = getClient();
+        await db.from('maduka').delete().eq('simu', 'SYSTEM_ANNOUNCEMENT');
+        document.getElementById('broadcastText').value = '';
+        alert('🗑️ Tangazo limeondolewa.');
+    }
+
+    async function toggleMaintenanceMode() {
+        const isMaint = document.getElementById('maintenanceModeChk').checked;
+        adminCfg.maintenanceMode = isMaint; saveAdminConfig();
+        const db = getClient();
+        if (isMaint) {
+            await db.from('maduka').upsert({ simu: 'SYSTEM_ANNOUNCEMENT', jina_duka: '🛠️ MATENGENEZO YA MFUMO: Tunaboresha Duka Langu PRO kwa dakika chache. Taarifa zako ziko salama.', data: { maintenance: true } }, { onConflict: 'simu' });
+            alert('🛠️ Hali ya Matengenezo imewashwa!');
+        } else {
+            await futaTangazo();
+        }
+    }
+
+    async function forceClientsRefresh() {
+        const db = getClient();
+        await db.from('maduka').upsert({ simu: 'SYSTEM_ANNOUNCEMENT', jina_duka: '✨ MABORESHO MAPYA YAMEWEKWA! Tafadhali funga na ufungue upya programu yako (Refresh) kupata vipengele vipya.', data: { forceRefresh: Date.now() } }, { onConflict: 'simu' });
+        logAdminAction('Alituma ishara ya Force App Refresh');
+        alert('🔄 Tangazo la ku-refresh programu limetumwa kwa wateja wote!');
+    }
+
+    async function sendTargetedShopMessage() {
+        const db = getClient();
+        const phone = document.getElementById('targetShopPhone').value.trim();
+        const msg = document.getElementById('targetShopMsg').value.trim();
+        if (!phone || !msg) return alert('Weka namba ya simu na ujumbe.');
+        const rec = allMaduka.find(m => m.simu === phone);
+        if (!rec || !rec.data) return alert('Duka lenye namba hiyo halijapatikana.');
+        rec.data.shop.personalBanner = msg;
+        await db.from('maduka').update({ data: rec.data }).eq('simu', phone);
+        document.getElementById('targetShopMsg').value = '';
+        logAdminAction('Alituma ujumbe binafsi kwa ' + phone);
+        alert('📩 Ujumbe binafsi umetumwa kwenye duka la ' + (rec.jina_duka || phone));
+    }
+
+    async function publishQuickPoll() {
+        const q = document.getElementById('pollQuestionInput').value.trim();
+        if (!q) return alert('Andika swali la kura ya maoni.');
+        const db = getClient();
+        await db.from('maduka').upsert({ simu: 'SYSTEM_ANNOUNCEMENT', jina_duka: '🗳️ KURA YA MAONI: ' + q + ' (Jibu kupitia kitufe cha 🎧 Msaada chini kulia)', data: { poll: q } }, { onConflict: 'simu' });
+        document.getElementById('pollQuestionInput').value = '';
+        alert('🗳️ Swali la maoni limetangazwa kwa wateja!');
+    }
+    // =========================================================
+    // USIMAMIZI WA MADUKA 42+, INSPECTOR, CRM & RESET PIN
+    // =========================================================
+    function renderShopsList() {
+        const shopsDiv = document.getElementById('shopsList');
+        const q = (document.getElementById('searchShopInput')?.value || '').toLowerCase();
+        const typeFlt = document.getElementById('typeFilterSelect')?.value || 'all';
+        const smartFlt = document.getElementById('smartFilterSelect')?.value || 'all';
+
+        const filtered = allMaduka.filter(m => {
+            const shopId = String(m.data?.shop?.id || '');
+            const name = (m.jina_duka || '').toLowerCase();
+            const phone = (m.simu || '').toLowerCase();
+            const sType = m.data?.shop?.shopType || 'general';
+            const note = (adminCfg.notes[m.simu] || '').toLowerCase();
+
+            if (!(name.includes(q) || phone.includes(q) || shopId.includes(q) || note.includes(q))) return false;
+
+            if (typeFlt === 'custom_group') {
+                if (['general', 'phone', 'clothes', 'cosmetics', 'wakala'].includes(sType)) return false;
+            } else if (typeFlt !== 'all' && sType !== typeFlt) return false;
+
             const exp = m.data?.shop?.expiryDate;
             const siku = exp ? Math.ceil((new Date(exp) - new Date()) / 86400000) : 0;
-            const prodCount = Array.isArray(m.data?.products) ? m.data.products.length : 0;
-            const salesCount = Array.isArray(m.data?.sales) ? m.data.sales.length : 0;
-            const hali = m.data?.shop?.suspended ? 'Limezuiwa' : (siku > 0 ? 'Hai' : 'Kimeisha');
-            csv += `"${(m.jina_duka || '').replace(/"/g, '')}","${m.simu || ''}",${shopId},${Math.max(0, siku)},${prodCount},${salesCount},${hali}\n`;
+            const isSusp = !!m.data?.shop?.suspended;
+            const metrics = getShopMetrics(m);
+            const pin = String(m.data?.shop?.pin || '1234');
+
+            if (smartFlt === 'active') return siku > 0 && !isSusp;
+            if (smartFlt === 'expiring_soon') return siku > 0 && siku <= 3 && !isSusp;
+            if (smartFlt === 'expired') return siku <= 0 || isSusp;
+            if (smartFlt === 'winback') return siku <= -15;
+            if (smartFlt === 'dormant') return metrics.txns === 0;
+            if (smartFlt === 'vip') return metrics.items >= 50 || metrics.txns >= 100 || !!m.data?.shop?.isVip;
+            if (smartFlt === 'weak_pin') return pin === '1234' || pin === '0000';
+            if (smartFlt === 'promise') return !!adminCfg.promises[m.simu];
+            return true;
         });
-        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+
+        document.getElementById('shopCountBadge').textContent = filtered.length;
+        if (filtered.length === 0) {
+            shopsDiv.innerHTML = '<p class="text-xs text-muted">Hakuna duka lililopatikana.</p>';
+            return;
+        }
+
+        shopsDiv.innerHTML = filtered.map(m => {
+            const shopId = m.data?.shop?.id || '----';
+            const isSusp = !!m.data?.shop?.suspended;
+            const isVip = !!m.data?.shop?.isVip;
+            const sType = m.data?.shop?.shopType || 'general';
+            const typeLabel = SHOP_TYPE_LABELS[sType] || ('🌟 ' + sType);
+            const exp = m.data?.shop?.expiryDate;
+            const siku = exp ? Math.ceil((new Date(exp) - new Date()) / 86400000) : 0;
+            const metrics = getShopMetrics(m);
+            const health = getCustomerHealthScore(m, metrics);
+            const ltv = allMalipo.filter(p => String(p.shop_id) === String(shopId) && !p.refunded).reduce((s, x) => s + Number(x.kiasi || 0), 0);
+            const note = adminCfg.notes[m.simu] || '';
+            const promise = adminCfg.promises[m.simu] || '';
+            const called = adminCfg.callLogs[m.simu] || '';
+
+            let badgeHtml = isSusp ? `<span class="badge-gray">🚫 Limezuiwa</span>` :
+                (siku > 3 ? `<span class="badge">Hai (${siku}d)</span>` :
+                (siku > 0 ? `<span class="badge-amber">Inaisha (${siku}d)</span>` : `<span class="badge-red">Kimeisha</span>`));
+
+            const safeName = (m.jina_duka || 'Duka Langu').replace(/'/g, "\\'");
+            const safePhone = (m.simu || '').replace(/'/g, "\\'");
+
+            return `
+                <div class="list-item" style="${isSusp ? 'opacity:0.75;border-color:#dc2626;' : (isVip ? 'border-color:#a855f7;' : '')}">
+                    <div class="flex-between" style="align-items:flex-start;">
+                        <div>
+                            <strong>${isVip ? '👑 ' : ''}${m.jina_duka || 'Duka Bila Jina'}</strong>
+                            ${metrics.txns >= 100 ? '<span class="badge-purple" style="margin-left:3px;">🏅 Hodari</span>' : ''}
+                            <br>
+                            <span class="badge-type">${typeLabel}</span>
+                            <span class="badge-type" style="background:#064e3b;color:#6ee7b7;border-color:#059669;">Afya: ${health}%</span>
+                            <span class="badge-type" style="background:#1e293b;color:#38bdf8;border-color:#334155;">LTV: TZS ${ltv.toLocaleString()}</span>
+                            <br>
+                            <small class="text-muted">📞 ${m.simu || '-'} | ID: <b>${shopId}</b> ${called ? '• ✅ Alipigiwa ' + called : ''}</small><br>
+                            <small style="color:#38bdf8;">📦 ${metrics.itemLbl}: <b>${metrics.items}</b> | 🛒 ${metrics.txnLbl}: <b>${metrics.txns}</b></small>
+                            ${note ? `<div class="text-xs text-amber" style="margin-top:3px;">📝 ${note}</div>` : ''}
+                            ${promise ? `<div class="text-xs" style="color:#a78bfa;">📅 Ahadi ya Kulipa: <b>${promise}</b></div>` : ''}
+                        </div>
+                        ${badgeHtml}
+                    </div>
+                    <div class="flex-wrap" style="margin-top:8px;">
+                        <button onclick="jazaFomuKodi('${shopId}', '${safeName}', '${safePhone}')" class="btn-xs bg-emerald">🔑 Kodi</button>
+                        <button onclick="ongezaSikuHewani('${safePhone}', '${safeName}')" class="btn-xs bg-indigo">⚡ +Siku</button>
+                        <button onclick="openShopInspector('${safePhone}')" class="btn-xs bg-cyan">🔍 Kagua/CRM</button>
+                        <button onclick="openChangeTypeModal('${safePhone}', '${safeName}', '${sType}')" class="btn-xs bg-purple">🔄 Aina</button>
+                        ${safePhone ? `<a href="tel:${safePhone}" onclick="markShopCalled('${safePhone}')" class="btn-xs bg-blue" style="text-decoration:none;color:#fff;">📞 Piga</a>` : ''}
+                        ${safePhone ? `<button onclick="kumbushaMtejaLipia('${safePhone}', '${safeName}', ${siku})" class="btn-xs bg-amber">💬 Kumbusha</button>` : ''}
+                        ${safePhone ? `<button onclick="badiliHaliDuka('${safePhone}', '${safeName}')" class="btn-xs ${isSusp ? 'bg-emerald' : 'bg-red'}">${isSusp ? '✅ Fungua' : '🚫 Zuia'}</button>` : ''}
+                    </div>
+                </div>`;
+        }).join('');
+    }
+
+    function markShopCalled(phone) {
+        adminCfg.callLogs[phone] = new Date().toISOString().split('T')[0];
+        saveAdminConfig(); renderShopsList();
+    }
+
+    function openShopInspector(phone) {
+        const rec = allMaduka.find(m => m.simu === phone);
+        if (!rec) return;
+        const d = rec.data || {};
+        const s = d.shop || {};
+        const metrics = getShopMetrics(rec);
+        const binCount = (d.recycleBin || []).length + (d.modCustom?.recycleBin || []).length;
+
+        document.getElementById('inspTitle').textContent = `🔍 ${rec.jina_duka} (ID: ${s.id || '-'})`;
+        document.getElementById('inspBody').innerHTML = `
+            <div class="sub-card">
+                <div><b>Simu:</b> ${rec.simu} | <b>PIN ya Bosi:</b> <span class="text-amber">${s.pin || '1234'}</span></div>
+                <div><b>Aina:</b> ${SHOP_TYPE_LABELS[s.shopType || 'general'] || s.shopType} | <b>Hali VIP:</b> ${s.isVip ? '👑 Ndiyo' : 'Kawaida'}</div>
+                <div><b>Stoku:</b> ${metrics.items} | <b>Mauzo:</b> ${metrics.txns} | <b>Tupio la Duka (Staff Audit):</b> ${binCount}</div>
+            </div>
+            <div class="grid-2">
+                <button onclick="resetClientBossPin('${rec.simu}')" class="btn-sm bg-amber" style="justify-content:center;">🔐 Reset PIN (1234)</button>
+                <button onclick="toggleShopVipStatus('${rec.simu}')" class="btn-sm bg-purple" style="justify-content:center;">👑 Badili Hali VIP</button>
+                <button onclick="changeClientPhoneNumber('${rec.simu}')" class="btn-sm bg-blue" style="justify-content:center;">📱 Badili Simu</button>
+                <button onclick="downloadSingleShopBackup('${rec.simu}')" class="btn-sm bg-emerald" style="justify-content:center;">📦 Pakua Backup</button>
+            </div>
+            <div class="grid-2">
+                <button onclick="generateMerchantCertificate('${rec.simu}')" class="btn-sm bg-indigo" style="justify-content:center;">🏆 Cheti cha Mteja</button>
+                <button onclick="softDeleteShop('${rec.simu}')" class="btn-sm bg-red" style="justify-content:center;">🗑️ Futa Duka</button>
+            </div>
+            <div class="sub-card">
+                <label class="lbl">📝 Kumbukumbu za Siri za Admin (CRM Note):</label>
+                <input type="text" id="inspNoteInp" value="${(adminCfg.notes[rec.simu] || '').replace(/"/g, '&quot;')}" placeholder="mf. Wakala wa Kariakoo...">
+                <label class="lbl">📅 Tarehe ya Ahadi ya Kulipa (Promise-to-Pay):</label>
+                <input type="date" id="inspPromiseInp" value="${adminCfg.promises[rec.simu] || ''}">
+                <button onclick="saveShopCrmMeta('${rec.simu}')" class="bg-emerald" style="margin-top:6px;">💾 Hifadhi Taarifa za CRM</button>
+            </div>`;
+        document.getElementById('shopInspectorModal').classList.remove('hidden');
+    }
+
+    async function resetClientBossPin(phone) {
+        const newPin = prompt('Weka PIN mpya ya Bosi kwa duka hili:', '1234');
+        if (!newPin) return;
+        const rec = allMaduka.find(m => m.simu === phone);
+        if (!rec || !rec.data) return;
+        rec.data.shop.pin = newPin.trim();
+        const db = getClient();
+        await db.from('maduka').update({ data: rec.data }).eq('simu', phone);
+        logAdminAction(`Alibadilisha PIN ya Bosi (${phone}) kuwa ${newPin}`);
+        alert('🔐 PIN ya Bosi imebadilishwa kuwa: ' + newPin); openShopInspector(phone);
+    }
+
+    async function toggleShopVipStatus(phone) {
+        const rec = allMaduka.find(m => m.simu === phone);
+        if (!rec || !rec.data) return;
+        rec.data.shop.isVip = !rec.data.shop.isVip;
+        const db = getClient();
+        await db.from('maduka').update({ data: rec.data }).eq('simu', phone);
+        logAdminAction(`Alibadilisha hali ya VIP kwa ${phone}`);
+        pakiaTaarifa(); openShopInspector(phone);
+    }
+
+    async function changeClientPhoneNumber(oldPhone) {
+        const newPhone = prompt('Ingiza namba MPYA ya simu ya mteja (mf. 0712345678):');
+        if (!newPhone || newPhone.trim().length < 9) return alert('Weka namba sahihi.');
+        const cleanNew = newPhone.trim();
+        const rec = allMaduka.find(m => m.simu === oldPhone);
+        if (!rec) return;
+        rec.data.shop.phone = cleanNew;
+        const db = getClient();
+        await db.from('maduka').upsert({ simu: cleanNew, jina_duka: rec.jina_duka, data: rec.data }, { onConflict: 'simu' });
+        await db.from('maduka').delete().eq('simu', oldPhone);
+        logAdminAction(`Alihamisha duka kutoka ${oldPhone} kwenda ${cleanNew}`);
+        document.getElementById('shopInspectorModal').classList.add('hidden');
+        alert('📱 Namba imebadilishwa kikamilifu!'); pakiaTaarifa();
+    }
+
+    function downloadSingleShopBackup(phone) {
+        const rec = allMaduka.find(m => m.simu === phone);
+        if (!rec) return;
         const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
-        a.download = `Ripoti_Admin_DukaLangu_${new Date().toISOString().split('T')[0]}.csv`;
+        a.href = URL.createObjectURL(new Blob([JSON.stringify(rec.data)], { type: 'application/json' }));
+        a.download = `Backup_${(rec.jina_duka || 'Duka').replace(/\s+/g, '_')}_${phone}.json`;
         a.click();
+    }
+
+    function generateMerchantCertificate(phone) {
+        const rec = allMaduka.find(m => m.simu === phone);
+        if (!rec) return;
+        const win = window.open('', '_blank');
+        win.document.write(`<html><head><title>Cheti - ${rec.jina_duka}</title><style>body{font-family:Georgia,serif;text-align:center;padding:40px;background:#fefce8;border:12px double #065f46;margin:20px;}h1{color:#065f46;font-size:32px;}h2{color:#b45309;font-size:28px;margin:20px 0;}p{font-size:16px;color:#1e293b;}</style></head><body><h1>🏆 CHETI CHA PONGEZI 🏆</h1><p>Uongozi wa <b>Duka Langu PRO</b> unatambua na kuthamini mchango wa:</p><h2>${rec.jina_duka}</h2><p>Kwa kuwa mfanyabiashara wa mfano katika kutunza hesabu za biashara kidijitali na kukuza uchumi.</p><p style="margin-top:30px;font-size:13px;">Shop ID: ${rec.data?.shop?.id || '-'} • Tarehe: ${new Date().toISOString().split('T')[0]}</p><script>window.onload=function(){window.print();}<\/script></body></html>`);
+        win.document.close();
+    }
+
+    async function softDeleteShop(phone) {
+        if (!confirm('Unataka kufuta duka hili na kulipeleka kwenye Tupio la Admin?')) return;
+        const rec = allMaduka.find(m => m.simu === phone);
+        if (!rec) return;
+        adminCfg.recycleBin.unshift({ deletedDate: new Date().toISOString().split('T')[0], record: rec });
+        saveAdminConfig();
+        const db = getClient();
+        await db.from('maduka').delete().eq('simu', phone);
+        logAdminAction(`Alifuta duka: ${rec.jina_duka} (${phone})`);
+        document.getElementById('shopInspectorModal').classList.add('hidden');
+        pakiaTaarifa();
+    }
+
+    async function restoreShopFromAdminBin(idx) {
+        const item = adminCfg.recycleBin[idx];
+        if (!item) return;
+        const db = getClient();
+        await db.from('maduka').upsert(item.record, { onConflict: 'simu' });
+        adminCfg.recycleBin.splice(idx, 1);
+        saveAdminConfig();
+        logAdminAction(`Alirudisha duka kutoka tupioni: ${item.record.jina_duka}`);
+        alert('♻️ Duka limerudishwa kikamilifu!'); pakiaTaarifa();
+    }
+
+    function saveShopCrmMeta(phone) {
+        adminCfg.notes[phone] = document.getElementById('inspNoteInp').value.trim();
+        const pr = document.getElementById('inspPromiseInp').value;
+        if (pr) adminCfg.promises[phone] = pr; else delete adminCfg.promises[phone];
+        saveAdminConfig(); renderShopsList(); alert('💾 Taarifa za CRM zimehifadhiwa!');
+    }
+
+    function openChangeTypeModal(phone, shopName, currentType) {
+        document.getElementById('changeTypePhone').value = phone;
+        document.getElementById('changeTypeShopLabel').textContent = `Duka: ${shopName} (${phone})`;
+        document.getElementById('newShopTypeSelect').value = currentType || 'general';
+        document.getElementById('changeTypeModal').classList.remove('hidden');
+    }
+
+    async function saveNewShopType() {
+        const db = getClient(), phone = document.getElementById('changeTypePhone').value, newType = document.getElementById('newShopTypeSelect').value;
+        const rec = allMaduka.find(m => m.simu === phone);
+        if (!rec || !rec.data) return;
+        rec.data.shop.shopType = newType;
+        await db.from('maduka').update({ data: rec.data }).eq('simu', phone);
+        document.getElementById('changeTypeModal').classList.add('hidden');
+        logAdminAction(`Alibadilisha aina ya duka (${phone}) kuwa ${newType}`);
+        alert('✅ Aina ya duka imebadilishwa hewani!'); pakiaTaarifa();
+    }
+
+    async function badiliHaliDuka(phone, shopName) {
+        const db = getClient(), rec = allMaduka.find(m => m.simu === phone);
+        if (!rec || !rec.data) return;
+        const cur = !!rec.data.shop.suspended;
+        if (!confirm(cur ? `Fungua akaunti ya "${shopName}"?` : `Zuia (Suspend) akaunti ya "${shopName}"?`)) return;
+        rec.data.shop.suspended = !cur;
+        await db.from('maduka').update({ data: rec.data }).eq('simu', phone);
+        logAdminAction(`${rec.data.shop.suspended ? 'Alizuia' : 'Alifungua'} duka: ${shopName}`);
+        pakiaTaarifa();
+    }
+
+    async function ongezaSikuHewani(phone, shopName) {
+        const db = getClient(), days = Number(prompt(`Ongeza siku ngapi hewani kwa "${shopName}"?`, "30"));
+        if (!days || days <= 0) return;
+        const rec = allMaduka.find(m => m.simu === phone);
+        if (!rec || !rec.data) return;
+        const curExp = rec.data.shop?.expiryDate ? new Date(rec.data.shop.expiryDate) : new Date();
+        const base = curExp > new Date() ? curExp : new Date();
+        rec.data.shop.expiryDate = new Date(base.getTime() + days * 86400000).toISOString();
+        await db.from('maduka').update({ data: rec.data }).eq('simu', phone);
+        logAdminAction(`Aliongeza siku ${days} hewani kwa ${shopName}`);
+        alert(`🎉 Siku ${days} zimeongezwa kwa ${shopName}!`); pakiaTaarifa();
+    }
+
+    function kumbushaMtejaLipia(phone, shopName, siku) {
+        let num = phone.replace(/\D/g, ''); if (num.startsWith('0')) num = '255' + num.slice(1);
+        const hali = siku > 0 ? `kifurushi chako kinakaribia kuisha (zimebaki siku ${siku})` : `kifurushi chako kimeisha muda`;
+        const msg = `Habari *${shopName}*, tunakukumbusha kuwa ${hali} kwenye *Duka Langu PRO*.\n\n${adminCfg.paymentInfo}\nAsante!`;
+        window.open("https://" + "wa.me/" + num + "?text=" + encodeURIComponent(msg), '_blank');
+    }
+
+    // BULK OPERATIONS
+    function openBulkActionModal() { document.getElementById('bulkActionModal').classList.remove('hidden'); }
+
+    async function grantBulkFreeDays() {
+        const days = Number(prompt('Toa siku ngapi za bure kwa maduka YOTE yaliyo hai sasa?', '3'));
+        if (!days || days <= 0) return;
+        const db = getClient();
+        let count = 0;
+        for (const m of allMaduka) {
+            const exp = m.data?.shop?.expiryDate;
+            const siku = exp ? Math.ceil((new Date(exp) - new Date()) / 86400000) : 0;
+            if (siku > 0 && !m.data?.shop?.suspended) {
+                m.data.shop.expiryDate = new Date(new Date(exp).getTime() + days * 86400000).toISOString();
+                await db.from('maduka').update({ data: m.data }).eq('simu', m.simu);
+                count++;
+            }
+        }
+        logAdminAction(`Alitoa ofa ya siku ${days} kwa maduka ${count}`);
+        alert(`🎁 Siku ${days} zimeongezwa kwa maduka ${count}!`); pakiaTaarifa();
+    }
+
+    function sendWelcomeBlastToday() {
+        const today = new Date().toISOString().split('T')[0];
+        const newOnes = allMaduka.filter(m => {
+            const exp = m.data?.shop?.expiryDate || '';
+            const daysLeft = exp ? Math.ceil((new Date(exp) - new Date()) / 86400000) : 0;
+            return daysLeft === 14 || daysLeft === 13;
+        });
+        if (!newOnes.length) return alert('Hakuna wateja wapya wa leo.');
+        const nums = newOnes.map(m => m.simu).join(', ');
+        navigator.clipboard.writeText(nums);
+        alert(`📲 Namba za wateja wapya (${newOnes.length}) zimekopiwa:\n${nums}`);
+    }
+
+    function copyBulkExpiredPhones() {
+        const expOnes = allMaduka.filter(m => {
+            const exp = m.data?.shop?.expiryDate;
+            const siku = exp ? Math.ceil((new Date(exp) - new Date()) / 86400000) : 0;
+            return siku <= 0 && m.simu;
+        });
+        if (!expOnes.length) return alert('Hakuna maduka yaliyoisha muda.');
+        const nums = expOnes.map(m => m.simu).join(',');
+        navigator.clipboard.writeText(nums);
+        alert(`✉️ Namba ${expOnes.length} za walioisha muda zimekopiwa kwa ajili ya Bulk SMS!`);
+    }
+
+    async function cleanEmptyTrialShops() {
+        const empties = allMaduka.filter(m => {
+            const exp = m.data?.shop?.expiryDate;
+            const siku = exp ? Math.ceil((new Date(exp) - new Date()) / 86400000) : 0;
+            const met = getShopMetrics(m);
+            return siku <= -16 && met.items === 0 && met.txns === 0;
+        });
+        if (!empties.length) return alert('✅ Hakuna akaunti tupu za majaribio za kusafisha.');
+        if (!confirm(`Zimepatikana akaunti tupu ${empties.length} zilizokufa zaidi ya siku 30 zilizopita. Zifutwe?`)) return;
+        const db = getClient();
+        for (const m of empties) await db.from('maduka').delete().eq('simu', m.simu);
+        logAdminAction(`Alisafisha akaunti tupu ${empties.length}`);
+        alert(`🧹 Akaunti ${empties.length} zimefutwa!`); pakiaTaarifa();
+    }
+
+    // =========================================================
+    // VIFURUSHI, KODI, RISITI, MABALOZI & GHARAMA ZA ADMIN
+    // =========================================================
+    function populatePackageDropdown() {
+        const sel = document.getElementById('planSelect');
+        if (!sel) return;
+        sel.innerHTML = adminCfg.packages.map(p => `<option value="${p.id}">${p.name} - TZS ${Number(p.price).toLocaleString()}</option>`).join('') +
+            `<option value="custom">🎁 Ofa / Siku Maalum / Mkopo (BNPL)</option>`;
+    }
+
+    function toggleCustomDays() {
+        document.getElementById('customDaysBox').classList.toggle('hidden', document.getElementById('planSelect').value !== 'custom');
+    }
+
+    function addCustomPackage() {
+        const name = document.getElementById('newPkgName').value.trim();
+        const days = Number(document.getElementById('newPkgDays').value);
+        const price = Number(document.getElementById('newPkgPrice').value);
+        if (!name || days <= 0 || isNaN(price)) return alert('Jaza jina, siku na bei.');
+        adminCfg.packages.push({ id: 'pkg_' + Date.now(), name: `${name} (Siku ${days})`, days: days, price: price });
+        ['newPkgName', 'newPkgDays', 'newPkgPrice'].forEach(i => document.getElementById(i).value = '');
+        saveAdminConfig(); populatePackageDropdown(); renderAgentsAndFinance();
+    }
+
+    function createPromoVoucher() {
+        const code = document.getElementById('promoCodeInp').value.trim().toUpperCase();
+        const days = Number(document.getElementById('promoDaysInp').value) || 30;
+        const agent = document.getElementById('promoAgentInp').value.trim();
+        if (!code) return alert('Weka kodi ya vocha.');
+        adminCfg.vouchers.unshift({ code: code, days: days, agent: agent, used: false });
+        ['promoCodeInp', 'promoDaysInp', 'promoAgentInp'].forEach(i => document.getElementById(i).value = '');
+        saveAdminConfig(); renderAgentsAndFinance();
+    }
+
+    function registerAffiliateAgent() {
+        const name = document.getElementById('regAgentName').value.trim();
+        const phone = document.getElementById('regAgentPhone').value.trim();
+        const rate = Number(document.getElementById('regAgentTier').value) || 30;
+        if (!name) return alert('Weka jina la balozi.');
+        adminCfg.agents.unshift({ name: name, phone: phone, rate: rate, code: 'BAL-' + Math.floor(100 + Math.random() * 900) });
+        ['regAgentName', 'regAgentPhone'].forEach(i => document.getElementById(i).value = '');
+        saveAdminConfig(); renderAgentsAndFinance();
+    }
+
+    function recordAgentPayout(agentName, dueAmt) {
+        const paid = Number(prompt(`Kiasi unachomlipa balozi ${agentName} (TZS):`, dueAmt));
+        if (!paid || paid <= 0) return;
+        adminCfg.payouts.unshift({ agent: agentName, amount: paid, date: new Date().toISOString().split('T')[0] });
+        logAdminAction(`Alimlipa balozi ${agentName} TZS ${paid.toLocaleString()}`);
+        saveAdminConfig(); renderAgentsAndFinance();
+    }
+
+    function addAdminExpense() {
+        const desc = document.getElementById('adminExpDesc').value.trim();
+        const amt = Number(document.getElementById('adminExpAmt').value);
+        if (!desc || amt <= 0) return;
+        adminCfg.expenses.unshift({ desc: desc, amt: amt, date: new Date().toISOString().split('T')[0] });
+        ['adminExpDesc', 'adminExpAmt'].forEach(i => document.getElementById(i).value = '');
+        saveAdminConfig(); renderAgentsAndFinance(); pakiaTaarifa();
     }
 
     function jazaFomuKodi(id, name, phone) {
         if (id && id !== '----') document.getElementById('clientShopId').value = id;
         document.getElementById('clientShopName').value = name;
         document.getElementById('clientPhone').value = phone;
+        switchAdminTab('maduka');
         window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    async function ongezaSikuHewani(phone, shopName) {
-        const db = getClient();
-        if (!phone) return alert('Duka hili halina namba ya simu.');
-        const sikuStr = prompt(`Unataka kuongeza siku ngapi hewani (Cloud) kwa duka la "${shopName}"?`, "30");
-        const days = Number(sikuStr);
-        if (!days || days <= 0) return;
-
-        const rec = allMaduka.find(m => m.simu === phone);
-        if (!rec || !rec.data) return alert('Taarifa za duka hazijapatikana.');
-
-        const currentExp = rec.data.shop?.expiryDate ? new Date(rec.data.shop.expiryDate) : new Date();
-        const base = currentExp > new Date() ? currentExp : new Date();
-        rec.data.shop.expiryDate = new Date(base.getTime() + days * 86400000).toISOString();
-
-        const { error } = await db.from('maduka').update({ data: rec.data }).eq('simu', phone);
-        if (error) {
-            alert('❌ Imeshindwa kusasisha hewani: ' + error.message);
-        } else {
-            alert(`🎉 Siku ${days} zimeongezwa moja kwa moja hewani kwa ${shopName}!`);
-            pakiaTaarifa();
-        }
-    }
-
-    function kumbushaMtejaLipia(phone, shopName, siku) {
-        let num = phone.replace(/\D/g, '');
-        if (num.startsWith('0')) num = '255' + num.slice(1);
-        const hali = siku > 0 ? `kifurushi chako kinakaribia kuisha (zimebaki siku ${siku})` : `kifurushi chako kimeisha muda`;
-        const msg = `Habari *${shopName}*, tunakukumbusha kwa upendo kuwa ${hali} kwenye mfumo wa *Duka Langu PRO*.\n\nLipia *TSh 5,000* (Mwezi 1) au *TSh 50,000* (Mwaka 1) ili uendelee kutunza hesabu zako salama. Asante!`;
-        window.open("https://" + "wa.me/" + num + "?text=" + encodeURIComponent(msg), '_blank');
     }
 
     async function tengenezaKodi() {
@@ -443,63 +1468,203 @@
         const id = Number(document.getElementById('clientShopId').value);
         const shopName = document.getElementById('clientShopName').value.trim();
         const phone = document.getElementById('clientPhone').value.trim();
-        const plan = document.getElementById('planSelect').value;
+        const planVal = document.getElementById('planSelect').value;
         const wakala = document.getElementById('agentName').value.trim();
+        const txnRef = document.getElementById('txnRefInput').value.trim();
+        const autoCloud = document.getElementById('autoActivateCloudChk').checked;
+        const isCredit = document.getElementById('isCreditSubChk').checked;
+
         if (!id || id < 1000) return alert('Weka Shop ID sahihi ya tarakimu 4.');
 
-        let days = 30;
-        let kiasi = 5000;
-        let kifurushiLabel = "Mwezi 1 (Siku 30)";
+        if (txnRef && allMalipo.some(p => (p.jina_duka || '').includes(txnRef))) {
+            if (!confirm(`⚠️ TAHADHARI: Namba ya muamala "${txnRef}" imeshatumika awali! Unataka kuendelea?`)) return;
+        }
 
-        if (plan === "365") {
-            days = 365;
-            kiasi = 50000;
-            kifurushiLabel = "Mwaka 1 (Siku 365)";
-        } else if (plan === "custom") {
+        let days = 30, kiasi = 5000, label = 'Mwezi 1 (Siku 30)';
+        if (planVal === 'custom') {
             days = Number(document.getElementById('customDaysInput').value);
-            if (!days || days <= 0) return alert('Weka idadi sahihi ya siku za ofa.');
-            kiasi = 0;
-            kifurushiLabel = `Ofa Maalum (Siku ${days})`;
+            kiasi = Number(document.getElementById('customAmtInput').value) || 0;
+            if (!days || days <= 0) return alert('Weka idadi sahihi ya siku.');
+            label = isCredit ? `Mkopo BNPL (Siku ${days})` : `Ofa Maalum (Siku ${days})`;
+        } else {
+            const pkg = adminCfg.packages.find(p => String(p.id) === String(planVal));
+            if (pkg) { days = pkg.days; kiasi = isCredit ? 0 : pkg.price; label = pkg.name + (isCredit ? ' [MKOPO]' : ''); }
         }
 
         const code = `${id * SECRET_MULTIPLIER}-${days}`;
-
-        lastGeneratedInfo = { code, shopName: shopName || 'Mfanyabiashara', phone, label: kifurushiLabel };
+        lastGeneratedInfo = { code, shopName: shopName || 'Mfanyabiashara', phone, label, kiasi, days, wakala, txnRef };
         document.getElementById('generatedCode').textContent = code;
         document.getElementById('resultBox').style.display = 'block';
 
         const btn = document.getElementById('genBtn');
-        btn.textContent = 'Inahifadhi malipo...';
-        btn.disabled = true;
+        btn.textContent = 'Inahifadhi...'; btn.disabled = true;
 
-        const jinaLaKuhifadhi = wakala ? `${shopName || 'Duka'} [Wakala: ${wakala}]` : (shopName || null);
+        let metaTag = shopName || 'Duka';
+        if (wakala) metaTag += ` [Wakala: ${wakala}]`;
+        if (txnRef) metaTag += ` [Ref: ${txnRef}]`;
 
-        const { error } = await db.from('malipo').insert([{
-            shop_id: String(id),
-            jina_duka: jinaLaKuhifadhi,
-            kifurushi: kifurushiLabel,
-            kiasi: kiasi,
-            kodi_ya_ufunguzi: code
-        }]);
+        await db.from('malipo').insert([{ shop_id: String(id), jina_duka: metaTag, kifurushi: label, kiasi: kiasi, kodi_ya_ufunguzi: code }]);
 
-        btn.textContent = '🔑 Tengeneza Kodi & Rekodi Malipo';
-        btn.disabled = false;
+        if (autoCloud && phone) {
+            const rec = allMaduka.find(m => m.simu === phone);
+            if (rec && rec.data) {
+                const curExp = rec.data.shop?.expiryDate ? new Date(rec.data.shop.expiryDate) : new Date();
+                const base = curExp > new Date() ? curExp : new Date();
+                rec.data.shop.expiryDate = new Date(base.getTime() + days * 86400000).toISOString();
+                await db.from('maduka').update({ data: rec.data }).eq('simu', phone);
+            }
+        }
 
-        if (!error) pakiaTaarifa();
+        logAdminAction(`Alitengeneza kodi ${code} (${label}) kwa ${shopName || id}`);
+        btn.textContent = '🔑 Tengeneza Kodi & Rekodi Malipo'; btn.disabled = false;
+        pakiaTaarifa();
     }
 
-    function kopiKodi() {
-        const text = document.getElementById('generatedCode').textContent;
-        navigator.clipboard.writeText(text);
-        alert('Imekopiwa: ' + text);
+    function kopiKodi() { navigator.clipboard.writeText(document.getElementById('generatedCode').textContent); alert('Imekopiwa!'); }
+    function buildActivationMessage() {
+        const { code, shopName, label } = lastGeneratedInfo;
+        return `🎉 Hongera *${shopName}*!\nMalipo yako ya *${label}* kwenye *Duka Langu PRO* yamekamilika.\n\n🔑 Kodi yako: *${code}*\n(Pia imewashwa hewani moja kwa moja ukifungua app na mtandao).\nAsante!`;
+    }
+    function tumaKodiWhatsApp() { let num = (lastGeneratedInfo.phone || '').replace(/\D/g, ''); if (num.startsWith('0')) num = '255' + num.slice(1); window.open("https://" + "wa.me/" + num + "?text=" + encodeURIComponent(buildActivationMessage()), '_blank'); }
+    function tumaKodiSMS() { window.open('sms:' + (lastGeneratedInfo.phone || '').replace(/\D/g, '') + '?body=' + encodeURIComponent(buildActivationMessage().replace(/\*/g, ''))); }
+    function printSubInvoice() {
+        const { code, shopName, label, kiasi, txnRef } = lastGeneratedInfo;
+        const win = window.open('', '_blank');
+        win.document.write(`<html><head><title>Risiti - ${shopName}</title><style>body{font-family:sans-serif;padding:30px;max-width:420px;margin:auto;border:2px solid #065f46;}h2{color:#065f46;}</style></head><body><h2>🧾 RISITI YA MALIPO</h2><p><b>Kampuni:</b> Duka Langu PRO</p><p><b>Mteja:</b> ${shopName}</p><p><b>Kifurushi:</b> ${label}</p><p><b>Kiasi:</b> TZS ${Number(kiasi).toLocaleString()}</p><p><b>Muamala:</b> ${txnRef || '-'}</p><p><b>Kodi:</b> ${code}</p><p><b>Tarehe:</b> ${new Date().toISOString().split('T')[0]}</p><script>window.onload=function(){window.print();}<\/script></body></html>`);
+        win.document.close();
     }
 
-    function tumaKodiWhatsApp() {
-        const { code, shopName, phone, label } = lastGeneratedInfo;
-        let num = (phone || '').replace(/\D/g, '');
-        if (num.startsWith('0')) num = '255' + num.slice(1);
-        const msg = `🎉 Hongera *${shopName}*!\nMalipo yako ya *${label}* kwenye *Duka Langu PRO* yamekamilika.\n\n🔑 Kodi yako ya kufungua ni: *${code}*\n\n*Jinsi ya kuweka:*\n1. Fungua Duka Langu PRO\n2. Bonyeza kitufe cha *🔑 Kifurushi* juu kulia\n3. Andika kodi *${code}* kisha bonyeza *Fungua*.\n\nAsante kwa kufanya nasi biashara!`;
-        window.open("https://" + "wa.me/" + num + "?text=" + encodeURIComponent(msg), '_blank');
+    function renderAgentsAndFinance() {
+        document.getElementById('customPackagesList').innerHTML = adminCfg.packages.map((p, i) => `<div class="list-item flex-between"><span>🏷️ <b>${p.name}</b> — TZS ${Number(p.price).toLocaleString()}</span>${i > 1 ? `<button onclick="adminCfg.packages.splice(${i},1);saveAdminConfig();populatePackageDropdown();renderAgentsAndFinance();" class="btn-xs bg-red">X</button>` : ''}</div>`).join('');
+        document.getElementById('promoVouchersList').innerHTML = adminCfg.vouchers.slice(0, 8).map((v, i) => `<div class="list-item flex-between"><span>🎟️ <b>${v.code}</b> (${v.days}d) ${v.agent ? '• ' + v.agent : ''}</span><button onclick="adminCfg.vouchers.splice(${i},1);saveAdminConfig();renderAgentsAndFinance();" class="btn-xs bg-slate">Futa</button></div>`).join('');
+
+        const agentMap = {};
+        adminCfg.agents.forEach(a => { agentMap[a.name] = { count: 0, total: 0, rate: a.rate || 30, code: a.code || '' }; });
+        allMalipo.filter(p => !p.refunded && Number(p.kiasi) > 0).forEach(p => {
+            const m = (p.jina_duka || '').match(/\[Wakala:\s*(.+?)\]/);
+            if (m) {
+                const w = m[1];
+                if (!agentMap[w]) agentMap[w] = { count: 0, total: 0, rate: 30, code: '' };
+                agentMap[w].count += 1; agentMap[w].total += Number(p.kiasi);
+            }
+        });
+
+        document.getElementById('agentsDatalist').innerHTML = Object.keys(agentMap).map(n => `<option value="${n}">`).join('');
+        document.getElementById('agentsList').innerHTML = Object.entries(agentMap).map(([name, st]) => {
+            const earned = Math.round(st.total * (st.rate / 100));
+            const paidOut = (adminCfg.payouts || []).filter(x => x.agent === name).reduce((s, x) => s + Number(x.amount || 0), 0);
+            const balance = Math.max(0, earned - paidOut);
+            return `<div class="list-item"><div class="flex-between"><div><strong>🤝 ${name}</strong> ${st.code ? `<span class="badge-type">${st.code}</span>` : ''}<div class="text-xs text-muted">Wateja: <b>${st.count}</b> • Mauzo: TZS ${st.total.toLocaleString()} (${st.rate}%)</div><div class="text-xs">Kamisheni: <b class="text-green">TZS ${earned.toLocaleString()}</b> • Amelipwa: TZS ${paidOut.toLocaleString()} • Baki: <b class="text-amber">TZS ${balance.toLocaleString()}</b></div></div><button onclick="recordAgentPayout('${name.replace(/'/g, "\\'")}', ${balance})" class="btn-xs bg-emerald">💸 Lipa</button></div></div>`;
+        }).join('') || '<p class="text-xs text-muted">Hakuna rekodi za mabalozi bado.</p>';
+
+        const gross = allMalipo.filter(p => !p.refunded).reduce((s, x) => s + Number(x.kiasi || 0), 0);
+        const expTot = (adminCfg.expenses || []).reduce((s, x) => s + Number(x.amt || 0), 0);
+        const net = Math.max(0, gross - expTot);
+        document.getElementById('adminNetProfitSummary').innerHTML = `<div>Mapato Ghafi: <b>TZS ${gross.toLocaleString()}</b> | Gharama: <b class="text-red">TZS ${expTot.toLocaleString()}</b></div><div>Faida Halisi: <b class="text-green">TZS ${net.toLocaleString()}</b> | Akiba ya Kodi TRA (10%): <b class="text-amber">TZS ${Math.round(net * 0.1).toLocaleString()}</b></div>`;
+        document.getElementById('adminExpensesList').innerHTML = (adminCfg.expenses || []).slice(0, 6).map(e => `<div class="list-item flex-between"><span>💸 ${e.desc} (${e.date})</span><strong class="text-red">-TZS ${Number(e.amt).toLocaleString()}</strong></div>`).join('');
+        renderPaymentsList();
+    }
+
+    function renderPaymentsList() {
+        const q = (document.getElementById('searchPaymentInput')?.value || '').toLowerCase();
+        const list = allMalipo.filter(p => String(p.shop_id).includes(q) || (p.jina_duka || '').toLowerCase().includes(q) || (p.kodi_ya_ufunguzi || '').toLowerCase().includes(q));
+        document.getElementById('paymentsList').innerHTML = list.slice(0, 25).map(p => `
+            <div class="list-item flex-between">
+                <div>
+                    <strong>ID: ${p.shop_id}</strong> ${p.jina_duka ? '(' + p.jina_duka + ')' : ''}<br>
+                    <small class="text-muted">${p.kifurushi} • Kodi: <b>${p.kodi_ya_ufunguzi}</b></small>
+                </div>
+                <div style="text-align:right;">
+                    <strong class="text-green">+TZS ${Number(p.kiasi).toLocaleString()}</strong><br>
+                    <button onclick="deletePaymentRecord(${p.id})" class="btn-xs bg-red">Futa</button>
+                </div>
+            </div>`).join('') || '<p class="text-xs text-muted">Hakuna malipo yaliyopatikana.</p>';
+    }
+
+    async function deletePaymentRecord(payId) {
+        if (!confirm('Futa rekodi hii ya malipo?')) return;
+        const db = getClient();
+        await db.from('malipo').delete().eq('id', payId);
+        logAdminAction('Alifuta rekodi ya malipo ID: ' + payId);
+        pakiaTaarifa();
+    }
+
+    function savePaymentInstructions() { adminCfg.paymentInfo = document.getElementById('paymentInstructionsTxt').value.trim(); saveAdminConfig(); alert('💾 Maelekezo ya malipo yamehifadhiwa!'); }
+    function copyPaymentInstructions() { navigator.clipboard.writeText(adminCfg.paymentInfo || ''); alert('📋 Namba za malipo zimekopiwa!'); }
+    function shareClientAppLink() { const url = window.location.href.replace('admin.html', 'index.html'); window.open("https://" + "wa.me/?text=" + encodeURIComponent('🚀 Pakua na anza kutumia *Duka Langu PRO* bure siku 14 hapa: ' + url), '_blank'); }
+
+    // =========================================================
+    // TAKWIMU ZA SOKO, USALAMA, CHECKLIST & MIPANGILIO
+    // =========================================================
+    function renderAnalyticsAndSystem() {
+        const expSoon = allMaduka.filter(m => { const s = m.data?.shop?.expiryDate ? Math.ceil((new Date(m.data.shop.expiryDate) - new Date()) / 86400000) : 0; return s > 0 && s <= 3; }).length;
+        const unread = allSupportThreads.filter(t => t.data?.unreadAdmin).length;
+        document.getElementById('dailyChecklistBox').innerHTML = `
+            <div class="list-item">1. ${unread > 0 ? `<b class="text-red">⚠️ Kuna jumbe ${unread} mpya za msaada za kujibu!</b>` : '<b class="text-green">✅ Jumbe zote za msaada zimejibiwa.</b>'}</div>
+            <div class="list-item">2. ${expSoon > 0 ? `<b class="text-amber">⏳ Kuna maduka ${expSoon} yanaisha muda ndani ya siku 3 — yakumbushe!</b>` : '<b class="text-green">✅ Hakuna duka linaloisha muda ghafla leo.</b>'}</div>`;
+
+        const typeCount = {}, prodTally = {};
+        allMaduka.forEach(m => {
+            const t = m.data?.shop?.shopType || 'general';
+            typeCount[t] = (typeCount[t] || 0) + 1;
+            (m.data?.products || []).forEach(p => { prodTally[p.name] = (prodTally[p.name] || 0) + 1; });
+            (m.data?.modCustom?.products || []).forEach(p => { prodTally[p.name] = (prodTally[p.name] || 0) + 1; });
+        });
+        const topTypes = Object.entries(typeCount).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([k, v]) => `${SHOP_TYPE_LABELS[k] || k}: <b>${v}</b>`).join(' • ');
+        const topProds = Object.entries(prodTally).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([k, v]) => `${k} (${v})`).join(', ');
+        document.getElementById('marketAnalyticsBox').innerHTML = `
+            <div class="list-item"><b>🏆 Sekta Zinazoongoza:</b><br>${topTypes || '-'}</div>
+            <div class="list-item"><b>📦 Bidhaa Zinazouzwa Zaidi Nchini:</b><br>${topProds || 'Bado zinakusanywa'}</div>`;
+
+        document.getElementById('blacklistDisplayBox').innerHTML = (adminCfg.blacklist || []).map((b, i) => `<div class="list-item flex-between"><span>🚫 <b>${b.phone}</b> — ${b.reason}</span><button onclick="adminCfg.blacklist.splice(${i},1);saveAdminConfig();renderAnalyticsAndSystem();" class="btn-xs bg-slate">Ondoa</button></div>`).join('');
+        document.getElementById('adminRecycleBinList').innerHTML = (adminCfg.recycleBin || []).map((r, i) => `<div class="list-item flex-between"><span>🗑️ <b>${r.record.jina_duka}</b> (${r.record.simu})</span><button onclick="restoreShopFromAdminBin(${i})" class="btn-xs bg-emerald">♻️ Rudisha</button></div>`).join('') || '<p class="text-xs text-muted">Tupio liko wazi.</p>';
+        document.getElementById('adminAuditLogsList').innerHTML = (adminCfg.auditLogs || []).slice(0, 25).map(l => `<div class="list-item"><b>[${l.time}] (${l.role}):</b> ${l.action}</div>`).join('') || '<p class="text-xs text-muted">Hakuna kumbukumbu bado.</p>';
+    }
+
+    function addRegistrationBlacklist() {
+        const phone = document.getElementById('blacklistPhoneInp').value.trim();
+        if (!phone) return;
+        adminCfg.blacklist.unshift({ phone: phone, reason: document.getElementById('blacklistReasonInp').value.trim() || 'Imezuiwa na Admin' });
+        ['blacklistPhoneInp', 'blacklistReasonInp'].forEach(i => document.getElementById(i).value = '');
+        saveAdminConfig(); renderAnalyticsAndSystem();
+    }
+
+    function saveSecurityAndGoalSettings() {
+        if (currentAdminRole !== 'super') return alert('🛡️ Admin Mkuu pekee ndiye anayeweza kubadilisha mipangilio hii.');
+        adminCfg.adminPin = document.getElementById('cfgAdminPin').value.trim() || '2026';
+        adminCfg.subAdminPin = document.getElementById('cfgSubAdminPin').value.trim();
+        adminCfg.twoFaQ = document.getElementById('cfg2FaQ').value.trim();
+        adminCfg.twoFaA = document.getElementById('cfg2FaA').value.trim();
+        adminCfg.monthlyGoal = Number(document.getElementById('cfgMonthlyGoal').value) || 500000;
+        saveAdminConfig(); pakiaTaarifa(); alert('💾 Mipangilio ya Usalama na Lengo imehifadhiwa!');
+    }
+
+    function downloadFullCloudSnapshot() {
+        const blob = new Blob([JSON.stringify({ maduka: allMaduka, malipo: allMalipo, support: allSupportThreads, adminCfg: adminCfg })], { type: 'application/json' });
+        const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `Full_Cloud_Backup_${new Date().toISOString().split('T')[0]}.json`; a.click();
+    }
+
+    function shareDailyAdminSummaryWA() {
+        const today = new Date().toISOString().split('T')[0];
+        const todayRev = allMalipo.filter(p => (p.tarehe_malipo || '').startsWith(today)).reduce((s, x) => s + Number(x.kiasi || 0), 0);
+        const msg = `📊 *RIPOTI YA SIKU - ADMIN DUKA LANGU PRO (${today})*\n--------------------\n🏪 Jumla ya Maduka: *${allMaduka.length}*\n💰 Mapato ya Leo: *TZS ${todayRev.toLocaleString()}*\n🎧 Jumbe Zisizosomwa: *${allSupportThreads.filter(t => t.data?.unreadAdmin).length}*`;
+        window.open("https://" + "wa.me/?text=" + encodeURIComponent(msg), '_blank');
+    }
+
+    function openSandboxShop() { window.open(window.location.href.replace('admin.html', 'index.html'), '_blank'); }
+
+    function exportAdminCSV() {
+        let csv = 'Jina la Duka,Aina ya Duka,Namba ya Simu,Shop ID,Siku Zilizobaki,Stoku,Mauzo,Hali\n';
+        allMaduka.forEach(m => {
+            const shopId = m.data?.shop?.id || '-';
+            const sType = SHOP_TYPE_LABELS[m.data?.shop?.shopType || 'general'] || 'Kawaida';
+            const exp = m.data?.shop?.expiryDate;
+            const siku = exp ? Math.ceil((new Date(exp) - new Date()) / 86400000) : 0;
+            const met = getShopMetrics(m);
+            const hali = m.data?.shop?.suspended ? 'Limezuiwa' : (siku > 0 ? 'Hai' : 'Kimeisha');
+            csv += `"${(m.jina_duka || '').replace(/"/g, '')}","${sType}","${m.simu || ''}",${shopId},${Math.max(0, siku)},${met.items},${met.txns},${hali}\n`;
+        });
+        const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' })); a.download = `Ripoti_Admin_DukaLangu_${new Date().toISOString().split('T')[0]}.csv`; a.click();
     }
 </script>
 </body>
