@@ -4,11 +4,34 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Duka Langu PRO</title>
-  <link rel="manifest" href="manifest.json" />
+  <link id="dynamicManifest" rel="manifest" />
+  <link id="appleTouchIcon" rel="apple-touch-icon" />
   <meta name="theme-color" content="#064e3b" />
+  <script src="https://unpkg.com" defer></script>
+  <script>
+    (function() {
+      const svgIcon = '<svg xmlns="http://w3.org" viewBox="0 0 512 512"><rect width="512" height="512" rx="110" fill="#064e3b"/><rect x="36" y="36" width="440" height="440" rx="85" fill="none" stroke="#10b981" stroke-width="14"/><path d="M136 210h240l-20 170H156z" fill="#ffffff"/><path d="M116 210l30-75h220l30 75z" fill="#fbbf24"/><rect x="216" y="280" width="80" height="100" rx="10" fill="#064e3b"/></svg>';
+      const iconUrl = 'data:image/svg+xml;base64,' + btoa(svgIcon);
+      document.getElementById('appleTouchIcon').href = iconUrl;
+      const manifestObj = {
+        name: "Duka Langu PRO",
+        short_name: "Duka Langu",
+        start_url: "./",
+        display: "standalone",
+        background_color: "#064e3b",
+        theme_color: "#064e3b",
+        icons: [
+          { src: iconUrl, sizes: "192x192", type: "image/svg+xml", purpose: "any maskable" },
+          { src: iconUrl, sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }
+        ]
+      };
+      const blob = new Blob([JSON.stringify(manifestObj)], { type: 'application/json' });
+      document.getElementById('dynamicManifest').href = URL.createObjectURL(blob);
+    })();
+  </script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: system-ui, -apple-system, sans-serif; background: #f1f5f9; color: #1e293b; padding-bottom: 90px; -webkit-tap-highlight-color: transparent; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: #f1f5f9; color: #1e293b; padding-bottom: 95px; -webkit-tap-highlight-color: transparent; transition: background 0.2s, color 0.2s; }
     .hidden { display: none !important; }
     .container { max-width: 560px; margin: 0 auto; }
     .status-bar { background: #ffffff; padding: 8px 16px; text-align: center; font-size: 12px; font-weight: 700; color: #059669; border-bottom: 1px solid #e2e8f0; position: sticky; top: 0; z-index: 40; }
@@ -44,7 +67,7 @@
     .card { background: #ffffff; border-radius: 14px; padding: 15px; box-shadow: 0 1px 3px rgba(0,0,0,0.07); }
     .card h3 { font-size: 14px; margin-bottom: 6px; border-bottom: 1px solid #f1f5f9; padding-bottom: 6px; }
     label.lbl { display: block; font-size: 11px; font-weight: 700; color: #475569; margin-bottom: 2px; }
-    input, select { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 14px; background: #fff; outline: none; }
+    input, select, textarea { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 14px; background: #fff; color: #1e293b; outline: none; }
     .btn-main { width: 100%; border: none; color: #fff; font-weight: 700; padding: 12px; border-radius: 12px; font-size: 14px; cursor: pointer; }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
@@ -55,7 +78,7 @@
     .stat-box { background: #fff; padding: 12px; border-radius: 12px; border-left: 4px solid #059669; box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
     .fixed-modal { position: fixed; inset: 0; background: rgba(0,0,0,0.65); z-index: 50; display: flex; align-items: center; justify-content: center; padding: 16px; }
     .modal-box { background: #ffffff; width: 100%; max-width: 420px; border-radius: 18px; padding: 20px; }
-    .bg-emerald { background: #059669; } .bg-blue { background: #2563eb; } .bg-amber { background: #d97706; } .bg-red { background: #dc2626; } .bg-purple { background: #7e22ce; } .bg-rose { background: #be123c; } .bg-slate { background: #e2e8f0; color: #1e293b; } .bg-indigo { background: #4f46e5; }
+    .bg-emerald { background: #059669; } .bg-blue { background: #2563eb; } .bg-amber { background: #d97706; } .bg-red { background: #dc2626; } .bg-purple { background: #7e22ce; } .bg-rose { background: #be123c; } .bg-slate { background: #e2e8f0; color: #1e293b; } .bg-indigo { background: #4f46e5; } .bg-dark { background: #1e293b; }
     .text-xs { font-size: 12px; } .text-muted { color: #64748b; } .text-green { color: #059669; } .text-red { color: #dc2626; } .text-amber { color: #d97706; }
     .filter-pill { padding: 6px 8px; border-radius: 8px; border: 1px solid #cbd5e1; background: #fff; font-size: 11px; font-weight: 700; cursor: pointer; }
     .filter-active { background: #064e3b; color: #fff; border-color: #064e3b; }
@@ -65,7 +88,15 @@
     table.sz-tbl { width: 100%; border-collapse: collapse; font-size: 11px; text-align: center; }
     table.sz-tbl th, table.sz-tbl td { border: 1px solid #e2e8f0; padding: 5px; }
     table.sz-tbl th { background: #f3e8ff; color: #6b21a8; }
-    #scannerVideo { width: 100%; border-radius: 12px; background: #000; max-height: 240px; object-fit: cover; }
+
+    /* HALI YA GIZA (DARK MODE) & PRIVACY BLUR */
+    body.dark-mode { background: #0f172a; color: #f1f5f9; }
+    body.dark-mode .status-bar, body.dark-mode nav, body.dark-mode .card, body.dark-mode .stat-box, body.dark-mode .modal-box, body.dark-mode .shop-door-card, body.dark-mode .feat-card { background: #1e293b; color: #f1f5f9; border-color: #334155; }
+    body.dark-mode .prod-btn, body.dark-mode .check-row, body.dark-mode .cap-pill, body.dark-mode .btn-door-log, body.dark-mode .filter-pill { background: #0f172a; color: #e2e8f0; border-color: #334155; }
+    body.dark-mode input, body.dark-mode select, body.dark-mode textarea { background: #0f172a; color: #f8fafc; border-color: #475569; }
+    body.dark-mode .row-item, body.dark-mode .card h3 { border-color: #334155; }
+    body.dark-mode .text-muted { color: #94a3b8; }
+    body.privacy-blur .money-val { filter: blur(6px); user-select: none; }
   </style>
 </head>
 <body>
@@ -138,6 +169,7 @@
       </div>
     </div>
   </div>
+
   <div id="authModal" class="fixed-modal hidden">
     <div class="modal-box space">
       <div style="text-align:center;">
@@ -165,6 +197,8 @@
           <span id="roleIndicator" style="font-size:11px;color:#a7f3d0;">👑 Hali ya Bosi (Kamili)</span>
         </div>
         <div class="flex-gap">
+          <button onclick="togglePrivacyBlur()" id="privacyBtn" class="btn-pill bg-dark" title="Ficha/Onyesha Hesabu">👁️</button>
+          <button onclick="toggleDarkMode()" id="darkModeBtn" class="btn-pill bg-dark" title="Giza/Mwanga">🌙</button>
           <button onclick="toggleStaffMode()" id="staffBtn" class="btn-pill bg-amber">🛡️ Staff</button>
           <button onclick="wekaApp()" class="btn-pill bg-blue">📲 App</button>
           <button onclick="alikaRafiki()" class="btn-pill bg-indigo">🎁 Alika</button>
@@ -201,15 +235,19 @@
           <div class="card space">
             <div class="flex-between" style="border-bottom:1px solid #e2e8f0;padding-bottom:8px;">
               <strong style="font-size:14px;">🧾 Kikapu cha Mauzo</strong>
-              <button onclick="cart=[];document.getElementById('saleDiscount').value='';document.getElementById('cashGiven').value='';renderAll()" style="background:none;border:none;color:#ef4444;font-size:12px;">Futa</button>
+              <div class="flex-gap">
+                <button onclick="holdCurrentCart()" class="btn-pill bg-amber" style="font-size:11px;">⏸️ Weka Pembeni</button>
+                <button onclick="cart=[];document.getElementById('saleDiscount').value='';document.getElementById('cashGiven').value='';renderAll()" style="background:none;border:none;color:#ef4444;font-size:12px;">Futa</button>
+              </div>
             </div>
+            <div id="heldCartsBanner" class="hidden" style="background:#fffbeb;padding:8px;border-radius:9px;border:1px solid #fde68a;font-size:12px;"></div>
             <div id="cartItems" class="space"></div>
             <div class="grid-2" style="align-items:center;border-top:1px dashed #e2e8f0;padding-top:8px;">
               <span class="text-xs text-muted">Punguzo / Discount (TSh):</span>
               <input type="number" id="saleDiscount" oninput="renderAll()" placeholder="0" />
             </div>
             <div class="flex-between" style="border-top:1px solid #e2e8f0;padding-top:8px;font-weight:800;">
-              <span>Jumla:</span><span class="text-green" id="cartTotal">TSh 0</span>
+              <span>Jumla:</span><span class="text-green money-val" id="cartTotal">TSh 0</span>
             </div>
             <div id="changeCalcBox" class="grid-2" style="align-items:center;background:#f0fdf4;padding:8px;border-radius:10px;border:1px solid #bbf7d0;">
               <div>
@@ -218,23 +256,34 @@
               </div>
               <div style="text-align:right;">
                 <span class="text-xs text-muted" style="display:block;">Chenji ya Kurudisha:</span>
-                <strong id="changeDue" class="text-green" style="font-size:15px;">TSh 0</strong>
+                <strong id="changeDue" class="text-green money-val" style="font-size:15px;">TSh 0</strong>
               </div>
             </div>
             <input type="text" id="customerName" placeholder="Jina la Mteja (Lazima kwa Mkopo)" />
             <input type="tel" id="customerPhone" placeholder="Namba ya Simu ya Mteja (mf. 0712345678)" />
-            <select id="paymentMethod" onchange="document.getElementById('changeCalcBox').classList.toggle('hidden', this.value !== 'Taslimu')">
+            <select id="paymentMethod" onchange="toggleGeneralPayFields()">
               <option value="Taslimu">💵 Taslimu (Pesa ya Droo)</option>
               <option value="Simu">📱 Lipa Simu (M-Pesa / Tigo / Airtel)</option>
               <option value="Mkopo">📝 Mkopo (Deni)</option>
+              <option value="Mseto">🔀 Malipo Mseto (Cash + Simu/Mkopo)</option>
             </select>
+            <div id="splitPayBox" class="grid-2 hidden" style="background:#eff6ff;padding:8px;border-radius:10px;border:1px solid #bfdbfe;">
+              <div>
+                <label class="lbl">Taslimu (Cash TSh):</label>
+                <input type="number" id="splitCashAmt" placeholder="0" />
+              </div>
+              <div>
+                <label class="lbl">Lipa Simu (TSh):</label>
+                <input type="number" id="splitMobileAmt" placeholder="0" />
+              </div>
+            </div>
             <button onclick="completeSale()" class="btn-main bg-emerald">✅ Kamilisha Mauzo</button>
           </div>
         </section>
 
         <section id="sec-stoku" class="space hidden">
           <div id="bossCapitalCard" style="background:#064e3b;color:#fff;padding:15px;border-radius:14px;" class="flex-between">
-            <div><p class="text-xs" style="color:#a7f3d0;">Mtaji wa Stoku</p><strong style="font-size:18px;" id="stockCapital">TSh 0</strong></div>
+            <div><p class="text-xs" style="color:#a7f3d0;">Mtaji wa Stoku</p><strong class="money-val" style="font-size:18px;" id="stockCapital">TSh 0</strong></div>
             <div style="text-align:right;"><p class="text-xs" style="color:#a7f3d0;">Idadi ya Bidhaa</p><strong style="font-size:18px;" id="prodCount">0</strong></div>
           </div>
           <div class="card space">
@@ -272,14 +321,32 @@
             </div>
             <button onclick="addProduct()" class="btn-main bg-emerald">💾 Hifadhi Bidhaa</button>
           </div>
+
           <div class="card space">
+            <div class="flex-between">
+              <strong style="font-size:14px;">⚠️ Rekodi Bidhaa Iliyoharibika / Kupotea</strong>
+            </div>
+            <div class="grid-3">
+              <select id="dmgProdSelect"></select>
+              <input type="number" step="any" id="dmgQtyInput" placeholder="Idadi" />
+              <button onclick="recordGeneralDamage()" class="btn-main bg-red" style="padding:10px;font-size:12px;">Kata Stoku</button>
+            </div>
+            <div id="dmgLogsList"></div>
+          </div>
+
+          <div class="card space">
+            <div class="flex-between">
+              <strong style="font-size:14px;">📋 Orodha ya Stoku</strong>
+              <button onclick="shareAutoShoppingList()" class="btn-pill bg-indigo">🛒 Orodha ya Manunuzi (WA)</button>
+            </div>
             <input type="text" id="searchStock" oninput="renderAll()" placeholder="🔍 Tafuta bidhaa kwenye stoku..." />
             <div id="inventoryList"></div>
           </div>
         </section>
+
         <section id="sec-madeni" class="space hidden">
           <div style="background:#7f1d1d;color:#fff;padding:15px;border-radius:14px;" class="flex-between">
-            <div><p class="text-xs" style="color:#fecaca;">Jumla ya Madeni Nje</p><strong style="font-size:18px;" id="totalDebts">TSh 0</strong></div>
+            <div><p class="text-xs" style="color:#fecaca;">Jumla ya Madeni Nje</p><strong class="money-val" style="font-size:18px;" id="totalDebts">TSh 0</strong></div>
             <div style="text-align:right;"><p class="text-xs" style="color:#fecaca;">Wadaiwa</p><strong style="font-size:18px;" id="debtorsCount">0</strong></div>
           </div>
           <div class="card space">
@@ -298,8 +365,8 @@
 
         <section id="sec-kibubu" class="space hidden">
           <div style="background:#312e81;color:#fff;padding:15px;border-radius:14px;" class="flex-between">
-            <div><p class="text-xs" style="color:#c7d2fe;">Salio la Kibubu</p><strong style="font-size:20px;" id="kibubuBalance">TSh 0</strong></div>
-            <div style="text-align:right;"><p class="text-xs" style="color:#c7d2fe;">Lengo la Siku</p><strong style="font-size:15px;" id="kibubuDailyTarget">TSh 0</strong></div>
+            <div><p class="text-xs" style="color:#c7d2fe;">Salio la Kibubu</p><strong class="money-val" style="font-size:20px;" id="kibubuBalance">TSh 0</strong></div>
+            <div style="text-align:right;"><p class="text-xs" style="color:#c7d2fe;">Lengo la Siku</p><strong class="money-val" style="font-size:15px;" id="kibubuDailyTarget">TSh 0</strong></div>
           </div>
           <div class="card space">
             <strong style="font-size:14px;">🎯 Weka Lengo la Akiba / VICOBA</strong>
@@ -344,16 +411,20 @@
             </div>
           </div>
           <div class="grid-2">
-            <div class="stat-box"><p class="text-xs text-muted">Mauzo (<span class="repPeriod">Leo</span>)</p><strong id="repSales">TSh 0</strong></div>
-            <div class="stat-box" id="profitStatBox" style="border-color:#059669;"><p class="text-xs text-muted">Faida Halisi (<span class="repPeriod">Leo</span>)</p><strong class="text-green" id="repProfit">TSh 0</strong></div>
-            <div class="stat-box" style="border-color:#2563eb;"><p class="text-xs text-muted">Droo (Cash)</p><strong style="color:#2563eb;" id="repCash">TSh 0</strong></div>
-            <div class="stat-box" style="border-color:#4f46e5;"><p class="text-xs text-muted">Lipa Simu</p><strong style="color:#4f46e5;" id="repMobile">TSh 0</strong></div>
+            <div class="stat-box"><p class="text-xs text-muted">Mauzo (<span class="repPeriod">Leo</span>)</p><strong class="money-val" id="repSales">TSh 0</strong></div>
+            <div class="stat-box" id="profitStatBox" style="border-color:#059669;"><p class="text-xs text-muted">Faida Halisi (<span class="repPeriod">Leo</span>)</p><strong class="text-green money-val" id="repProfit">TSh 0</strong></div>
+            <div class="stat-box" style="border-color:#2563eb;"><p class="text-xs text-muted">Droo (Cash)</p><strong class="money-val" style="color:#2563eb;" id="repCash">TSh 0</strong></div>
+            <div class="stat-box" style="border-color:#4f46e5;"><p class="text-xs text-muted">Lipa Simu</p><strong class="money-val" style="color:#4f46e5;" id="repMobile">TSh 0</strong></div>
           </div>
           <div class="card flex-between">
             <span class="text-xs text-muted">Matumizi (<span class="repPeriod">Leo</span>):</span>
-            <strong class="text-amber" id="repExp">TSh 0</strong>
+            <strong class="text-amber money-val" id="repExp">TSh 0</strong>
           </div>
-          <button onclick="fungaHesabu()" class="btn-main bg-emerald">🔒 Funga Hesabu ya Siku & Tuma WhatsApp</button>
+          <div class="card flex-between" style="background:#f0fdf4;border:1px solid #bbf7d0;">
+            <span class="text-xs text-muted">🕌 Kadirio la Zaka/Sadaka (2.5% ya Faida):</span>
+            <strong class="text-green money-val" id="repZaka">TSh 0</strong>
+          </div>
+          <button onclick="fungaHesabu()" class="btn-main bg-emerald">🔒 Funga Hesabu ya Siku (PDF / SMS / WA)</button>
           <div class="card space">
             <strong style="font-size:14px;">💾 Nakala ya Daftari (Excel & Backup)</strong>
             <div class="grid-2">
@@ -370,8 +441,14 @@
             <div id="topProductsList"></div>
           </div>
           <div class="card space">
-            <strong style="font-size:14px;">📜 Historia ya Mauzo & Risiti</strong>
+            <strong style="font-size:14px;">📜 Historia ya Mauzo & Risiti (SMS / WA / Kurudisha)</strong>
             <div id="salesHistoryList"></div>
+          </div>
+          <div class="card space">
+            <div class="flex-between">
+              <strong style="font-size:14px;">🗑️ Tupio la Muda (Recycle Bin - Siku 30)</strong>
+            </div>
+            <div id="recycleBinList"></div>
           </div>
         </section>
       </main>
@@ -383,7 +460,7 @@
         <button id="pt-swap" onclick="switchSubTab('p','swap')">🔄 Swap/NIDA</button>
         <button id="pt-fundi" onclick="switchSubTab('p','fundi')">🔧 Fundi</button>
         <button id="pt-sup" onclick="switchSubTab('p','sup')">🤝 Supplier/RMA</button>
-        <button id="pt-look" onclick="switchSubTab('p','look')">🔍 IMEI</button>
+        <button id="pt-look" onclick="switchSubTab('p','look')">🔍 IMEI & Ripoti</button>
       </nav>
       <main class="space">
         <section id="ps-mauzo" class="space">
@@ -419,7 +496,7 @@
             </div>
             <div class="flex-between" style="background:#eff6ff;padding:10px;border-radius:10px;">
               <strong>JUMLA YA MALIPO:</strong>
-              <strong id="pGrandTotal" style="color:#1d4ed8;font-size:16px;">TSh 0</strong>
+              <strong id="pGrandTotal" class="money-val" style="color:#1d4ed8;font-size:16px;">TSh 0</strong>
             </div>
             <div class="grid-2">
               <input type="text" id="pCustName" placeholder="Jina Kamili la Mteja" />
@@ -462,7 +539,7 @@
             <button class="btn-main bg-blue" onclick="completePhoneSale()">✅ Kamilisha Mauzo & Tengeneza Risiti</button>
           </div>
           <div class="card space">
-            <h3>📜 Mauzo ya Hivi Karibuni & Risiti</h3>
+            <h3>📜 Mauzo ya Hivi Karibuni & Risiti (SMS & WA)</h3>
             <div id="pRecentSales"></div>
           </div>
         </section>
@@ -564,7 +641,6 @@
             <div id="pSwapList"></div>
           </div>
         </section>
-
         <section id="ps-fundi" class="space hidden">
           <div class="card space">
             <h3>🔧 Rekodi Kazi ya Fundi / Matengenezo</h3>
@@ -622,8 +698,12 @@
             <div id="pSupDueList"></div>
           </div>
         </section>
-
         <section id="ps-look" class="space hidden">
+          <div class="card space">
+            <h3>📊 Muhtasari wa Faida & Excel (Duka la Simu)</h3>
+            <div id="pProfitSummaryBox" class="text-xs"></div>
+            <button class="btn-main bg-blue" onclick="exportModuleCSV('phone')" style="font-size:12px;">📊 Pakua Excel ya Mauzo ya Simu (CSV)</button>
+          </div>
           <div class="card space">
             <h3>🔍 Tafuta Historia ya Simu (IMEI / Serial Lookup)</h3>
             <input type="text" id="pLookInput" oninput="searchPhoneImei()" placeholder="Andika IMEI au Serial Number hapa..." />
@@ -632,6 +712,7 @@
         </section>
       </main>
     </div>
+
     <div id="wrapper-clothes" class="hidden">
       <nav>
         <button id="ct-mauzo" class="tab-active" onclick="switchSubTab('c','mauzo')">🛒 Mauzo</button>
@@ -639,7 +720,7 @@
         <button id="ct-oda" onclick="switchSubTab('c','oda')">👗 Oda/Fundi</button>
         <button id="ct-mzigo" onclick="switchSubTab('c','mzigo')">🚚 Belo/Winga</button>
         <button id="ct-wateja" onclick="switchSubTab('c','wateja')">👑 VIP/Vocha</button>
-        <button id="ct-ripoti" onclick="switchSubTab('c','ripoti')">📊 Size Chart</button>
+        <button id="ct-ripoti" onclick="switchSubTab('c','ripoti')">📊 Ripoti/Size</button>
       </nav>
       <main class="space">
         <section id="cs-mauzo" class="space">
@@ -651,14 +732,12 @@
             </div>
             <div id="cSaleGrid" class="grid-2" style="max-height:190px;overflow-y:auto;"></div>
           </div>
-
           <div class="card space">
             <div class="flex-between">
               <h3>🧾 Kikapu cha Boutique</h3>
               <button class="btn-pill bg-red" onclick="cCart=[];renderClothes()">Futa</button>
             </div>
             <div id="cCartBox" class="space"></div>
-
             <div class="grid-2">
               <div>
                 <label class="lbl">🎁 Bei ya Suti / Combo:</label>
@@ -669,7 +748,6 @@
                 <input type="number" id="cClearancePct" oninput="renderClothes()" placeholder="mf. 10" />
               </div>
             </div>
-
             <div class="grid-2" style="background:#f0fdf4;padding:8px;border-radius:9px;border:1px dashed #10b981;">
               <div>
                 <label class="lbl">🎟️ Namba ya Vocha / Store Credit:</label>
@@ -679,17 +757,14 @@
                 Weka kodi ya vocha kukata salio
               </div>
             </div>
-
             <div class="flex-between" style="background:#f3e8ff;padding:10px;border-radius:10px;">
               <strong>JUMLA YA MALIPO:</strong>
-              <strong id="cGrandTotal" style="color:#6b21a8;font-size:16px;">TSh 0</strong>
+              <strong id="cGrandTotal" class="money-val" style="color:#6b21a8;font-size:16px;">TSh 0</strong>
             </div>
-
             <div class="grid-2">
               <input type="text" id="cCustName" placeholder="Jina la Mteja" />
               <input type="tel" id="cCustPhone" placeholder="Simu ya Mteja (07...)" />
             </div>
-
             <div class="grid-2">
               <div>
                 <label class="lbl">Aina ya Oda / Malipo:</label>
@@ -703,22 +778,18 @@
                 <input type="text" id="cSeller" placeholder="Jina la Muuzaji" />
               </div>
             </div>
-
             <div id="cLayawayBox" class="grid-2 hidden" style="background:#fffbeb;padding:8px;border-radius:9px;border:1px solid #fde68a;">
               <input type="number" id="cLayAdv" placeholder="Kiasi Alichotanguliza (TSh)" />
               <input type="date" id="cLayDue" title="Tarehe ya Kumalizia" />
             </div>
-
             <div>
               <label class="lbl">Posho ya Muuzaji / Winga (TSh):</label>
               <input type="number" id="cComm" placeholder="mf. 3000" />
             </div>
-
             <button class="btn-main bg-purple" onclick="completeClothesSale()">✅ Kamilisha Mauzo & Tengeneza Risiti</button>
           </div>
-
           <div class="card space">
-            <h3>📜 Mauzo ya Hivi Karibuni & Risiti</h3>
+            <h3>📜 Mauzo ya Hivi Karibuni & Risiti (SMS & WA)</h3>
             <div id="cRecentSales"></div>
           </div>
         </section>
@@ -728,7 +799,6 @@
               <h3>➕ Sajili Nguo / Kiatu Kipya</h3>
               <button class="btn-pill bg-emerald" onclick="shareClothesCatalog()">📲 Katalogi WA</button>
             </div>
-
             <div class="grid-2">
               <div>
                 <label class="lbl">Kundi la Bidhaa:</label>
@@ -748,13 +818,11 @@
                 </select>
               </div>
             </div>
-
             <input type="text" id="cName" placeholder="Jina la Bidhaa (mf. Gauni la Silk / AirForce 1)" />
             <div class="grid-2">
               <input type="text" id="cBrand" placeholder="Brand / Kitambaa (mf. Zara, Cotton)" />
               <input type="text" id="cSku" placeholder="Kodi / Tag SKU (mf. BN-01)" />
             </div>
-
             <div class="grid-3" style="background:#f8fafc;padding:8px;border-radius:9px;border:1px solid #cbd5e1;">
               <div>
                 <label class="lbl">Bei Kununua:</label>
@@ -769,7 +837,6 @@
                 <input type="number" id="cSell" placeholder="25000" />
               </div>
             </div>
-
             <div class="grid-2">
               <div>
                 <label class="lbl">Bei ya Dozeni / Jumla (6+ pcs):</label>
@@ -780,7 +847,6 @@
                 <input type="text" id="cColor" placeholder="mf. Nyeusi, Bluu" />
               </div>
             </div>
-
             <div style="background:#faf5ff;padding:9px;border-radius:9px;border:1px dashed #a855f7;">
               <label class="lbl" style="color:#6b21a8;">📏 Ingiza Idadi Kwa Kila Size Kwa Mkupuo (Bulk Size Matrix):</label>
               <div class="grid-4">
@@ -794,10 +860,8 @@
                 <input type="number" id="cCustomQty" placeholder="Idadi ya Size Maalum" value="0" />
               </div>
             </div>
-
             <button class="btn-main bg-purple" onclick="saveClothesBulk()">💾 Hifadhi Kwenye Stoku</button>
           </div>
-
           <div class="card space">
             <h3>📋 Orodha ya Stoku (Na Kitufe cha Kuharibika)</h3>
             <div id="cStockList"></div>
@@ -808,7 +872,6 @@
             <h3>🛍️ Oda za Wateja (Lay-Away / Weka Pembeni)</h3>
             <div id="cLayawayList"></div>
           </div>
-
           <div class="card space">
             <h3>🔄 Kubadilisha Size / Rangi (Exchange)</h3>
             <div class="grid-2">
@@ -817,7 +880,6 @@
             </div>
             <button class="btn-main bg-blue" onclick="exchangeClothesItem()">🔄 Badilisha Size / Rangi Sasa</button>
           </div>
-
           <div class="card space">
             <h3>👰 Kukodisha Suti / Magauni ya Harusi (Rental)</h3>
             <div class="grid-2">
@@ -834,7 +896,6 @@
             <button class="btn-main bg-purple" onclick="addClothesRental()">👰 Rekodi Kukodisha</button>
             <div id="cRentalList"></div>
           </div>
-
           <div class="card space">
             <h3>✂️ Fundi Cherehani / Marekebisho (Alteration)</h3>
             <div class="grid-2">
@@ -861,7 +922,6 @@
               Weka bei na idadi ya nguo za belo kuona gharama kwa kipande.
             </div>
           </div>
-
           <div class="card space">
             <h3>🏃‍♂️ Mzigo Waliopewa Wauzaji wa Nje / Winga</h3>
             <div class="grid-3">
@@ -872,7 +932,6 @@
             <button class="btn-main bg-purple" onclick="giveClothesWinga()">🏃‍♂️ Kabidhi Mzigo Kwa Winga</button>
             <div id="cWingaList"></div>
           </div>
-
           <div class="card space">
             <h3>✈️ Mizigo Iliyoagizwa Nje (China / Uturuki / Dubai)</h3>
             <div class="grid-2">
@@ -886,7 +945,6 @@
             <button class="btn-main bg-blue" onclick="addClothesCargo()">✈️ Hifadhi Taarifa za Cargo</button>
             <div id="cCargoList"></div>
           </div>
-
           <div class="card space">
             <h3>📝 Mahitaji ya Wateja (Pre-Orders / Requests)</h3>
             <div class="grid-3">
@@ -898,7 +956,6 @@
             <div id="cPreOrderList"></div>
           </div>
         </section>
-
         <section id="cs-wateja" class="space hidden">
           <div class="card space">
             <h3>📐 Hifadhi Vipimo vya Mwili vya Mteja</h3>
@@ -912,7 +969,6 @@
             <button class="btn-main bg-purple" onclick="saveClothesMeas()">💾 Hifadhi Vipimo</button>
             <div id="cMeasList"></div>
           </div>
-
           <div class="card space">
             <h3>🎟️ Tengeneza Vocha / Salio la Mteja (Store Credit)</h3>
             <div class="grid-3">
@@ -923,24 +979,25 @@
             <button class="btn-main bg-emerald" onclick="issueClothesVoucher()">🎟️ Toa Vocha</button>
             <div id="cVouchersList"></div>
           </div>
-
           <div class="card space">
             <h3>👑 Wateja Maalum / VIP & Pointi za Uaminifu</h3>
             <div id="cVipList"></div>
           </div>
         </section>
-
         <section id="cs-ripoti" class="space hidden">
+          <div class="card space">
+            <h3>📊 Muhtasari wa Faida & Excel (Boutique)</h3>
+            <div id="cProfitSummaryBox" class="text-xs"></div>
+            <button class="btn-main bg-purple" onclick="exportModuleCSV('clothes')" style="font-size:12px;">📊 Pakua Excel ya Mauzo ya Nguo (CSV)</button>
+          </div>
           <div class="card space">
             <h3>📊 Size & Rangi Zinazoongoza Kununuliwa</h3>
             <div id="cSizeColorAnalytics"></div>
           </div>
-
           <div class="card space">
             <h3>⏳ Tahadhari ya Mzigo Uliokaa Muda Mrefu (Dead Stock > 60 Days)</h3>
             <div id="cDeadStockBox"></div>
           </div>
-
           <div class="card space">
             <h3>📏 Mwongozo wa Kubadilisha Size za Viatu & Nguo</h3>
             <table class="sz-tbl">
@@ -954,6 +1011,7 @@
         </section>
       </main>
     </div>
+
     <div id="wrapper-cosmetics" class="hidden">
       <nav>
         <button id="bt-mauzo" class="tab-active" onclick="switchSubTab('b','mauzo')">🛒 Mauzo</button>
@@ -961,7 +1019,7 @@
         <button id="bt-saluni" onclick="switchSubTab('b','saluni')">💇‍♀️ Saluni/Wigi</button>
         <button id="bt-mix" onclick="switchSubTab('b','mix')">🧪 Mix/Winga</button>
         <button id="bt-wateja" onclick="switchSubTab('b','wateja')">👑 VIP/Aleji</button>
-        <button id="bt-ripoti" onclick="switchSubTab('b','ripoti')">📊 Expiry/Brand</button>
+        <button id="bt-ripoti" onclick="switchSubTab('b','ripoti')">📊 Expiry/Ripoti</button>
       </nav>
       <main class="space">
         <section id="bs-mauzo" class="space">
@@ -970,7 +1028,6 @@
             <input type="text" id="bQSale" oninput="renderCosmetics()" placeholder="🔍 Jina, Brand, Tatizo (chunusi/mba), Shade, Batch..." />
             <div id="bSaleGrid" class="grid-2" style="max-height:190px;overflow-y:auto;"></div>
           </div>
-
           <div class="card space" style="background:#fff1f2;">
             <h3>💧 Uza Kwa Kupima Mililita (Oil Perfume / Lotion Refill)</h3>
             <div class="grid-3">
@@ -980,14 +1037,12 @@
             </div>
             <button class="btn-pill bg-rose" style="width:100%;padding:8px;border-radius:9px;" onclick="addCosmeticDecant()">+ Weka Kipimo Kwenye Kikapu</button>
           </div>
-
           <div class="card space">
             <div class="flex-between">
               <h3>🧾 Kikapu cha Vipodozi</h3>
               <button class="btn-pill bg-red" onclick="bCart=[];renderCosmetics()">Futa</button>
             </div>
             <div id="bCartBox" class="space"></div>
-
             <div class="grid-2" style="background:#f0fdf4;padding:8px;border-radius:9px;border:1px dashed #10b981;">
               <div>
                 <label class="lbl">🎁 Sample / Sachet ya Bure:</label>
@@ -997,7 +1052,6 @@
                 <button class="btn-pill bg-emerald" style="width:100%;padding:9px;border-radius:9px;" onclick="addCosmeticSample()">+ Weka Bure (TSh 0)</button>
               </div>
             </div>
-
             <div class="grid-2">
               <div>
                 <label class="lbl">✨ Bei ya Seti Kamili (Bundle):</label>
@@ -1008,23 +1062,19 @@
                 <input type="text" id="bAdvisor" placeholder="Jina la Muuzaji" />
               </div>
             </div>
-
             <label class="check-row">
               <input type="checkbox" id="bIsRefill" onchange="renderCosmetics()" />
               <span>♻️ Mteja amekuja na chupa yake (Refill Discount -TSh 1,000)</span>
             </label>
-
             <div class="flex-between" style="background:#ffe4e6;padding:10px;border-radius:10px;">
               <strong>JUMLA YA MALIPO:</strong>
-              <strong id="bGrandTotal" style="color:#9f1239;font-size:16px;">TSh 0</strong>
+              <strong id="bGrandTotal" class="money-val" style="color:#9f1239;font-size:16px;">TSh 0</strong>
             </div>
-
             <div class="grid-2">
               <input type="text" id="bCustName" oninput="checkCosmeticAllergy()" placeholder="Jina la Mteja" />
               <input type="tel" id="bCustPhone" placeholder="Simu ya Mteja (07...)" />
             </div>
             <div id="bAllergyBanner" class="hidden" style="background:#fef2f2;border:1px solid #ef4444;color:#b91c1c;padding:8px;border-radius:8px;font-size:11px;font-weight:700;"></div>
-
             <div class="grid-2">
               <div>
                 <label class="lbl">Aina ya Malipo:</label>
@@ -1039,13 +1089,11 @@
                 <input type="number" id="bComm" placeholder="mf. 2000" />
               </div>
             </div>
-
             <input type="text" id="bUsageNote" placeholder="📋 Maelekezo ya Matumizi Kwenye Risiti (mf. Paka usiku tu)" />
             <button class="btn-main bg-rose" onclick="completeCosmeticSale()">✅ Kamilisha Mauzo & Tengeneza Risiti</button>
           </div>
-
           <div class="card space">
-            <h3>📜 Mauzo ya Hivi Karibuni & Risiti</h3>
+            <h3>📜 Mauzo ya Hivi Karibuni & Risiti (SMS & WA)</h3>
             <div id="bRecentSales"></div>
           </div>
         </section>
@@ -1055,7 +1103,6 @@
               <h3>➕ Sajili Kipodozi Kipya</h3>
               <button class="btn-pill bg-emerald" onclick="shareCosmeticCatalog()">📲 Katalogi WA</button>
             </div>
-
             <div class="grid-2">
               <div>
                 <label class="lbl">Kundi la Kipodozi:</label>
@@ -1075,12 +1122,10 @@
                 </select>
               </div>
             </div>
-
             <div class="grid-2">
               <input type="text" id="bName" placeholder="Jina la Bidhaa (mf. CeraVe Cleanser)" />
               <input type="text" id="bBrand" placeholder="Chapa / Brand (mf. CeraVe, Nivea)" />
             </div>
-
             <div class="grid-3">
               <input type="text" id="bVolume" placeholder="Ujazo (mf. 250ml)" />
               <input type="text" id="bShade" placeholder="Shade/Harufu" />
@@ -1092,9 +1137,7 @@
                 <option value="Nywele Asili/Dawa">Nywele Asili/Dawa</option>
               </select>
             </div>
-
             <input type="text" id="bConcern" placeholder="🎯 Inatibu Nini? (mf. Chunusi, Madoa, Mba)" />
-
             <div class="grid-2" style="background:#fffbeb;padding:8px;border-radius:9px;border:1px solid #fde68a;">
               <div>
                 <label class="lbl">⏳ Tarehe ya Expiry:</label>
@@ -1105,7 +1148,6 @@
                 <input type="text" id="bBatch" placeholder="mf. BTH-2026A" />
               </div>
             </div>
-
             <div class="grid-2">
               <input type="number" id="bBuy" placeholder="Bei ya Kununua" />
               <input type="number" id="bSell" placeholder="Bei ya Rejareja" />
@@ -1114,16 +1156,13 @@
               <input type="number" id="bSalonPrice" placeholder="Bei ya Jumla / Saluni (6+)" />
               <input type="number" id="bQty" placeholder="Idadi (au Jumla ya ml)" value="1" />
             </div>
-
             <button class="btn-main bg-rose" onclick="saveCosmeticItem()">💾 Hifadhi Kipodozi Kwenye Stoku</button>
           </div>
-
           <div class="card space">
             <h3>🔍 Hakiki Batch Number / Barcode</h3>
             <input type="text" id="bBatchSearch" oninput="lookupCosmeticBatch()" placeholder="Andika Batch Number kujua historia ya mzigo..." />
             <div id="bBatchResult"></div>
           </div>
-
           <div class="card space">
             <h3>📋 Orodha ya Stoku (Na Kitufe cha Tester / Kuvunjika)</h3>
             <div id="bStockList"></div>
@@ -1148,7 +1187,6 @@
             <button class="btn-main bg-purple" onclick="addCosmeticSalon()">💄 Rekodi Huduma ya Saluni</button>
             <div id="bSalonList"></div>
           </div>
-
           <div class="card space">
             <h3>💇‍♀️ Kikokotoo cha Wigi / Rasta Kwa Bunda (Full Head)</h3>
             <div class="grid-3">
@@ -1161,7 +1199,6 @@
             </div>
           </div>
         </section>
-
         <section id="bs-mix" class="space hidden">
           <div class="card space">
             <h3>🧪 Tengeneza Mchanganyiko Maalum (Custom Cream/Oil Mix)</h3>
@@ -1186,7 +1223,6 @@
             <button class="btn-main bg-purple" onclick="giveCosmeticConsign()">🏃‍♀️ Kabidhi Mzigo</button>
             <div id="bConsignList"></div>
           </div>
-
           <div class="card space">
             <h3>📝 Bidhaa Zinazouliziwa na Wateja (Pre-Orders)</h3>
             <div class="grid-3">
@@ -1198,7 +1234,6 @@
             <div id="bReqList"></div>
           </div>
         </section>
-
         <section id="bs-wateja" class="space hidden">
           <div class="card space">
             <h3>⚠️ Sajili Tahadhari ya Aleji / Mzio & Birthday ya Mteja</h3>
@@ -1213,14 +1248,17 @@
             <button class="btn-main bg-rose" onclick="saveCosmeticClient()">💾 Hifadhi Taarifa za Mteja</button>
             <div id="bAllergyList"></div>
           </div>
-
           <div class="card space">
             <h3>👑 Wateja VIP & Historia ya Vipodozi Vyao</h3>
             <div id="bVipList"></div>
           </div>
         </section>
-
         <section id="bs-ripoti" class="space hidden">
+          <div class="card space">
+            <h3>📊 Muhtasari wa Faida & Excel (Vipodozi)</h3>
+            <div id="bProfitSummaryBox" class="text-xs"></div>
+            <button class="btn-main bg-rose" onclick="exportModuleCSV('cosmetics')" style="font-size:12px;">📊 Pakua Excel ya Mauzo ya Vipodozi (CSV)</button>
+          </div>
           <div class="card space">
             <h3>⏳ Bidhaa Zinazokaribia Kuisha Muda (Near-Expiry < 60 Days)</h3>
             <div id="bNearExpiryBox"></div>
@@ -1252,7 +1290,7 @@
         <div id="wCapitalBox" class="card space">
           <div class="flex-between">
             <h3>💰 Hali ya Mtaji wa Wakala Sasa</h3>
-            <strong id="wTotalCapTxt" style="color:#059669;font-size:15px;">TSh 0</strong>
+            <strong id="wTotalCapTxt" class="money-val" style="color:#059669;font-size:15px;">TSh 0</strong>
           </div>
           <div id="wBalancesGrid" class="grid-2"></div>
         </div>
@@ -1305,10 +1343,11 @@
             <button class="btn-main bg-emerald" onclick="recordWakalaTxn()">✅ Hifadhi Muamala</button>
           </div>
           <div class="card space">
-            <h3>📜 Miamala ya Hivi Karibuni & Risiti</h3>
+            <h3>📜 Miamala ya Hivi Karibuni & Risiti (SMS & WA)</h3>
             <div id="wRecentTxns"></div>
           </div>
         </section>
+
         <section id="ws-mitaji" class="space hidden">
           <div class="card space">
             <h3>🌅 Weka Salio la Kufungua Duka (Opening Balance)</h3>
@@ -1326,7 +1365,6 @@
             </div>
             <button class="btn-main bg-emerald" onclick="setWakalaOpening()">💾 Hifadhi Salio la Kuanzia</button>
           </div>
-
           <div class="card space">
             <h3>⚖️ Kusawazisha Mtaji (Kununua / Kuuza Float)</h3>
             <div class="grid-3">
@@ -1346,7 +1384,6 @@
             </div>
             <button class="btn-main bg-blue" onclick="rebalanceWakalaFloat()">⚖️ Sawazisha Salio Sasa</button>
           </div>
-
           <div class="card space">
             <h3>🔄 Hamisha Float Kati ya Laini Mbili</h3>
             <div class="grid-3">
@@ -1369,6 +1406,7 @@
             <button class="btn-main bg-purple" onclick="transferWakalaFloat()">🔄 Hamisha Float</button>
           </div>
         </section>
+
         <section id="ws-droo" class="space hidden">
           <div class="card space">
             <h3>💵 Kikokotoo cha Kuhesabu Noti za Droo</h3>
@@ -1384,7 +1422,6 @@
               Jumla ya Noti Zilizopo: TSh 0
             </div>
           </div>
-
           <div class="card space">
             <h3>🔍 Ukaguzi wa Salio la Laini (System vs Simu)</h3>
             <div class="grid-2">
@@ -1401,7 +1438,6 @@
             <button class="btn-main bg-blue" onclick="auditWakalaTill()">🔍 Linganisha Salio Sasa</button>
             <div id="wAuditRes" class="text-xs"></div>
           </div>
-
           <div class="card space">
             <h3>🚫 Rekodi Noti Bandia / Iliyochanika</h3>
             <div class="grid-2">
@@ -1432,7 +1468,6 @@
             <button class="btn-main bg-emerald" onclick="recordWakalaBill()">🧾 Kamilisha Malipo ya Bili</button>
             <div id="wBillList"></div>
           </div>
-
           <div class="card space">
             <h3>📶 Mapato ya Ziada (Vocha, Laini & Stationery)</h3>
             <div class="grid-2">
@@ -1442,7 +1477,6 @@
             <button class="btn-main bg-blue" onclick="addWakalaSide()">💾 Rekodi Mapato ya Ziada</button>
             <div id="wSideList"></div>
           </div>
-
           <div class="card space">
             <h3>🪙 Daftari la Kubadilisha Chenji (Noti Kubwa ⇄ Ndogo)</h3>
             <div class="grid-2">
@@ -1453,6 +1487,7 @@
             <div id="wChgList"></div>
           </div>
         </section>
+
         <section id="ws-usalama" class="space hidden">
           <div class="card space">
             <h3>⏳ Miamala Iliyokwama / Kukosewa Namba (Pending)</h3>
@@ -1464,7 +1499,6 @@
             <button class="btn-main bg-amber" onclick="addWakalaPending()">⏳ Hifadhi Muamala Unaofuatiliwa</button>
             <div id="wPendList"></div>
           </div>
-
           <div class="card space">
             <h3>🚨 Orodha ya Namba za Matapeli (Blacklist)</h3>
             <div class="grid-2">
@@ -1474,7 +1508,6 @@
             <button class="btn-main bg-red" onclick="addWakalaFraud()">🚨 Weka Kwenye Orodha Nyeusi</button>
             <div id="wFraudList"></div>
           </div>
-
           <div class="card space">
             <h3>🤝 Madeni ya Mawakala Jirani & Mikopo Midogo</h3>
             <div class="grid-3">
@@ -1488,7 +1521,6 @@
             <button class="btn-main bg-purple" onclick="addWakalaAgLoan()">🤝 Rekodi Deni</button>
             <div id="wAgLoanList"></div>
           </div>
-
           <div class="card space">
             <h3>🎫 Matatizo ya Laini / Simu Kufungiwa (Ticket Tracker)</h3>
             <div class="grid-2">
@@ -1498,7 +1530,6 @@
             <button class="btn-main bg-slate" onclick="addWakalaTicket()">🎫 Hifadhi Ticket</button>
             <div id="wTickList"></div>
           </div>
-
           <div class="card space">
             <h3>📞 Namba za Dharura za Kusitisha Muamala</h3>
             <div class="row-item"><span>🔴 <b>Vodacom (M-Pesa):</b> Piga <b>100</b> / SMS <b>15000</b></span></div>
@@ -1523,7 +1554,6 @@
             <button class="btn-main bg-emerald" onclick="saveWakalaGuar()">✍️ Hifadhi Mkataba wa Mhudumu</button>
             <div id="wGuarList"></div>
           </div>
-
           <div class="card space">
             <h3>🔄 Makabidhiano ya Zamu (Shift Handover)</h3>
             <div class="grid-2">
@@ -1555,19 +1585,17 @@
             <button class="btn-main bg-emerald" onclick="recordWakalaComm()">💰 Kokotoa Baada ya Kodi (10%) & Hifadhi</button>
             <div id="wCommList"></div>
           </div>
-
           <div class="card space">
             <h3>🏦 Kibubu cha Kukuza Mtaji wa Float</h3>
             <div class="flex-between" style="margin-bottom:6px;">
               <span>Salio la Kibubu cha Float:</span>
-              <strong id="wFloatSavBal" style="color:#059669;">TSh 0</strong>
+              <strong id="wFloatSavBal" class="money-val" style="color:#059669;">TSh 0</strong>
             </div>
             <div class="grid-2">
               <input type="number" id="wFSavAmt" placeholder="Weka Akiba ya Kamisheni" />
               <button class="btn-main bg-blue" onclick="addWakalaFloatSav()">➕ Tenga Akiba</button>
             </div>
           </div>
-
           <div class="card space">
             <h3>💸 Matumizi ya Kiosk (Kodi, Umeme, Mlinzi)</h3>
             <div class="grid-2">
@@ -1577,18 +1605,18 @@
             <button class="btn-main bg-amber" onclick="addWakalaExp()">💾 Hifadhi Matumizi</button>
             <div id="wKExpList"></div>
           </div>
-
           <div class="card space">
             <h3>📊 Takwimu za Mzunguko & Mtandao Unaoongoza</h3>
             <div id="wGrowthBox"></div>
             <div id="wTopNetBox"></div>
           </div>
-
-          <button class="btn-main bg-emerald" onclick="closeWakalaWhatsApp()">🔒 Funga Hesabu ya Jioni & Tuma WhatsApp</button>
+          <button class="btn-main bg-emerald" onclick="closeWakalaWhatsApp()">🔒 Funga Hesabu ya Jioni (WhatsApp, SMS & PDF)</button>
         </section>
       </main>
     </div>
   </div>
+
+  <!-- MODALS ZOTE ZA PROGRAMU -->
   <div id="licenseModal" class="fixed-modal hidden">
     <div class="modal-box space" style="text-align:center;">
       <h3 style="font-size:18px;">🔑 Kifurushi cha Duka</h3>
@@ -1599,7 +1627,7 @@
         <button onclick="wezeshaKodi()" class="btn-main bg-emerald">Fungua</button>
         <button onclick="document.getElementById('licenseModal').classList.add('hidden')" class="btn-main bg-slate">Funga</button>
       </div>
-      <button onclick="tokaDukani()" style="background:none;border:none;color:#dc2626;font-size:12px;margin-top:8px;cursor:pointer;">🚪 Toka / Badili Akaunti</button>
+      <button onclick="tokaDukani()" style="background:none;border:none;color:#dc2626;font-size:12px;margin-top:8px;cursor:pointer;font-weight:700;">🚪 Toka (Data Zitabaki Salama Offline)</button>
     </div>
   </div>
 
@@ -1617,8 +1645,66 @@
   <div id="scannerModal" class="fixed-modal hidden">
     <div class="modal-box space" style="text-align:center;">
       <h3 style="font-size:16px;">📷 Elekeza Kamera Kwenye Barcode</h3>
-      <video id="scannerVideo" playsinline></video>
+      <div id="qrReaderBox" style="width:100%;border-radius:12px;overflow:hidden;"></div>
       <button onclick="stopScanner()" class="btn-main bg-red">Funga Kamera</button>
+    </div>
+  </div>
+
+  <!-- KITUFE KINACHOELEA CHA MSAADA WA MOJA KWA MOJA -->
+  <button id="floatingSupportBtn" onclick="openSupportModal()" class="hidden" style="position:fixed;bottom:18px;right:16px;z-index:45;background:#064e3b;color:#fff;border:2px solid #10b981;border-radius:99px;padding:12px 16px;font-weight:800;font-size:13px;box-shadow:0 4px 12px rgba(0,0,0,0.25);cursor:pointer;display:flex;align-items:center;gap:6px;">
+    🎧 Msaada <span id="supportUnreadBadge" class="hidden" style="background:#ef4444;color:#fff;border-radius:99px;padding:1px 6px;font-size:10px;">Mpya</span>
+  </button>
+
+  <!-- DIRISHA LA MSAADA (MAANDISHI & REKODI YA SAUTI) -->
+  <div id="supportModal" class="fixed-modal hidden">
+    <div class="modal-box space" style="max-height:88vh;display:flex;flex-direction:column;">
+      <div class="flex-between" style="border-bottom:1px solid #e2e8f0;padding-bottom:8px;">
+        <div>
+          <strong style="font-size:16px;color:#064e3b;">🎧 Msaada wa Moja kwa Moja</strong>
+          <div class="text-xs text-muted">Andika au rekodi sauti, tutajibu hapa hapa</div>
+        </div>
+        <button onclick="document.getElementById('supportModal').classList.add('hidden')" class="btn-pill bg-slate">✖</button>
+      </div>
+      <div id="supportChatBox" class="space" style="flex:1;overflow-y:auto;max-height:300px;background:#f8fafc;padding:10px;border-radius:12px;border:1px solid #e2e8f0;">
+        <p class="text-xs text-muted" style="text-align:center;">Karibu! Tuambie changamoto au swali lako.</p>
+      </div>
+      <div id="recStatusBanner" class="hidden" style="background:#fef2f2;color:#dc2626;padding:6px 10px;border-radius:8px;font-size:12px;font-weight:700;text-align:center;">
+        🔴 Inarekodi sauti... Bonyeza "Tuma Sauti Sasa" ukimaliza!
+      </div>
+      <div style="display:flex;gap:6px;align-items:center;">
+        <input type="text" id="supportMsgInput" placeholder="Andika ujumbe wako hapa..." />
+        <button onclick="sendSupportText()" class="btn-pill bg-emerald" style="padding:10px 14px;border-radius:10px;font-size:13px;">Tuma</button>
+      </div>
+      <div class="grid-2">
+        <button id="btnRecordVoice" onclick="toggleVoiceRecord()" class="btn-main bg-blue" style="font-size:12px;">🎙️ Rekodi Sauti</button>
+        <button onclick="loadSupportMessages()" class="btn-main bg-slate" style="font-size:12px;">🔄 Onyesha Majibu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIRISHA LA MUHTASARI WA KUFUNGA HESABU (PDF, SMS & WHATSAPP) -->
+  <div id="closingReportModal" class="fixed-modal hidden">
+    <div class="modal-box space" style="max-height:88vh;overflow-y:auto;">
+      <div class="flex-between" style="border-bottom:1px solid #e2e8f0;padding-bottom:8px;">
+        <strong style="font-size:16px;color:#064e3b;">📊 Muhtasari wa Hesabu ya Siku</strong>
+        <button onclick="document.getElementById('closingReportModal').classList.add('hidden')" class="btn-pill bg-slate">✖</button>
+      </div>
+      <div id="closingReportPreview" style="background:#f8fafc;padding:12px;border-radius:10px;border:1px solid #cbd5e1;font-size:12px;white-space:pre-line;line-height:1.5;"></div>
+      <div class="grid-3">
+        <button onclick="shareClosing('wa')" class="btn-main bg-emerald" style="font-size:12px;padding:10px 4px;">💬 WhatsApp</button>
+        <button onclick="shareClosing('sms')" class="btn-main bg-blue" style="font-size:12px;padding:10px 4px;">✉️ Tuma SMS</button>
+        <button onclick="printClosingPDF()" class="btn-main bg-indigo" style="font-size:12px;padding:10px 4px;">📄 Hifadhi PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- AUTO-LOCK PIN MODAL -->
+  <div id="autoLockModal" class="fixed-modal hidden">
+    <div class="modal-box space" style="text-align:center;">
+      <h3 style="font-size:18px;color:#064e3b;">🔐 Skrini Imefungwa (Auto-Lock)</h3>
+      <p class="text-xs text-muted">Simu iliachwa wazi kwa dakika 5. Ingiza PIN ya Bosi kuendelea:</p>
+      <input type="password" id="autoLockPinInput" placeholder="PIN ya Bosi" style="text-align:center;font-size:18px;" />
+      <button onclick="unlockAutoLock()" class="btn-main bg-emerald">🔓 Fungua</button>
     </div>
   </div>
   <script id="sbLibScript" async></script>
@@ -1642,6 +1728,9 @@
     let sales = JSON.parse(localStorage.getItem('dl_sales')) || [];
     let debts = JSON.parse(localStorage.getItem('dl_debts')) || [];
     let expenses = JSON.parse(localStorage.getItem('dl_expenses')) || [];
+    let damages = JSON.parse(localStorage.getItem('dl_damages')) || [];
+    let recycleBin = JSON.parse(localStorage.getItem('dl_recycle_bin')) || [];
+    let heldCarts = JSON.parse(localStorage.getItem('dl_held_carts')) || [];
     let kibubu = JSON.parse(localStorage.getItem('dl_kibubu')) || { goalName: 'Akiba / VICOBA', dailyTarget: 0, balance: 0, logs: [] };
     let isStaffMode = JSON.parse(localStorage.getItem('dl_staff_mode')) || false;
     let cart = [];
@@ -1650,8 +1739,7 @@
     let selectedShopType = 'general';
     let reportFilter = 'today';
     let priceMode = 'retail';
-    let scanStream = null;
-    let scanTimer = null;
+    let html5QrScanner = null;
 
     let modPhone = JSON.parse(localStorage.getItem('dl_mod_phone')) || { devices: [], sales: [], swaps: [], repairs: [], sims: [], rmas: [], supDues: [] };
     let modClothes = JSON.parse(localStorage.getItem('dl_mod_clothes')) || { items: [], sales: [], layaways: [], rentals: [], tailors: [], wingas: [], cargos: [], preOrders: [], meas: [], vouchers: [{ code: 'VC-101', owner: 'Mteja Mfano', amount: 10000, used: false }] };
@@ -1675,6 +1763,56 @@
     }
     window.addEventListener('online', updateOnlineStatus);
     window.addEventListener('offline', updateOnlineStatus);
+
+    // SAUTI YA MLIO (BEEP) KWENYE KAMERA NA MAUZO
+    function playBeep() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine'; osc.frequency.value = 880;
+        gain.gain.value = 0.08;
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(); setTimeout(function() { osc.stop(); ctx.close(); }, 110);
+      } catch (e) {}
+    }
+
+    // DARK MODE & PRIVACY BLUR
+    function toggleDarkMode() {
+      const isDark = document.body.classList.toggle('dark-mode');
+      localStorage.setItem('dl_dark_mode', isDark ? 'true' : 'false');
+      const btn = document.getElementById('darkBtn');
+      if (btn) btn.innerText = isDark ? '☀️' : '🌙';
+    }
+
+    function togglePrivacyBlur() {
+      const isBlur = document.body.classList.toggle('privacy-blur');
+      const btn = document.getElementById('privacyBtn');
+      if (btn) btn.innerText = isBlur ? '🙈' : '👁️';
+    }
+
+    // AUTO-LOCK PIN BAADA YA DAKIKA 5 BILA KUGUSWA
+    let idleTimer = null;
+    function resetIdleTimer() {
+      if (idleTimer) clearTimeout(idleTimer);
+      if (!shop || localStorage.getItem('dl_logged_out') === 'true') return;
+      idleTimer = setTimeout(function() {
+        document.getElementById('autoLockModal').classList.remove('hidden');
+      }, 300000);
+    }
+    ['click', 'touchstart', 'keydown'].forEach(function(evt) { window.addEventListener(evt, resetIdleTimer); });
+
+    function unlockAutoLock() {
+      const entered = document.getElementById('autoLockPinInput').value.trim();
+      const bossPin = (shop && shop.pin) ? String(shop.pin) : '1234';
+      if (entered === bossPin) {
+        document.getElementById('autoLockPinInput').value = '';
+        document.getElementById('autoLockModal').classList.add('hidden');
+        resetIdleTimer();
+      } else {
+        alert('❌ PIN si sahihi!');
+      }
+    }
 
     async function wekaApp() {
       if (deferredPrompt) { deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null; }
@@ -1705,17 +1843,37 @@
       }
     }
 
+    function quickResumeSavedShop() {
+      if (!shop) return;
+      localStorage.removeItem('dl_logged_out');
+      document.getElementById('landingPage').classList.add('hidden');
+      document.getElementById('appInterface').classList.remove('hidden');
+      document.getElementById('floatingSupportBtn').classList.remove('hidden');
+      sasishaHeader(); activateShopWrapper(); applyStaffUI(); renderAllActive(); kaguaKifurushiLock(); resetIdleTimer();
+    }
+
     window.addEventListener('DOMContentLoaded', function() {
       updateOnlineStatus();
+      if (localStorage.getItem('dl_dark_mode') === 'true') {
+        document.body.classList.add('dark-mode');
+        const db = document.getElementById('darkBtn');
+        if (db) db.innerText = '☀️';
+      }
+      const isLoggedOut = localStorage.getItem('dl_logged_out') === 'true';
       if (shop && shop.phone) {
-        document.getElementById('landingPage').classList.add('hidden');
-        document.getElementById('appInterface').classList.remove('hidden');
-        sasishaHeader();
-        activateShopWrapper();
-        applyStaffUI();
-        renderAllActive();
-        kaguaKifurushiLock();
-        setTimeout(vutaWingu, 1200);
+        if (isLoggedOut) {
+          const banner = document.getElementById('savedShopQuickBanner');
+          const titleEl = document.getElementById('savedShopBannerTitle');
+          if (banner && titleEl) {
+            titleEl.innerText = (shop.name || 'Duka Langu') + ' (ID: ' + shop.id + ' • ' + shop.phone + ')';
+            banner.classList.remove('hidden');
+          }
+          if (document.getElementById('authPhone')) document.getElementById('authPhone').value = shop.phone;
+          if (document.getElementById('authShopName')) document.getElementById('authShopName').value = shop.name;
+        } else {
+          quickResumeSavedShop();
+          setTimeout(vutaWingu, 1200);
+        }
       }
     });
 
@@ -1734,6 +1892,10 @@
       document.getElementById('authTypeBadge').innerText = info.badge;
       document.getElementById('authTitle').innerText = authMode === 'register' ? '🚀 Sajili Duka Lako Bure (Siku 14)' : '🔑 Ingia Dukani Kwako';
       document.getElementById('authShopName').style.display = authMode === 'register' ? 'block' : 'none';
+      if (shop && shop.phone && !document.getElementById('authPhone').value) {
+        document.getElementById('authPhone').value = shop.phone;
+        document.getElementById('authShopName').value = shop.name || '';
+      }
       document.getElementById('authModal').classList.remove('hidden');
     }
 
@@ -1743,7 +1905,23 @@
       const pin = document.getElementById('authPin').value.trim() || '1234';
       if (!phone || phone.length < 9) return alert('Weka namba sahihi ya simu.');
 
-      products = []; sales = []; debts = []; expenses = [];
+      // Kama duka lipo tayari kwenye simu (Offline/Online), lirudishe moja kwa moja bila kufuta taarifa
+      const savedShop = JSON.parse(localStorage.getItem('dl_shop'));
+      if (savedShop && savedShop.phone === phone) {
+        if (authMode === 'login' && savedShop.pin && String(savedShop.pin) !== String(pin)) {
+          return alert('❌ PIN ya Bosi si sahihi!');
+        }
+        if (name && authMode === 'register') savedShop.name = name;
+        shop = savedShop;
+        localStorage.removeItem('dl_logged_out');
+        await saveAll();
+        document.getElementById('authModal').classList.add('hidden');
+        quickResumeSavedShop();
+        alert('🎉 Karibu tena ' + shop.name + '! Taarifa zako zote zimerudishwa.');
+        return;
+      }
+
+      products = []; sales = []; debts = []; expenses = []; damages = []; recycleBin = [];
       kibubu = { goalName: 'Akiba / VICOBA', dailyTarget: 0, balance: 0, logs: [] };
       cart = []; pCart = []; cCart = []; bCart = [];
 
@@ -1760,36 +1938,37 @@
             const oldId = (cData.shop && cData.shop.id) || cData.shopId || cData.id || rec.shop_id || Math.floor(1000 + Math.random() * 9000);
             const finalType = (cData.shop && cData.shop.shopType) || selectedShopType || 'general';
             shop = { id: oldId, name: rec.jina_duka || name || 'Duka Langu', phone: phone, pin: (cData.shop && cData.shop.pin) || pin, shopType: finalType, expiryDate: (cData.shop && cData.shop.expiryDate) || new Date(Date.now() + 14 * 86400000).toISOString(), suspended: !!(cData.shop && cData.shop.suspended) };
-            products = cData.products || []; sales = cData.sales || []; debts = cData.debts || []; expenses = cData.expenses || []; kibubu = cData.kibubu || kibubu;
+            products = cData.products || []; sales = cData.sales || []; debts = cData.debts || []; expenses = cData.expenses || []; damages = cData.damages || []; kibubu = cData.kibubu || kibubu;
             if (cData.modPhone) modPhone = cData.modPhone;
             if (cData.modClothes) modClothes = cData.modClothes;
             if (cData.modCosmetics) modCosmetics = cData.modCosmetics;
             if (cData.modWakala) modWakala = cData.modWakala;
+            localStorage.removeItem('dl_logged_out');
             await saveAll();
             alert('🎉 Karibu tena ' + shop.name + '! Shop ID yako (' + shop.id + ') na taarifa zote zimerudishwa.');
           } else {
             const newId = Math.floor(1000 + Math.random() * 9000);
             shop = { id: newId, name: name || 'Duka Langu PRO', phone: phone, pin: pin, shopType: selectedShopType, expiryDate: new Date(Date.now() + 14 * 86400000).toISOString(), suspended: false };
-            await sb.from('maduka').upsert({ simu: phone, jina_duka: shop.name, data: { shop: shop, products: products, sales: sales, debts: debts, expenses: expenses, kibubu: kibubu, modPhone: modPhone, modClothes: modClothes, modCosmetics: modCosmetics, modWakala: modWakala } });
+            localStorage.removeItem('dl_logged_out');
             await saveAll();
             alert('🎉 Hongera! Duka lako limesajiliwa. Shop ID yako ni: ' + shop.id);
           }
         } catch (e) {
           const newId = Math.floor(1000 + Math.random() * 9000);
           shop = { id: newId, name: name || 'Duka Langu PRO', phone: phone, pin: pin, shopType: selectedShopType, expiryDate: new Date(Date.now() + 14 * 86400000).toISOString() };
+          localStorage.removeItem('dl_logged_out');
           await saveAll();
         }
       } else {
         const newId = Math.floor(1000 + Math.random() * 9000);
         shop = { id: newId, name: name || 'Duka Langu PRO', phone: phone, pin: pin, shopType: selectedShopType, expiryDate: new Date(Date.now() + 14 * 86400000).toISOString() };
+        localStorage.removeItem('dl_logged_out');
         await saveAll();
       }
 
       btn.disabled = false; btn.innerText = '✅ Endelea Dukani';
       document.getElementById('authModal').classList.add('hidden');
-      document.getElementById('landingPage').classList.add('hidden');
-      document.getElementById('appInterface').classList.remove('hidden');
-      sasishaHeader(); activateShopWrapper(); applyStaffUI(); renderAllActive(); kaguaKifurushiLock();
+      quickResumeSavedShop();
     }
 
     function activateShopWrapper() {
@@ -1824,7 +2003,8 @@
       const sb = getSb();
       if (!sb || !navigator.onLine || !shop || !shop.phone) return;
       try {
-        const { data } = await sb.from('maduka').select('*').in('simu', [shop.phone, 'SYSTEM_ANNOUNCEMENT']);
+        const chatKey = 'SUPPORT_' + shop.phone;
+        const { data } = await sb.from('maduka').select('*').in('simu', [shop.phone, 'SYSTEM_ANNOUNCEMENT', chatKey]);
         if (data && data.length > 0) {
           const sys = data.find(function(x) { return x.simu === 'SYSTEM_ANNOUNCEMENT'; });
           const annEl = document.getElementById('adminAnnouncementBanner');
@@ -1842,6 +2022,10 @@
             localStorage.setItem('dl_shop', JSON.stringify(shop));
             sasishaHeader(); activateShopWrapper(); kaguaKifurushiLock();
           }
+          const supRec = data.find(function(x) { return x.simu === chatKey; });
+          if (supRec && supRec.data && supRec.data.unreadClient) {
+            document.getElementById('supportUnreadBadge').classList.remove('hidden');
+          }
         }
       } catch (e) {}
     }
@@ -1852,6 +2036,9 @@
       localStorage.setItem('dl_sales', JSON.stringify(sales));
       localStorage.setItem('dl_debts', JSON.stringify(debts));
       localStorage.setItem('dl_expenses', JSON.stringify(expenses));
+      localStorage.setItem('dl_damages', JSON.stringify(damages));
+      localStorage.setItem('dl_recycle_bin', JSON.stringify(recycleBin));
+      localStorage.setItem('dl_held_carts', JSON.stringify(heldCarts));
       localStorage.setItem('dl_kibubu', JSON.stringify(kibubu));
       localStorage.setItem('dl_mod_phone', JSON.stringify(modPhone));
       localStorage.setItem('dl_mod_clothes', JSON.stringify(modClothes));
@@ -1861,7 +2048,7 @@
       const sb = getSb();
       if (sb && navigator.onLine && shop && shop.phone) {
         try {
-          await sb.from('maduka').upsert({ simu: shop.phone, jina_duka: shop.name, data: { shop: shop, products: products, sales: sales, debts: debts, expenses: expenses, kibubu: kibubu, modPhone: modPhone, modClothes: modClothes, modCosmetics: modCosmetics, modWakala: modWakala } });
+          await sb.from('maduka').upsert({ simu: shop.phone, jina_duka: shop.name, data: { shop: shop, products: products, sales: sales, debts: debts, expenses: expenses, damages: damages, kibubu: kibubu, modPhone: modPhone, modClothes: modClothes, modCosmetics: modCosmetics, modWakala: modWakala } });
         } catch (e) {}
       }
     }
@@ -1909,16 +2096,19 @@
       const capCard = document.getElementById('bossCapitalCard');
       const profBox = document.getElementById('profitStatBox');
       const wakCap = document.getElementById('wCapitalBox');
+      const binCard = document.getElementById('bossRecycleBinCard');
       if (isStaffMode) {
         roleEl.innerText = '🛡️ Hali ya Muuzaji (Staff)'; roleEl.style.color = '#fde68a'; btn.innerText = '👑 Bosi';
         if (capCard) capCard.classList.add('hidden');
         if (profBox) profBox.classList.add('hidden');
         if (wakCap) wakCap.classList.add('hidden');
+        if (binCard) binCard.classList.add('hidden');
       } else {
         roleEl.innerText = '👑 Hali ya Bosi (Kamili)'; roleEl.style.color = '#a7f3d0'; btn.innerText = '🛡️ Staff';
         if (capCard) capCard.classList.remove('hidden');
         if (profBox) profBox.classList.remove('hidden');
         if (wakCap) wakCap.classList.remove('hidden');
+        if (binCard) binCard.classList.remove('hidden');
       }
     }
 
@@ -1932,6 +2122,12 @@
       document.getElementById('tab-' + t).classList.add('tab-active');
     }
 
+    function togglePaymentBoxes() {
+      const val = document.getElementById('paymentMethod').value;
+      document.getElementById('changeCalcBox').classList.toggle('hidden', val !== 'Taslimu');
+      document.getElementById('splitPayBox').classList.toggle('hidden', val !== 'Mseto');
+    }
+
     function setPriceMode(mode) {
       priceMode = mode;
       document.getElementById('mode-retail').classList.toggle('filter-active', mode === 'retail');
@@ -1943,6 +2139,42 @@
       renderAll();
     }
 
+    // KAMERA HALISI YA KUSKANI BARCODE KWENYE SIMU ZOTE
+    async function startScanner(target) {
+      if (typeof Html5Qrcode === 'undefined') return alert('Subiri sekunde chache maktaba ya kamera ipakie, kisha jaribu tena.');
+      document.getElementById('scannerModal').classList.remove('hidden');
+      try {
+        html5QrScanner = new Html5Qrcode("qrReaderBox");
+        await html5QrScanner.start(
+          { facingMode: "environment" },
+          { fps: 10, qrbox: { width: 250, height: 150 } },
+          function(decodedText) {
+            playBeep();
+            stopScanner();
+            if (target === 'stock') {
+              document.getElementById('prodBarcode').value = decodedText;
+              alert('✅ Barcode imesomwa: ' + decodedText);
+            } else {
+              document.getElementById('searchProduct').value = decodedText;
+              const found = products.find(function(p) { return p.barcode === decodedText; });
+              if (found) addToCart(found.id);
+              renderAll();
+            }
+          }
+        );
+      } catch (err) {
+        stopScanner();
+        alert('Imeshindwa kufungua kamera. Hakikisha umeruhusu ruhusa ya kamera (Camera Permission) kwenye kivinjari chako.');
+      }
+    }
+
+    function stopScanner() {
+      if (html5QrScanner) {
+        html5QrScanner.stop().then(function() { html5QrScanner.clear(); }).catch(function() {});
+        html5QrScanner = null;
+      }
+      document.getElementById('scannerModal').classList.add('hidden');
+    }
     function addProduct() {
       const editId = document.getElementById('editProdId').value;
       const name = document.getElementById('prodName').value.trim();
@@ -1984,19 +2216,65 @@
       ['prodName', 'prodBarcode', 'prodBuy', 'prodSell', 'prodWholesale', 'prodQty', 'prodMin', 'prodExpiry'].forEach(function(i) { document.getElementById(i).value = ''; });
     }
 
+    // TUPIO LA MUDA (RECYCLE BIN) BADALA YA KUFUTA MOJA KWA MOJA
+    function moveToRecycleBin(type, item) {
+      recycleBin.unshift({ id: Date.now(), type: type, deletedDate: new Date().toISOString().split('T')[0], data: item });
+      if (recycleBin.length > 50) recycleBin.pop();
+    }
+
+    function restoreFromRecycleBin(binId) {
+      const idx = recycleBin.findIndex(function(x) { return x.id === binId; });
+      if (idx === -1) return;
+      const entry = recycleBin[idx];
+      if (entry.type === 'Bidhaa') products.unshift(entry.data);
+      else if (entry.type === 'Mauzo') sales.unshift(entry.data);
+      recycleBin.splice(idx, 1);
+      saveAll(); alert('♻️ Taarifa imerudishwa kikamilifu!');
+    }
+
     function futaBidhaa(id) {
       if (isStaffMode) return alert('🛡️ Muuzaji haruhusiwi kufuta bidhaa!');
       if (prompt('Weka PIN ya Bosi kufuta bidhaa hii:') !== ((shop && shop.pin) || '1234')) return alert('❌ PIN si sahihi!');
-      products = products.filter(function(x) { return x.id !== id; }); saveAll(); alert('🗑️ Bidhaa imefutwa.');
+      const target = products.find(function(x) { return x.id === id; });
+      if (target) moveToRecycleBin('Bidhaa', target);
+      products = products.filter(function(x) { return x.id !== id; });
+      saveAll(); alert('🗑️ Bidhaa imepelekwa kwenye Tupio la Muda (Recycle Bin).');
+    }
+
+    function recordGeneralDamage() {
+      const pid = Number(document.getElementById('dmgProdSelect').value);
+      const q = parseFloat(document.getElementById('dmgQtyInput').value);
+      const reason = document.getElementById('dmgReasonInput').value.trim() || 'Imeharibika / Imepotea';
+      const p = products.find(function(x) { return x.id === pid; });
+      if (!p || isNaN(q) || q <= 0 || q > p.qty) return alert('Weka idadi sahihi isiyozidi stoku.');
+      p.qty = Number((p.qty - q).toFixed(3));
+      damages.unshift({ id: Date.now(), name: p.name, qty: q, unit: p.unit || 'Pcs', reason: reason, date: new Date().toISOString().split('T')[0] });
+      document.getElementById('dmgQtyInput').value = ''; document.getElementById('dmgReasonInput').value = '';
+      saveAll(); alert('⚠️ Hasara imerekodiwa na stoku imepunguzwa.');
+    }
+
+    function shareAutoShoppingList() {
+      const lowItems = products.filter(function(p) { return p.qty <= (p.min || 5); });
+      if (lowItems.length === 0) return alert('✅ Hongera! Hakuna bidhaa iliyokaribia kuisha stoku.');
+      let txt = '🛒 *ORODHA YA MANUNUZI (RESTOCK) - ' + ((shop && shop.name) || 'Duka') + '*\n--------------------\n';
+      lowItems.forEach(function(p, i) { txt += (i + 1) + '. ' + p.name + ' (Imebaki: ' + p.qty + ' ' + (p.unit || 'Pcs') + ')\n'; });
+      window.open("https://" + "wa.me/?text=" + encodeURIComponent(txt), '_blank');
     }
 
     function addToCart(id) {
       const p = products.find(function(x) { return x.id === id; });
       if (!p || p.qty <= 0) return alert('Stoku imeisha!');
-      const activePrice = (priceMode === 'wholesale' && p.wholesale > 0) ? p.wholesale : p.sell;
+      playBeep();
       const c = cart.find(function(x) { return x.id === id; });
-      if (c) { if (c.qty + 1 > p.qty) return alert('Stoku haitoshi!'); c.qty = Number((c.qty + 1).toFixed(3)); }
-      else { cart.push({ id: p.id, name: p.name, unit: p.unit || 'Pcs', buy: p.buy, sell: activePrice, qty: 1 }); }
+      if (c) {
+        if (c.qty + 1 > p.qty) return alert('Stoku haitoshi!');
+        c.qty = Number((c.qty + 1).toFixed(3));
+        // Auto Tiered Pricing: ikifika 6+ na bei ya jumla ipo, tumia bei ya jumla
+        if (c.qty >= 6 && p.wholesale > 0) c.sell = p.wholesale;
+      } else {
+        const activePrice = (priceMode === 'wholesale' && p.wholesale > 0) ? p.wholesale : p.sell;
+        cart.push({ id: p.id, name: p.name, unit: p.unit || 'Pcs', buy: p.buy, sell: activePrice, qty: 1 });
+      }
       renderAll();
     }
 
@@ -2007,7 +2285,10 @@
       const nextQty = Number((cart[idx].qty + delta).toFixed(3));
       if (nextQty <= 0) cart.splice(idx, 1);
       else if (p && nextQty > p.qty) return alert('Stoku haitoshi!');
-      else cart[idx].qty = nextQty;
+      else {
+        cart[idx].qty = nextQty;
+        if (p) cart[idx].sell = ((priceMode === 'wholesale' || nextQty >= 6) && p.wholesale > 0) ? p.wholesale : p.sell;
+      }
       renderAll();
     }
 
@@ -2017,7 +2298,9 @@
       const num = parseFloat(val);
       if (idx === -1 || isNaN(num) || num <= 0) return;
       if (p && num > p.qty) { alert('Stoku haitoshi!'); renderAll(); return; }
-      cart[idx].qty = num; renderAll();
+      cart[idx].qty = num;
+      if (p) cart[idx].sell = ((priceMode === 'wholesale' || num >= 6) && p.wholesale > 0) ? p.wholesale : p.sell;
+      renderAll();
     }
 
     function setCartAmount(id, moneyVal) {
@@ -2028,6 +2311,25 @@
       const calcQty = Number((money / cart[idx].sell).toFixed(3));
       if (p && calcQty > p.qty) { alert('Stoku haitoshi!'); renderAll(); return; }
       cart[idx].qty = calcQty; renderAll();
+    }
+
+    // HOLD / PARK CART (WEKA KIKAPU PEMBENI)
+    function holdCurrentCart() {
+      if (cart.length === 0) return alert('Kikapu hakina bidhaa za kuweka pembeni.');
+      const label = document.getElementById('customerName').value.trim() || ('Mteja #' + (heldCarts.length + 1));
+      heldCarts.push({ id: Date.now(), label: label, items: cart.slice() });
+      cart = []; document.getElementById('customerName').value = '';
+      saveAll(); alert('⏸️ Kikapu cha "' + label + '" kimewekwa pembeni.');
+    }
+
+    function resumeHeldCart(hid) {
+      const idx = heldCarts.findIndex(function(x) { return x.id === hid; });
+      if (idx === -1) return;
+      if (cart.length > 0 && !confirm('Kikapu cha sasa kina bidhaa. Unataka kuzichanganya na za pembeni?')) return;
+      cart = cart.concat(heldCarts[idx].items);
+      document.getElementById('customerName').value = heldCarts[idx].label;
+      heldCarts.splice(idx, 1);
+      saveAll();
     }
 
     function calcChange() {
@@ -2046,22 +2348,67 @@
       const phone = document.getElementById('customerPhone').value.trim();
       const method = document.getElementById('paymentMethod').value;
       const discount = Math.max(0, Number(document.getElementById('saleDiscount').value) || 0);
-      if (method === 'Mkopo' && customer === 'Mteja') return alert('Weka jina la mteja kwa Mkopo!');
+      if ((method === 'Mkopo' || (method === 'Mseto' && Number(document.getElementById('splitCredit').value) > 0)) && customer === 'Mteja') {
+        return alert('Weka jina la mteja kwa Mkopo!');
+      }
+
       let subtotal = 0, profit = 0; const itemNames = [];
       cart.forEach(function(i) {
         subtotal += Math.round(i.sell * i.qty);
         profit += Math.round((i.sell - (i.buy || 0)) * i.qty);
         itemNames.push(i.name + ' (' + i.qty + ' ' + (i.unit || 'Pcs') + ')');
+      });
+      const total = Math.max(0, subtotal - discount);
+
+      let cashPart = 0, mobilePart = 0, creditPart = 0;
+      if (method === 'Taslimu') cashPart = total;
+      else if (method === 'Simu') mobilePart = total;
+      else if (method === 'Mkopo') creditPart = total;
+      else if (method === 'Mseto') {
+        cashPart = Number(document.getElementById('splitCash').value) || 0;
+        mobilePart = Number(document.getElementById('splitMobile').value) || 0;
+        creditPart = Number(document.getElementById('splitCredit').value) || 0;
+        if ((cashPart + mobilePart + creditPart) !== total) {
+          return alert('⚠️ Jumla ya malipo mseto (' + fmt(cashPart + mobilePart + creditPart) + ') lazima ilingane na Jumla (' + fmt(total) + ')!');
+        }
+      }
+
+      cart.forEach(function(i) {
         const p = products.find(function(x) { return x.id === i.id; });
         if (p) p.qty = Number(Math.max(0, p.qty - i.qty).toFixed(3));
       });
-      const total = Math.max(0, subtotal - discount);
+
       const today = new Date().toISOString().split('T')[0];
-      sales.unshift({ id: Date.now(), date: today, time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }), customer: customer, phone: phone, method: method, items: cart.slice(), discount: discount, total: total, profit: profit - discount });
-      if (method === 'Mkopo') debts.unshift({ id: Date.now() + 1, name: customer, phone: phone, amount: total, note: itemNames.join(', '), date: today });
-      cart = []; ['customerName', 'customerPhone', 'saleDiscount', 'cashGiven'].forEach(function(x) { document.getElementById(x).value = ''; });
-      saveAll(); alert('✅ Mauzo yamekamilika!');
+      sales.unshift({
+        id: Date.now(), date: today, time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        customer: customer, phone: phone, method: method, cashPart: cashPart, mobilePart: mobilePart, creditPart: creditPart,
+        items: cart.slice(), discount: discount, total: total, profit: profit - discount
+      });
+      if (creditPart > 0) {
+        debts.unshift({ id: Date.now() + 1, name: customer, phone: phone, amount: creditPart, note: itemNames.join(', '), date: today });
+      }
+      cart = [];
+      ['customerName', 'customerPhone', 'saleDiscount', 'cashGiven', 'splitCash', 'splitMobile', 'splitCredit'].forEach(function(x) {
+        const el = document.getElementById(x); if (el) el.value = '';
+      });
+      playBeep(); saveAll(); alert('✅ Mauzo yamekamilika!');
     }
+
+    function returnSaleItem(saleId) {
+      if (isStaffMode) return alert('🛡️ Muuzaji haruhusiwi kurudisha mauzo!');
+      const sIdx = sales.findIndex(function(x) { return x.id === saleId; });
+      if (sIdx === -1) return;
+      const s = sales[sIdx];
+      if (!confirm('Unataka kurejesha mauzo ya ' + s.customer + ' (' + fmt(s.total) + ') na kurudisha bidhaa zake kwenye stoku?')) return;
+      s.items.forEach(function(i) {
+        const p = products.find(function(x) { return x.id === i.id; });
+        if (p) p.qty = Number((p.qty + i.qty).toFixed(3));
+      });
+      moveToRecycleBin('Mauzo', s);
+      sales.splice(sIdx, 1);
+      saveAll(); alert('↩️ Bidhaa zimerudishwa stoku na mauzo yameondolewa!');
+    }
+
     function addDirectDebt() {
       const name = document.getElementById('debtName').value.trim();
       const amount = Number(document.getElementById('debtAmount').value);
@@ -2124,11 +2471,18 @@
     function exportCSV() {
       let csv = "Tarehe,Muda,Mteja,Malipo,Jumla,Faida\n";
       sales.forEach(function(s) { csv += s.date + ',' + s.time + ',"' + s.customer + '",' + s.method + ',' + s.total + ',' + (isStaffMode ? 0 : s.profit) + '\n'; });
-      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'Mauzo.csv'; a.click();
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'Mauzo_DukaLangu.csv'; a.click();
+    }
+
+    function exportModuleCSV(modName) {
+      let csv = "Tarehe,Mteja,Jumla\n";
+      const arr = modName === 'phone' ? modPhone.sales : (modName === 'clothes' ? modClothes.sales : modCosmetics.sales);
+      arr.forEach(function(s) { csv += s.date + ',"' + s.cust + '",' + s.total + '\n'; });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'Mauzo_' + modName + '.csv'; a.click();
     }
 
     function backupJSON() {
-      const payload = JSON.stringify({ shop: shop, products: products, sales: sales, debts: debts, expenses: expenses, kibubu: kibubu, modPhone: modPhone, modClothes: modClothes, modCosmetics: modCosmetics, modWakala: modWakala });
+      const payload = JSON.stringify({ shop: shop, products: products, sales: sales, debts: debts, expenses: expenses, damages: damages, kibubu: kibubu, modPhone: modPhone, modClothes: modClothes, modCosmetics: modCosmetics, modWakala: modWakala });
       const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([payload], { type: 'application/json' })); a.download = 'Backup_DukaLangu.json'; a.click();
     }
 
@@ -2139,12 +2493,26 @@
         try {
           const d = JSON.parse(ev.target.result);
           if (!d.shop) return alert('Faili si backup sahihi.');
-          shop = d.shop; products = d.products || []; sales = d.sales || []; debts = d.debts || []; expenses = d.expenses || []; kibubu = d.kibubu || kibubu;
+          shop = d.shop; products = d.products || []; sales = d.sales || []; debts = d.debts || []; expenses = d.expenses || []; damages = d.damages || []; kibubu = d.kibubu || kibubu;
           if (d.modPhone) modPhone = d.modPhone; if (d.modClothes) modClothes = d.modClothes; if (d.modCosmetics) modCosmetics = d.modCosmetics; if (d.modWakala) modWakala = d.modWakala;
           saveAll(); sasishaHeader(); activateShopWrapper(); alert('🎉 Imerudishwa!');
         } catch (err) {}
       };
       reader.readAsText(file);
+    }
+
+    function tumaSmsRisiti(phone, txt) {
+      const cleanPhone = (phone || '').replace(/\D/g, '');
+      const cleanTxt = txt.replace(/\*/g, '');
+      window.open('sms:' + cleanPhone + '?body=' + encodeURIComponent(cleanTxt));
+    }
+
+    function risitiSMS(id) {
+      const s = sales.find(function(x) { return x.id === id; }); if (!s) return;
+      let txt = 'RISITI - ' + ((shop && shop.name) || 'Duka') + '\nTarehe: ' + s.date + '\nMteja: ' + s.customer + '\n';
+      s.items.forEach(function(i) { txt += '- ' + i.name + ' (' + i.qty + ') = ' + fmt(Math.round(i.sell * i.qty)) + '\n'; });
+      txt += 'JUMLA: ' + fmt(s.total) + '. Asante!';
+      tumaSmsRisiti(s.phone, txt);
     }
 
     function risitiWhatsApp(id) {
@@ -2158,14 +2526,69 @@
     function futaMauzo(id) {
       if (isStaffMode) return;
       if (prompt('Weka PIN ya Bosi:') !== ((shop && shop.pin) || '1234')) return;
+      const target = sales.find(function(x) { return x.id === id; });
+      if (target) moveToRecycleBin('Mauzo', target);
       sales = sales.filter(function(x) { return x.id !== id; }); saveAll();
     }
 
+    // FUNGA HESABU KAMILI (BIDHAA ZILIZOUZWA, PDF, SMS & WHATSAPP)
+    let latestClosingText = '';
     function fungaHesabu() {
       const leo = new Date().toISOString().split('T')[0];
       const sLeo = sales.filter(function(x) { return x.date === leo; });
+      const eLeo = expenses.filter(function(x) { return x.date === leo; });
       const jumla = sLeo.reduce(function(a, b) { return a + b.total; }, 0);
-      window.open("https://" + "wa.me/?text=" + encodeURIComponent('📊 *HESABU YA SIKU (' + leo + ')*\nDuka: ' + (shop && shop.name) + '\nJumla: *' + fmt(jumla) + '*'), '_blank');
+      const faida = sLeo.reduce(function(a, b) { return a + b.profit; }, 0);
+      const matumizi = eLeo.reduce(function(a, b) { return a + b.amount; }, 0);
+      const cashTot = sLeo.reduce(function(a, b) { return a + (b.cashPart !== undefined ? b.cashPart : (b.method === 'Taslimu' ? b.total : 0)); }, 0);
+      const mobTot = sLeo.reduce(function(a, b) { return a + (b.mobilePart !== undefined ? b.mobilePart : (b.method === 'Simu' ? b.total : 0)); }, 0);
+
+      const bidhaaMap = {};
+      sLeo.forEach(function(s) {
+        s.items.forEach(function(i) {
+          if (!bidhaaMap[i.name]) bidhaaMap[i.name] = { qty: 0, total: 0, unit: i.unit || 'Pcs' };
+          bidhaaMap[i.name].qty = Number((bidhaaMap[i.name].qty + i.qty).toFixed(3));
+          bidhaaMap[i.name].total += Math.round(i.sell * i.qty);
+        });
+      });
+
+      let listTxt = '';
+      const entries = Object.entries(bidhaaMap);
+      if (entries.length === 0) {
+        listTxt = '• Hakuna bidhaa zilizouzwa leo.\n';
+      } else {
+        entries.forEach(function(e, idx) {
+          listTxt += (idx + 1) + '. ' + e[0] + ' (' + e[1].qty + ' ' + e[1].unit + ') = ' + fmt(e[1].total) + '\n';
+        });
+      }
+
+      latestClosingText = '📊 *RIPOTI YA KUFUNGA HESABU (' + leo + ')*\n' +
+        'Duka: ' + ((shop && shop.name) || 'Duka Langu PRO') + '\n' +
+        '==============================\n' +
+        '📦 *BIDHAA ZILIZOUZWA LEO:*\n' + listTxt +
+        '==============================\n' +
+        '💰 Jumla ya Mauzo: *' + fmt(jumla) + '*\n' +
+        '💸 Matumizi ya Leo: *' + fmt(matumizi) + '*\n' +
+        (!isStaffMode ? '📈 Faida Halisi: *' + fmt(faida - matumizi) + '*\n' : '') +
+        '💵 Salio la Droo (Cash): *' + fmt(cashTot - matumizi) + '*\n' +
+        '📱 Lipa Simu: *' + fmt(mobTot) + '*';
+
+      document.getElementById('closingReportPreview').innerText = latestClosingText.replace(/\*/g, '');
+      document.getElementById('closingReportModal').classList.remove('hidden');
+    }
+
+    function shareClosing(via) {
+      if (via === 'sms') {
+        window.open('sms:?body=' + encodeURIComponent(latestClosingText.replace(/\*/g, '')));
+      } else {
+        window.open("https://" + "wa.me/?text=" + encodeURIComponent(latestClosingText), '_blank');
+      }
+    }
+
+    function printClosingPDF() {
+      const win = window.open('', '_blank');
+      win.document.write('<html><head><title>Ripoti ya Hesabu - ' + ((shop && shop.name) || '') + '</title><style>body{font-family:sans-serif;padding:24px;line-height:1.6;}pre{white-space:pre-wrap;font-family:sans-serif;font-size:14px;}</style></head><body><pre>' + latestClosingText.replace(/\*/g, '') + '</pre><script>window.onload=function(){window.print();}<\/script></body></html>');
+      win.document.close();
     }
 
     function wezeshaKodiKutokaLock() { document.getElementById('codeInput').value = document.getElementById('lockCodeInput').value.trim(); wezeshaKodi(); }
@@ -2180,30 +2603,14 @@
       } else { alert('❌ Kodi si sahihi!'); }
     }
 
+    // LOGOUT BILA KUFUTA DATA OFFLINE
     function tokaDukani() {
       if (isStaffMode) return alert('🛡️ Ondoa Staff Mode kwanza!');
-      if (confirm('Unataka kutoka kwenye akaunti hii?')) {
-        ['dl_shop', 'dl_products', 'dl_sales', 'dl_debts', 'dl_expenses', 'dl_kibubu', 'dl_mod_phone', 'dl_mod_clothes', 'dl_mod_cosmetics', 'dl_mod_wakala'].forEach(function(k) { localStorage.removeItem(k); });
+      if (confirm('Unataka kutoka kwenye akaunti? Taarifa zako zote zitaendelea kubaki salama kwenye simu hii hata bila bando.')) {
+        localStorage.setItem('dl_logged_out', 'true');
         location.reload();
       }
     }
-
-    async function startScanner(target) {
-      if (!('BarcodeDetector' in window)) return alert('Simu hii haina uwezo wa kuscan moja kwa moja.');
-      try {
-        scanStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
-        const video = document.getElementById('scannerVideo'); video.srcObject = scanStream; await video.play();
-        document.getElementById('scannerModal').classList.remove('hidden');
-        const detector = new BarcodeDetector();
-        scanTimer = setInterval(async function() {
-          const codes = await detector.detect(video);
-          if (codes.length > 0) { stopScanner(); if (target === 'stock') document.getElementById('prodBarcode').value = codes[0].rawValue; else { document.getElementById('searchProduct').value = codes[0].rawValue; renderAll(); } }
-        }, 400);
-      } catch (e) {}
-    }
-
-    function stopScanner() { if (scanTimer) clearInterval(scanTimer); if (scanStream) scanStream.getTracks().forEach(function(t) { t.stop(); }); document.getElementById('scannerModal').classList.add('hidden'); }
-
     function renderAll() {
       const today = new Date().toISOString().split('T')[0];
       const alerts = [];
@@ -2216,6 +2623,16 @@
       });
       const banner = document.getElementById('stockAlertBanner');
       if (banner) { if (alerts.length > 0) { banner.innerHTML = alerts.join('<br/>'); banner.classList.remove('hidden'); } else banner.classList.add('hidden'); }
+
+      const heldBanner = document.getElementById('heldCartsBanner');
+      if (heldBanner) {
+        if (heldCarts.length > 0) {
+          heldBanner.innerHTML = '⏸️ <b>Vikapu Vilivyowekwa Pembeni:</b> ' + heldCarts.map(function(h) {
+            return '<button onclick="resumeHeldCart(' + h.id + ')" class="btn-pill bg-blue" style="margin:2px;">▶️ ' + h.label + ' (' + h.items.length + ')</button>';
+          }).join('');
+          heldBanner.classList.remove('hidden');
+        } else heldBanner.classList.add('hidden');
+      }
 
       const qSale = (document.getElementById('searchProduct') ? document.getElementById('searchProduct').value : '').toLowerCase();
       document.getElementById('saleProductList').innerHTML = products.filter(function(p) { return p.name.toLowerCase().includes(qSale) || (p.barcode && p.barcode.toLowerCase().includes(qSale)); }).map(function(p) {
@@ -2238,16 +2655,21 @@
         return '<div class="row-item"><div><strong>' + p.name + '</strong><div class="text-xs text-muted">Rej: <b>' + fmt(p.sell) + '</b> • Stoku: <b>' + p.qty + '</b></div></div>' + (!isStaffMode ? '<div class="flex-gap"><button onclick="editProduct(' + p.id + ')" class="btn-pill bg-blue">✏️</button><button onclick="futaBidhaa(' + p.id + ')" class="btn-pill bg-red">🗑️</button></div>' : '') + '</div>';
       }).join('');
 
+      const dmgSel = document.getElementById('dmgProdSelect');
+      if (dmgSel) dmgSel.innerHTML = products.map(function(p) { return '<option value="' + p.id + '">' + p.name + ' (' + p.qty + ')</option>'; }).join('');
+      const dmgList = document.getElementById('dmgHistoryList');
+      if (dmgList) dmgList.innerHTML = damages.slice(0, 6).map(function(d) { return '<div class="row-item"><span>⚠️ <b>' + d.name + '</b> (-' + d.qty + ' ' + d.unit + ') — ' + d.reason + '</span><span class="text-xs text-muted">' + d.date + '</span></div>'; }).join('');
+
       document.getElementById('totalDebts').innerText = fmt(debts.reduce(function(a, b) { return a + b.amount; }, 0));
       document.getElementById('debtorsCount').innerText = debts.length;
       document.getElementById('debtsList').innerHTML = debts.map(function(d) {
-        return '<div class="row-item" style="flex-direction:column;align-items:stretch;"><div class="flex-between"><strong>' + d.name + '</strong><strong class="text-red">' + fmt(d.amount) + '</strong></div><div class="flex-gap" style="margin-top:6px;"><button onclick="kumbushaDeni(' + d.id + ',\'sms\')" class="btn-pill bg-blue">✉️ SMS</button><button onclick="kumbushaDeni(' + d.id + ',\'wa\')" class="btn-pill bg-emerald">💬 WA</button><button onclick="lipaDeni(' + d.id + ')" class="btn-pill bg-amber">💰 Lipa</button></div></div>';
+        return '<div class="row-item" style="flex-direction:column;align-items:stretch;"><div class="flex-between"><strong>' + d.name + '</strong><strong class="text-red money-val">' + fmt(d.amount) + '</strong></div><div class="flex-gap" style="margin-top:6px;"><button onclick="kumbushaDeni(' + d.id + ',\'sms\')" class="btn-pill bg-blue">✉️ SMS</button><button onclick="kumbushaDeni(' + d.id + ',\'wa\')" class="btn-pill bg-emerald">💬 WA</button><button onclick="lipaDeni(' + d.id + ')" class="btn-pill bg-amber">💰 Lipa</button></div></div>';
       }).join('');
 
       document.getElementById('kibubuBalance').innerText = fmt(kibubu.balance);
       document.getElementById('kibubuDailyTarget').innerText = fmt(kibubu.dailyTarget);
-      document.getElementById('kibubuHistory').innerHTML = (kibubu.logs || []).slice(0, 8).map(function(l) { return '<div class="row-item"><span>' + l.note + '</span><strong>' + fmt(l.amount) + '</strong></div>'; }).join('');
-      document.getElementById('expenseList').innerHTML = expenses.map(function(e) { return '<div class="row-item"><span>' + e.desc + '</span><strong>' + fmt(e.amount) + '</strong></div>'; }).join('');
+      document.getElementById('kibubuHistory').innerHTML = (kibubu.logs || []).slice(0, 8).map(function(l) { return '<div class="row-item"><span>' + l.note + '</span><strong class="money-val">' + fmt(l.amount) + '</strong></div>'; }).join('');
+      document.getElementById('expenseList').innerHTML = expenses.map(function(e) { return '<div class="row-item"><span>' + e.desc + '</span><strong class="money-val">' + fmt(e.amount) + '</strong></div>'; }).join('');
 
       const monthPrefix = today.slice(0, 7);
       const sPeriod = sales.filter(function(x) { return reportFilter === 'today' ? x.date === today : (reportFilter === 'month' ? x.date.startsWith(monthPrefix) : true); });
@@ -2255,15 +2677,43 @@
       const jumlaS = sPeriod.reduce(function(a, b) { return a + b.total; }, 0);
       const faidaG = sPeriod.reduce(function(a, b) { return a + b.profit; }, 0);
       const jumlaE = ePeriod.reduce(function(a, b) { return a + b.amount; }, 0);
+      const cashTot = sPeriod.reduce(function(a, b) { return a + (b.cashPart !== undefined ? b.cashPart : (b.method === 'Taslimu' ? b.total : 0)); }, 0);
+      const mobTot = sPeriod.reduce(function(a, b) { return a + (b.mobilePart !== undefined ? b.mobilePart : (b.method === 'Simu' ? b.total : 0)); }, 0);
+
       document.getElementById('repSales').innerText = fmt(jumlaS);
       document.getElementById('repProfit').innerText = fmt(faidaG - jumlaE);
-      document.getElementById('repCash').innerText = fmt(sPeriod.filter(function(x) { return x.method === 'Taslimu'; }).reduce(function(a, b) { return a + b.total; }, 0) - jumlaE);
-      document.getElementById('repMobile').innerText = fmt(sPeriod.filter(function(x) { return x.method === 'Simu'; }).reduce(function(a, b) { return a + b.total; }, 0));
+      document.getElementById('repCash').innerText = fmt(cashTot - jumlaE);
+      document.getElementById('repMobile').innerText = fmt(mobTot);
       document.getElementById('repExp').innerText = fmt(jumlaE);
-      const tally = {}; sPeriod.forEach(function(s) { s.items.forEach(function(i) { tally[i.name] = Number(((tally[i.name] || 0) + i.qty).toFixed(3)); }); });
+
+      const netProf = Math.max(0, faidaG - jumlaE);
+      const zakaEl = document.getElementById('zakaTraBox');
+      if (zakaEl && !isStaffMode) {
+        zakaEl.innerHTML = '<div class="row-item"><span>🕌 Zaka / Sadaka (2.5% ya Faida):</span><strong class="text-green">' + fmt(Math.round(netProf * 0.025)) + '</strong></div>' +
+          '<div class="row-item"><span>🏛️ Kadirio la Kodi / Akiba ya Kodi (10%):</span><strong>' + fmt(Math.round(netProf * 0.10)) + '</strong></div>';
+      }
+
+      const tally = {}; const hourMap = {};
+      sPeriod.forEach(function(s) {
+        s.items.forEach(function(i) { tally[i.name] = Number(((tally[i.name] || 0) + i.qty).toFixed(3)); });
+        const hr = (s.time || '12:00').split(':')[0] + ':00';
+        hourMap[hr] = (hourMap[hr] || 0) + 1;
+      });
       document.getElementById('topProductsList').innerHTML = Object.entries(tally).sort(function(a, b) { return b[1] - a[1]; }).slice(0, 5).map(function(entry, i) { return '<div class="row-item"><span>#' + (i + 1) + ' ' + entry[0] + '</span><strong>' + entry[1] + '</strong></div>'; }).join('');
-      document.getElementById('salesHistoryList').innerHTML = sPeriod.slice(0, 15).map(function(s) { return '<div class="row-item"><span><b>' + s.customer + '</b> - ' + fmt(s.total) + '</span><div class="flex-gap"><button onclick="risitiWhatsApp(' + s.id + ')" class="btn-pill bg-emerald">WA</button>' + (!isStaffMode ? '<button onclick="futaMauzo(' + s.id + ')" class="btn-pill bg-red">Futa</button>' : '') + '</div></div>'; }).join('');
+      const peakEl = document.getElementById('peakHoursList');
+      if (peakEl) peakEl.innerHTML = Object.entries(hourMap).sort(function(a, b) { return b[1] - a[1]; }).slice(0, 4).map(function(h) { return '<div class="row-item"><span>⏰ Saa ' + h[0] + '</span><strong>Wateja ' + h[1] + '</strong></div>'; }).join('') || '<p class="text-xs text-muted">Hakuna takwimu bado.</p>';
+
+      document.getElementById('salesHistoryList').innerHTML = sPeriod.slice(0, 15).map(function(s) {
+        return '<div class="row-item"><span><b>' + s.customer + '</b> - ' + fmt(s.total) + '</span><div class="flex-gap"><button onclick="risitiSMS(' + s.id + ')" class="btn-pill bg-blue">SMS</button><button onclick="risitiWhatsApp(' + s.id + ')" class="btn-pill bg-emerald">WA</button>' + (!isStaffMode ? '<button onclick="returnSaleItem(' + s.id + ')" class="btn-pill bg-amber">↩️</button><button onclick="futaMauzo(' + s.id + ')" class="btn-pill bg-red">Futa</button>' : '') + '</div></div>';
+      }).join('');
+
+      const binList = document.getElementById('recycleBinList');
+      if (binList) binList.innerHTML = recycleBin.slice(0, 10).map(function(b) {
+        return '<div class="row-item"><span>🗑️ [' + b.type + '] <b>' + (b.data.name || b.data.customer || '-') + '</b> (' + b.deletedDate + ')</span><button onclick="restoreFromRecycleBin(' + b.id + ')" class="btn-pill bg-emerald">♻️ Rudisha</button></div>';
+      }).join('') || '<p class="text-xs text-muted">Tupio liko wazi.</p>';
     }
+
+    // MODULI YA SIMU & ELECTRONICS
     function savePhoneDevice() {
       const name = document.getElementById('pDevName').value.trim();
       const sell = Number(document.getElementById('pDevSell').value);
@@ -2284,6 +2734,7 @@
     function addPhoneCart(id, isFree) {
       const d = modPhone.devices.find(function(x) { return x.id === id; });
       if (!d || d.qty <= 0) return alert('Stoku imeisha!');
+      playBeep();
       const freeFlag = !!isFree;
       const ex = pCart.find(function(c) { return c.id === id && c.isFree === freeFlag; });
       if (ex) { if (ex.qty + 1 > d.qty) return alert('Stoku haitoshi!'); ex.qty++; }
@@ -2314,11 +2765,13 @@
       const total = (bOver > 0 ? bOver : raw) + inst;
       const paidInput = document.getElementById('pPaidNow').value;
       const paidNow = paidInput === '' ? total : Number(paidInput);
+      let profit = 0;
 
       pCart.forEach(function(i) {
         const d = modPhone.devices.find(function(x) { return x.id === i.id; });
         if (d) {
           d.qty = Math.max(0, d.qty - i.qty);
+          if (!i.isFree) profit += (i.sell - (d.buy || 0)) * i.qty;
           if (d.owner === 'Supplier' && d.buy > 0) {
             modPhone.supDues.unshift({ id: Date.now() + Math.random(), sup: d.supName || 'Supplier', item: d.name, imei: d.imei1, amt: d.buy * i.qty, paid: false });
           }
@@ -2327,12 +2780,21 @@
 
       modPhone.sales.unshift({
         id: Date.now(), date: new Date().toISOString().split('T')[0], cust: cust, phone: phone, nida: nida, payType: payType, loanNote: loanNote, dueDate: dueDate,
-        seller: seller, comm: comm, inst: inst, testedOk: testedOk, items: pCart.slice(), total: total, paidNow: paidNow, bal: Math.max(0, total - paidNow)
+        seller: seller, comm: comm, inst: inst, testedOk: testedOk, items: pCart.slice(), total: total, profit: profit, paidNow: paidNow, bal: Math.max(0, total - paidNow)
       });
       pCart = [];
       ['pCustName', 'pCustPhone', 'pCustNida', 'pBundlePrice', 'pInstallFee', 'pPaidNow', 'pCommAmt', 'pLoanNote'].forEach(function(i) { document.getElementById(i).value = ''; });
       saveAll(); alert('✅ Mauzo yamekamilika!');
     }
+
+    function sharePhoneReceiptSMS(id) {
+      const s = modPhone.sales.find(function(x) { return x.id === id; }); if (!s) return;
+      let txt = 'RISITI - ' + ((shop && shop.name) || 'Duka la Simu') + '\nTarehe: ' + s.date + '\nMteja: ' + s.cust + '\n';
+      s.items.forEach(function(i) { txt += '- ' + i.name + ' x' + i.qty + ' = ' + fmt(i.sell * i.qty) + (i.imei1 ? ' (IMEI:' + i.imei1 + ')' : '') + '\n'; });
+      txt += 'JUMLA: ' + fmt(s.total) + '. Asante!';
+      tumaSmsRisiti(s.phone, txt);
+    }
+
     function sharePhoneReceipt(id) {
       const s = modPhone.sales.find(function(x) { return x.id === id; });
       if (!s) return;
@@ -2407,13 +2869,19 @@
       const inst = Number(document.getElementById('pInstallFee') ? document.getElementById('pInstallFee').value : 0) || 0;
       document.getElementById('pGrandTotal').innerText = fmt((bOver > 0 ? bOver : raw) + inst);
       document.getElementById('pStockList').innerHTML = modPhone.devices.map(function(d) { return '<div class="row-item" style="flex-direction:column;align-items:stretch;"><div><strong>' + d.name + '</strong> (' + (d.specs || '-') + ') • <span class="badge-id" style="background:#dbeafe;color:#1e40af;">' + (d.owner === 'Supplier' ? 'Mali Kauli: ' + d.supName : d.category) + '</span></div><div class="text-xs text-muted">Hali: ' + d.condition + ' • Warranty: ' + d.warranty + (d.battery ? ' • ' + d.battery : '') + ' • IMEI: <b>' + (d.imei1 || '-') + '</b> • Bei: <b>' + fmt(d.sell) + '</b> • Stoku: <b>' + d.qty + '</b></div></div>'; }).join('');
-      document.getElementById('pRecentSales').innerHTML = modPhone.sales.slice(0, 8).map(function(s, idx) { return '<div class="row-item"><div><strong>' + s.cust + '</strong> - ' + fmt(s.total) + (s.bal > 0 ? ' <span class="text-red text-xs">(Baki: ' + fmt(s.bal) + ')</span>' : '') + '<div class="text-xs text-muted">' + s.payType + ' • Muuzaji: ' + s.seller + '</div></div><div class="flex-gap">' + (s.bal > 0 ? '<button class="btn-pill bg-amber" onclick="const p=Number(prompt(\'Kiasi alicholipa:\',' + s.bal + '));if(p>0){modPhone.sales[' + idx + '].bal=Math.max(0,' + s.bal + '-p);saveAll();}">💰 Lipa</button>' : '') + '<button class="btn-pill bg-emerald" onclick="sharePhoneReceipt(' + s.id + ')">📲 Risiti</button></div></div>'; }).join('');
+      document.getElementById('pRecentSales').innerHTML = modPhone.sales.slice(0, 8).map(function(s, idx) { return '<div class="row-item"><div><strong>' + s.cust + '</strong> - ' + fmt(s.total) + (s.bal > 0 ? ' <span class="text-red text-xs">(Baki: ' + fmt(s.bal) + ')</span>' : '') + '<div class="text-xs text-muted">' + s.payType + ' • Muuzaji: ' + s.seller + '</div></div><div class="flex-gap">' + (s.bal > 0 ? '<button class="btn-pill bg-amber" onclick="const p=Number(prompt(\'Kiasi alicholipa:\',' + s.bal + '));if(p>0){modPhone.sales[' + idx + '].bal=Math.max(0,' + s.bal + '-p);saveAll();}">💰 Lipa</button>' : '') + '<button class="btn-pill bg-blue" onclick="sharePhoneReceiptSMS(' + s.id + ')">✉️ SMS</button><button class="btn-pill bg-emerald" onclick="sharePhoneReceipt(' + s.id + ')">📲 WA</button></div></div>'; }).join('');
       document.getElementById('pSwapList').innerHTML = modPhone.swaps.map(function(w) { return '<div class="row-item"><span><b>' + w.model + '</b> (' + w.imei + ') - ' + w.name + ' [NIDA: ' + w.nida + ']</span><button class="btn-pill bg-purple" onclick="window.open(\'https://\'+\'wa.me/?text=\'+encodeURIComponent(\'MKATABA SWAP: ' + w.name + ' (NIDA: ' + w.nida + ') amekabidhi ' + w.model + ' IMEI ' + w.imei + ' kwa ' + fmt(w.val) + '\'),\'_blank\')">✍️ Mkataba</button></div>'; }).join('');
       document.getElementById('pRepairList').innerHTML = modPhone.repairs.map(function(r, idx) { return '<div class="row-item"><span><b>' + r.dev + '</b> (' + r.cust + ') - Baki: ' + fmt(r.cost - r.adv) + '</span><button class="btn-pill ' + (r.done ? 'bg-emerald' : 'bg-amber') + '" onclick="modPhone.repairs[' + idx + '].done=!modPhone.repairs[' + idx + '].done;saveAll()">' + (r.done ? '✅ Tayari' : '⏳ Fundi') + '</button></div>'; }).join('');
       document.getElementById('pSimList').innerHTML = modPhone.sims.slice(0, 5).map(function(l) { return '<div class="row-item"><span>' + l.net + ' (' + l.iccid + ')</span><strong>' + fmt(l.price) + '</strong></div>'; }).join('');
       document.getElementById('pRmaList').innerHTML = modPhone.rmas.map(function(m) { return '<div class="row-item">⚠️ <b>' + m.item + '</b> (' + m.sup + ') - ' + m.reason + '</div>'; }).join('');
       document.getElementById('pSupDueList').innerHTML = modPhone.supDues.map(function(sd, idx) { return '<div class="row-item"><span>' + sd.sup + ': ' + sd.item + ' (' + fmt(sd.amt) + ')</span><button class="btn-pill ' + (sd.paid ? 'bg-slate' : 'bg-amber') + '" onclick="modPhone.supDues[' + idx + '].paid=!modPhone.supDues[' + idx + '].paid;saveAll()">' + (sd.paid ? '✅ Imelipwa' : '💰 Lipa') + '</button></div>'; }).join('');
+
+      const pTot = modPhone.sales.reduce(function(a, b) { return a + b.total; }, 0);
+      const pProf = modPhone.sales.reduce(function(a, b) { return a + (b.profit || 0); }, 0);
+      const pBox = document.getElementById('pProfitSummaryBox');
+      if (pBox) pBox.innerHTML = '<div class="row-item"><span>Jumla ya Mauzo:</span><strong>' + fmt(pTot) + '</strong></div>' + (!isStaffMode ? '<div class="row-item"><span>Faida Halisi:</span><strong class="text-green">' + fmt(pProf) + '</strong></div>' : '');
     }
+    // MODULI YA NGUO & BOUTIQUE
     function calcClothesMarkup() {
       const b = Number(document.getElementById('cBuy').value) || 0;
       const p = Number(document.getElementById('cMarkupPct').value) || 0;
@@ -2454,6 +2922,7 @@
     function addClothesCart(id) {
       const item = modClothes.items.find(function(x) { return x.id === id; });
       if (!item || item.qty <= 0) return alert('Stoku imeisha!');
+      playBeep();
       const ex = cCart.find(function(c) { return c.id === id; });
       if (ex) { if (ex.qty + 1 > item.qty) return alert('Stoku haitoshi!'); ex.qty++; }
       else { cCart.push(Object.assign({}, item, { qty: 1 })); }
@@ -2481,20 +2950,33 @@
       const mode = document.getElementById('cSaleMode').value;
       const seller = document.getElementById('cSeller').value.trim() || 'Admin';
       const res = getClothesTotal();
+      let costSum = 0;
 
-      cCart.forEach(function(c) { const st = modClothes.items.find(function(x) { return x.id === c.id; }); if (st) st.qty = Math.max(0, st.qty - c.qty); });
+      cCart.forEach(function(c) {
+        const st = modClothes.items.find(function(x) { return x.id === c.id; });
+        if (st) { st.qty = Math.max(0, st.qty - c.qty); costSum += (st.buy || 0) * c.qty; }
+      });
       if (res.vc) res.vc.used = true;
       const today = new Date().toISOString().split('T')[0];
 
       if (mode === 'Lay-Away') {
         modClothes.layaways.unshift({ id: Date.now(), cust: cust, phone: phone, items: cCart.slice(), total: res.total, adv: Number(document.getElementById('cLayAdv').value) || 0, due: document.getElementById('cLayDue').value || today });
       } else {
-        modClothes.sales.unshift({ id: Date.now(), date: today, cust: cust, phone: phone, seller: seller, items: cCart.slice(), total: res.total });
+        modClothes.sales.unshift({ id: Date.now(), date: today, cust: cust, phone: phone, seller: seller, items: cCart.slice(), total: res.total, profit: res.total - costSum });
       }
       cCart = [];
       ['cCustName', 'cCustPhone', 'cComboOverride', 'cClearancePct', 'cVoucherInput', 'cLayAdv', 'cComm'].forEach(function(i) { document.getElementById(i).value = ''; });
       saveAll(); alert('✅ Imekamilika!');
     }
+
+    function shareClothesReceiptSMS(id) {
+      const s = modClothes.sales.find(function(x) { return x.id === id; }); if (!s) return;
+      let txt = 'RISITI - ' + ((shop && shop.name) || 'Boutique') + '\nTarehe: ' + s.date + '\nMteja: ' + s.cust + '\n';
+      s.items.forEach(function(i) { txt += '- ' + i.name + ' (' + i.size + ') x' + i.qty + ' = ' + fmt(i.sell * i.qty) + '\n'; });
+      txt += 'JUMLA: ' + fmt(s.total) + '. Asante!';
+      tumaSmsRisiti(s.phone, txt);
+    }
+
     function shareClothesReceipt(id) {
       const s = modClothes.sales.find(function(x) { return x.id === id; });
       if (!s) return;
@@ -2586,7 +3068,7 @@
       document.getElementById('cStockList').innerHTML = modClothes.items.map(function(c, idx) { return '<div class="row-item"><span><b>' + c.name + '</b> [Size: ' + c.size + '] (' + c.qty + ') - ' + fmt(c.sell) + '</span><button class="btn-pill bg-red" onclick="if(modClothes.items[' + idx + '].qty>0){modClothes.items[' + idx + '].qty--;saveAll();}">⚠️ Haribika</button></div>'; }).join('');
       const opts = modClothes.items.map(function(c) { return '<option value="' + c.id + '">' + c.name + ' (' + c.size + ' - ' + c.qty + ')</option>'; }).join('');
       document.getElementById('cExReturnId').innerHTML = opts; document.getElementById('cExNewId').innerHTML = opts; document.getElementById('cWingaItemId').innerHTML = opts;
-      document.getElementById('cRecentSales').innerHTML = modClothes.sales.slice(0, 8).map(function(s) { return '<div class="row-item"><span><b>' + s.cust + '</b> - ' + fmt(s.total) + '</span><button class="btn-pill bg-emerald" onclick="shareClothesReceipt(' + s.id + ')">📲 Risiti</button></div>'; }).join('');
+      document.getElementById('cRecentSales').innerHTML = modClothes.sales.slice(0, 8).map(function(s) { return '<div class="row-item"><span><b>' + s.cust + '</b> - ' + fmt(s.total) + '</span><div class="flex-gap"><button class="btn-pill bg-blue" onclick="shareClothesReceiptSMS(' + s.id + ')">✉️ SMS</button><button class="btn-pill bg-emerald" onclick="shareClothesReceipt(' + s.id + ')">📲 WA</button></div></div>'; }).join('');
       document.getElementById('cLayawayList').innerHTML = modClothes.layaways.map(function(l, idx) { return '<div class="row-item"><span><b>' + l.cust + '</b> (Baki: ' + fmt(l.total - l.adv) + ')</span><button class="btn-pill bg-emerald" onclick="modClothes.sales.unshift({id:Date.now(),date:new Date().toISOString().split(\'T\')[0],cust:modClothes.layaways[' + idx + '].cust,items:modClothes.layaways[' + idx + '].items,total:modClothes.layaways[' + idx + '].total});modClothes.layaways.splice(' + idx + ',1);saveAll();">✅ Malizia</button></div>'; }).join('');
       document.getElementById('cRentalList').innerHTML = modClothes.rentals.map(function(r, idx) { return '<div class="row-item"><span>' + r.item + ' (' + r.cust + ') - Rudisha: ' + r.date + '</span><button class="btn-pill ' + (r.back ? 'bg-slate' : 'bg-amber') + '" onclick="modClothes.rentals[' + idx + '].back=!modClothes.rentals[' + idx + '].back;saveAll()">' + (r.back ? '✅ Imerudi' : '⏳ Nje') + '</button></div>'; }).join('');
       document.getElementById('cTailorList').innerHTML = modClothes.tailors.map(function(t, idx) { return '<div class="row-item"><span>' + t.item + ' (' + t.cust + '): ' + t.note + '</span><button class="btn-pill ' + (t.done ? 'bg-emerald' : 'bg-amber') + '" onclick="modClothes.tailors[' + idx + '].done=!modClothes.tailors[' + idx + '].done;saveAll()">' + (t.done ? '✅ Tayari' : '✂️ Shona') + '</button></div>'; }).join('');
@@ -2601,7 +3083,13 @@
       document.getElementById('cSizeColorAnalytics').innerHTML = Object.entries(szM).map(function(entry) { return '<div class="row-item"><span>📏 Size <b>' + entry[0] + '</b>: Zimeuzwa ' + entry[1] + '</span></div>'; }).join('') || '<p class="text-xs text-muted">Hakuna takwimu bado.</p>';
       const dead = modClothes.items.filter(function(c) { return c.qty > 0 && c.addedDate && ((new Date() - new Date(c.addedDate)) / 86400000) > 60; });
       document.getElementById('cDeadStockBox').innerHTML = dead.map(function(d) { return '<div class="row-item"><span>⚠️ <b>' + d.name + '</b> (' + d.size + ') tangu ' + d.addedDate + '</span></div>'; }).join('') || '<p class="text-xs text-muted">Hakuna mzigo uliokaa > siku 60.</p>';
+
+      const cTot = modClothes.sales.reduce(function(a, b) { return a + b.total; }, 0);
+      const cProf = modClothes.sales.reduce(function(a, b) { return a + (b.profit || 0); }, 0);
+      const cBox = document.getElementById('cProfitSummaryBox');
+      if (cBox) cBox.innerHTML = '<div class="row-item"><span>Jumla ya Mauzo:</span><strong>' + fmt(cTot) + '</strong></div>' + (!isStaffMode ? '<div class="row-item"><span>Faida Halisi:</span><strong class="text-green">' + fmt(cProf) + '</strong></div>' : '');
     }
+    // MODULI YA VIPODOZI & SALUNI
     function saveCosmeticItem() {
       const name = document.getElementById('bName').value.trim();
       const sell = Number(document.getElementById('bSell').value);
@@ -2632,6 +3120,7 @@
     function addCosmeticCart(id, isSample) {
       const c = modCosmetics.items.find(function(x) { return x.id === id; });
       if (!c || c.qty <= 0) return alert('Stoku imeisha!');
+      playBeep();
       const smpFlag = !!isSample;
       const ex = bCart.find(function(i) { return i.id === id && !i.isDecant && i.isSample === smpFlag; });
       if (ex) { if (ex.qty + 1 > c.qty) return alert('Stoku haitoshi!'); ex.qty++; }
@@ -2644,6 +3133,7 @@
       const ml = Number(document.getElementById('bDecantMl').value) || 0;
       const pr = Number(document.getElementById('bDecantPrice').value) || 0;
       if (!c || ml <= 0 || pr <= 0 || ml > c.qty) return alert('Hakikisha ujazo (ml) na stoku.');
+      playBeep();
       bCart.push(Object.assign({}, c, { name: c.name + ' (Pima ' + ml + 'ml)', sell: pr, qty: ml, isDecant: true, isSample: false }));
       document.getElementById('bDecantMl').value = ''; document.getElementById('bDecantPrice').value = '';
       renderCosmetics();
@@ -2677,19 +3167,29 @@
     function completeCosmeticSale() {
       if (bCart.length === 0) return alert('Kikapu kiko wazi!');
       const cust = document.getElementById('bCustName').value.trim() || 'Mteja';
+      const phone = document.getElementById('bCustPhone').value.trim();
       const total = getCosmeticTotal();
       let profit = 0;
       bCart.forEach(function(i) {
         const st = modCosmetics.items.find(function(x) { return x.id === i.id; });
         if (st) st.qty = Math.max(0, st.qty - i.qty);
-        if (!i.isSample) profit += i.isDecant ? i.sell : (i.sell - i.buy) * i.qty;
+        if (!i.isSample) profit += i.isDecant ? i.sell : (i.sell - (i.buy || 0)) * i.qty;
       });
-      modCosmetics.sales.unshift({ id: Date.now(), date: new Date().toISOString().split('T')[0], cust: cust, advisor: document.getElementById('bAdvisor').value || 'Admin', note: document.getElementById('bUsageNote').value, items: bCart.slice(), total: total, profit: profit });
+      modCosmetics.sales.unshift({ id: Date.now(), date: new Date().toISOString().split('T')[0], cust: cust, phone: phone, advisor: document.getElementById('bAdvisor').value || 'Admin', note: document.getElementById('bUsageNote').value, items: bCart.slice(), total: total, profit: profit });
       bCart = [];
       ['bCustName', 'bCustPhone', 'bBundlePrice', 'bComm', 'bUsageNote'].forEach(function(i) { document.getElementById(i).value = ''; });
       document.getElementById('bIsRefill').checked = false;
       saveAll(); alert('✅ Mauzo yamekamilika!');
     }
+
+    function shareCosmeticReceiptSMS(id) {
+      const s = modCosmetics.sales.find(function(x) { return x.id === id; }); if (!s) return;
+      let txt = 'RISITI - ' + ((shop && shop.name) || 'Vipodozi') + '\nTarehe: ' + s.date + '\nMteja: ' + s.cust + '\n';
+      s.items.forEach(function(i) { txt += '- ' + i.name + ' x' + i.qty + ' = ' + fmt(i.isDecant ? i.sell : i.sell * i.qty) + '\n'; });
+      txt += 'JUMLA: ' + fmt(s.total) + '. Asante!';
+      tumaSmsRisiti(s.phone, txt);
+    }
+
     function shareCosmeticReceipt(id) {
       const s = modCosmetics.sales.find(function(x) { return x.id === id; });
       if (!s) return;
@@ -2748,6 +3248,15 @@
       ['bAlCust', 'bAlPhone', 'bAlNote', 'bBirthday'].forEach(function(i) { document.getElementById(i).value = ''; }); saveAll();
     }
 
+    function greetCosmeticClientWA(name, phone, isBday) {
+      let num = (phone || '').replace(/\D/g, '');
+      if (num.startsWith('0')) num = '255' + num.slice(1);
+      const msg = isBday
+        ? '🎂 Heri ya Siku ya Kuzaliwa ' + name + '! Kutoka ' + ((shop && shop.name) || 'Duka Langu PRO') + ', tunakupa punguzo la 10% leo ukija kujipatia vipodozi vyako!'
+        : 'Habari ' + name + ', tunakukumbusha kujipatia refill ya vipodozi vyako katika duka la ' + ((shop && shop.name) || 'Duka Langu PRO') + '. Karibu sana!';
+      window.open("https://" + "wa.me/" + num + "?text=" + encodeURIComponent(msg), '_blank');
+    }
+
     function renderCosmetics() {
       const q = (document.getElementById('bQSale') ? document.getElementById('bQSale').value : '').toLowerCase();
       document.getElementById('bSaleGrid').innerHTML = modCosmetics.items.filter(function(c) { return c.name.toLowerCase().includes(q) || (c.concern && c.concern.toLowerCase().includes(q)) || (c.brand && c.brand.toLowerCase().includes(q)); }).map(function(c) { return '<button onclick="addCosmeticCart(' + c.id + ')" class="prod-btn"><strong>' + c.name + '</strong><div class="text-xs" style="color:#9f1239;">' + (c.volume || c.cat) + '</div><div class="text-xs text-green" style="font-weight:700;">' + fmt(c.sell) + ' (Stoku: ' + c.qty + ')</div></button>'; }).join('');
@@ -2756,21 +3265,27 @@
       document.getElementById('bCartBox').innerHTML = bCart.map(function(i, idx) { return '<div class="row-item"><span>' + i.name + ' x' + i.qty + '</span><div><strong>' + (i.isSample ? 'TSh 0' : fmt(i.isDecant ? i.sell : i.sell * i.qty)) + '</strong> <button class="btn-pill bg-red" onclick="bCart.splice(' + idx + ',1);renderCosmetics()">X</button></div></div>'; }).join('');
       document.getElementById('bGrandTotal').innerText = fmt(getCosmeticTotal());
       document.getElementById('bStockList').innerHTML = modCosmetics.items.map(function(c, idx) { return '<div class="row-item"><span><b>' + c.name + '</b> (' + c.qty + ') • Exp: ' + (c.expiry || '-') + '</span><button class="btn-pill bg-amber" onclick="if(modCosmetics.items[' + idx + '].qty>0){modCosmetics.items[' + idx + '].qty--;saveAll();}">🧴 Tester</button></div>'; }).join('');
-      document.getElementById('bRecentSales').innerHTML = modCosmetics.sales.slice(0, 8).map(function(s) { return '<div class="row-item"><span><b>' + s.cust + '</b> - ' + fmt(s.total) + '</span><button class="btn-pill bg-emerald" onclick="shareCosmeticReceipt(' + s.id + ')">📲 Risiti</button></div>'; }).join('');
+      document.getElementById('bRecentSales').innerHTML = modCosmetics.sales.slice(0, 8).map(function(s) { return '<div class="row-item"><span><b>' + s.cust + '</b> - ' + fmt(s.total) + '</span><div class="flex-gap"><button class="btn-pill bg-blue" onclick="shareCosmeticReceiptSMS(' + s.id + ')">✉️ SMS</button><button class="btn-pill bg-emerald" onclick="shareCosmeticReceipt(' + s.id + ')">📲 WA</button></div></div>'; }).join('');
       document.getElementById('bSalonList').innerHTML = modCosmetics.salons.map(function(l) { return '<div class="row-item"><span>💄 ' + l.service + ' (' + l.cust + ')</span><strong>' + fmt(l.fee) + '</strong></div>'; }).join('');
       document.getElementById('bMixList').innerHTML = modCosmetics.mixes.map(function(m) { return '<div class="row-item"><span>🧪 ' + m.mix + ' (' + m.cust + ')</span><strong>' + fmt(m.price) + '</strong></div>'; }).join('');
       document.getElementById('bConsignList').innerHTML = modCosmetics.consigns.map(function(cg, idx) { return '<div class="row-item"><span>' + cg.seller + ': ' + cg.item + ' (' + fmt(cg.val) + ')</span><button class="btn-pill ' + (cg.paid ? 'bg-emerald' : 'bg-purple') + '" onclick="modCosmetics.consigns[' + idx + '].paid=!modCosmetics.consigns[' + idx + '].paid;saveAll()">' + (cg.paid ? '✅ Amelipa' : '💰 Lipa') + '</button></div>'; }).join('');
       document.getElementById('bReqList').innerHTML = modCosmetics.reqs.map(function(r) { return '<div class="row-item"><span>📝 <b>' + r.cust + '</b> (' + r.phone + '): ' + r.item + '</span></div>'; }).join('');
-      document.getElementById('bAllergyList').innerHTML = modCosmetics.clients.map(function(p) { return '<div class="row-item"><span>⚠️ <b>' + p.name + '</b>: Aleji: ' + (p.allergy || '-') + ' • Bday: ' + (p.bday || '-') + '</span></div>'; }).join('');
+      document.getElementById('bAllergyList').innerHTML = modCosmetics.clients.map(function(p) { return '<div class="row-item"><span>⚠️ <b>' + p.name + '</b>: Aleji: ' + (p.allergy || '-') + ' • Bday: ' + (p.bday || '-') + '</span><div class="flex-gap"><button class="btn-pill bg-rose" onclick="greetCosmeticClientWA(\'' + p.name + '\',\'' + p.phone + '\',true)">🎂 Bday</button><button class="btn-pill bg-emerald" onclick="greetCosmeticClientWA(\'' + p.name + '\',\'' + p.phone + '\',false)">🔄 Refill</button></div></div>'; }).join('');
       const vipB = {}; modCosmetics.sales.forEach(function(s) { vipB[s.cust] = (vipB[s.cust] || 0) + s.total; });
       document.getElementById('bVipList').innerHTML = Object.entries(vipB).map(function(entry) { return '<div class="row-item"><span>👑 <b>' + entry[0] + '</b> - Pointi: ' + Math.floor(entry[1] / 5000) + ' (' + fmt(entry[1]) + ')</span></div>'; }).join('');
       const exp = modCosmetics.items.filter(function(c) { return c.qty > 0 && c.expiry && ((new Date(c.expiry) - new Date()) / 86400000) <= 60; });
       document.getElementById('bNearExpiryBox').innerHTML = exp.map(function(e) { return '<div class="row-item"><span>⏳ <b>' + e.name + '</b> — Expiry: ' + e.expiry + '</span></div>'; }).join('') || '<p class="text-xs text-muted">Hakuna zinazokaribia kuisha muda.</p>';
       const catM = {}, brM = {};
-      modCosmetics.sales.forEach(function(s) { s.items.forEach(function(i) { catM[i.cat] = (catM[i.cat] || 0) + i.qty; brM[i.brand || 'Generic'] = (brM[i.brand || 'Generic'] || 0) + (i.isSample ? 0 : (i.isDecant ? i.sell : (i.sell - i.buy) * i.qty)); }); });
+      modCosmetics.sales.forEach(function(s) { s.items.forEach(function(i) { catM[i.cat] = (catM[i.cat] || 0) + i.qty; brM[i.brand || 'Generic'] = (brM[i.brand || 'Generic'] || 0) + (i.isSample ? 0 : (i.isDecant ? i.sell : (i.sell - (i.buy || 0)) * i.qty)); }); });
       document.getElementById('bTopCatReport').innerHTML = Object.entries(catM).map(function(entry) { return '<div class="row-item"><span>🧴 ' + entry[0] + ': <b>' + entry[1] + '</b></span></div>'; }).join('');
       document.getElementById('bTopBrandProfit').innerHTML = Object.entries(brM).map(function(entry) { return '<div class="row-item"><span>🏆 ' + entry[0] + ': <b class="text-green">' + fmt(entry[1]) + '</b></span></div>'; }).join('');
+
+      const bTot = modCosmetics.sales.reduce(function(a, b) { return a + b.total; }, 0);
+      const bProf = modCosmetics.sales.reduce(function(a, b) { return a + (b.profit || 0); }, 0);
+      const bBox = document.getElementById('bProfitSummaryBox');
+      if (bBox) bBox.innerHTML = '<div class="row-item"><span>Jumla ya Mauzo:</span><strong>' + fmt(bTot) + '</strong></div>' + (!isStaffMode ? '<div class="row-item"><span>Faida Halisi:</span><strong class="text-green">' + fmt(bProf) + '</strong></div>' : '');
     }
+    // MODULI YA WAKALA
     function calcWakalaTariff() {
       const amt = Number(document.getElementById('wAmount').value) || 0;
       const box = document.getElementById('wTariffBox');
@@ -2808,7 +3323,13 @@
       });
       ['wAmount', 'wCommEst', 'wTxnId', 'wCustPhone', 'wCustName', 'wCustNida'].forEach(function(i) { document.getElementById(i).value = ''; });
       document.getElementById('wFraudBanner').classList.add('hidden');
-      saveAll(); alert('✅ Muamala umerekodiwa na salio limesasishwa!');
+      playBeep(); saveAll(); alert('✅ Muamala umerekodiwa na salio limesasishwa!');
+    }
+
+    function shareWakalaReceiptSMS(id) {
+      const t = modWakala.txns.find(function(x) { return x.id === id; }); if (!t) return;
+      const txt = 'RISITI WAKALA - ' + ((shop && shop.name) || '') + '\n' + t.date + ' ' + t.time + '\n' + t.type + ' (' + t.net + '): ' + fmt(t.amt) + '\nID: ' + (t.txnId || '-') + '. Asante!';
+      tumaSmsRisiti(t.phone, txt);
     }
 
     function shareWakalaReceipt(id) {
@@ -2895,6 +3416,7 @@
       modWakala.changes.unshift({ who: who, amt: amt, time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) });
       document.getElementById('wChgWho').value = ''; document.getElementById('wChgAmt').value = ''; saveAll();
     }
+
     function addWakalaPending() {
       const txnId = document.getElementById('wPendId').value.trim();
       const amt = Number(document.getElementById('wPendAmt').value) || 0;
@@ -2971,7 +3493,9 @@
       Object.entries(modWakala.balances).forEach(function(entry) { txt += '• ' + entry[0] + ': *' + fmt(entry[1]) + '*\n'; });
       if (!isStaffMode) txt += '--------------------\n💰 *JUMLA YA MTAJI WOTE: ' + fmt(totCap) + '*\n📈 Kadirio la Kamisheni: ' + fmt(estComm) + '\n';
       txt += '💸 Jumla ya Miamala: ' + modWakala.txns.length;
-      window.open("https://" + "wa.me/?text=" + encodeURIComponent(txt), '_blank');
+      latestClosingText = txt;
+      document.getElementById('closingReportPreview').innerText = txt.replace(/\*/g, '');
+      document.getElementById('closingReportModal').classList.remove('hidden');
     }
 
     function renderWakala() {
@@ -2981,13 +3505,13 @@
       document.getElementById('wBalancesGrid').innerHTML = Object.entries(modWakala.balances).map(function(entry) {
         const k = entry[0], v = entry[1];
         if (v < 100000) lowAlerts.push('⚠️ <b>' + k + '</b> imebaki <b>' + fmt(v) + '</b> tu!');
-        return '<div class="cap-pill"><span class="text-xs text-muted">' + k + '</span><br/><strong style="color:' + (v < 100000 ? '#dc2626' : '#065f46') + ';font-size:13px;">' + fmt(v) + '</strong></div>';
+        return '<div class="cap-pill"><span class="text-xs text-muted">' + k + '</span><br/><strong class="money-val" style="color:' + (v < 100000 ? '#dc2626' : '#065f46') + ';font-size:13px;">' + fmt(v) + '</strong></div>';
       }).join('');
       const ban = document.getElementById('wLowAlertBanner');
       if (lowAlerts.length > 0) { ban.innerHTML = lowAlerts.join('<br/>'); ban.classList.remove('hidden'); }
       else ban.classList.add('hidden');
 
-      document.getElementById('wRecentTxns').innerHTML = modWakala.txns.slice(0, 10).map(function(t) { return '<div class="row-item"><div><strong>[' + t.type + '] ' + t.net + ' — ' + fmt(t.amt) + '</strong><div class="text-xs text-muted">' + t.time + ' • ID: ' + (t.txnId || '-') + ' • ' + t.cust + '</div></div><button class="btn-pill bg-emerald" onclick="shareWakalaReceipt(' + t.id + ')">📲 Risiti</button></div>'; }).join('') || '<p class="text-xs text-muted">Hakuna miamala bado.</p>';
+      document.getElementById('wRecentTxns').innerHTML = modWakala.txns.slice(0, 10).map(function(t) { return '<div class="row-item"><div><strong>[' + t.type + '] ' + t.net + ' — ' + fmt(t.amt) + '</strong><div class="text-xs text-muted">' + t.time + ' • ID: ' + (t.txnId || '-') + ' • ' + t.cust + '</div></div><div class="flex-gap"><button class="btn-pill bg-blue" onclick="shareWakalaReceiptSMS(' + t.id + ')">✉️ SMS</button><button class="btn-pill bg-emerald" onclick="shareWakalaReceipt(' + t.id + ')">📲 WA</button></div></div>'; }).join('') || '<p class="text-xs text-muted">Hakuna miamala bado.</p>';
       document.getElementById('wBadList').innerHTML = modWakala.badNotes.map(function(b) { return '<div class="row-item"><span>🚫 <b>' + fmt(b.amt) + '</b> — ' + b.desc + '</span></div>'; }).join('');
       document.getElementById('wBillList').innerHTML = modWakala.bills.map(function(b) { return '<div class="row-item"><span>🧾 <b>' + b.type + '</b> (' + b.ref + ') — ' + fmt(b.amt) + '</span><strong class="text-green">Ada: ' + fmt(b.fee) + '</strong></div>'; }).join('');
       document.getElementById('wSideList').innerHTML = modWakala.sides.map(function(s) { return '<div class="row-item"><span>📶 ' + s.item + '</span><strong>' + fmt(s.amt) + '</strong></div>'; }).join('');
@@ -3006,6 +3530,124 @@
       document.getElementById('wGrowthBox').innerHTML = '<div class="row-item"><span>📈 <b>Mzunguko (Volume):</b> ' + fmt(vol) + ' | <b>Kamisheni:</b> <b class="text-green">' + fmt(estC) + '</b></span></div>';
       const netCount = {}; modWakala.txns.forEach(function(t) { netCount[t.net] = (netCount[t.net] || 0) + 1; });
       document.getElementById('wTopNetBox').innerHTML = Object.entries(netCount).sort(function(a, b) { return b[1] - a[1]; }).map(function(entry) { return '<div class="row-item"><span>🏆 ' + entry[0] + '</span><strong>Miamala ' + entry[1] + '</strong></div>'; }).join('');
+    }
+
+    // MSAADA WA MOJA KWA MOJA (MAANDISHI & KUREKODI SAUTI NDANI YA APP)
+    let mediaRecorder = null;
+    let audioChunks = [];
+    let isRecording = false;
+
+    function openSupportModal() {
+      document.getElementById('supportModal').classList.remove('hidden');
+      document.getElementById('supportUnreadBadge').classList.add('hidden');
+      loadSupportMessages();
+    }
+
+    async function loadSupportMessages() {
+      const box = document.getElementById('supportChatBox');
+      const sb = getSb();
+      const chatKey = 'SUPPORT_' + (shop ? shop.phone : 'GUEST');
+      let msgs = JSON.parse(localStorage.getItem('dl_support_msgs')) || [];
+
+      if (sb && navigator.onLine && shop && shop.phone) {
+        try {
+          const { data } = await sb.from('maduka').select('*').eq('simu', chatKey);
+          if (data && data.length > 0 && data[0].data && Array.isArray(data[0].data.messages)) {
+            msgs = data[0].data.messages;
+            localStorage.setItem('dl_support_msgs', JSON.stringify(msgs));
+          }
+        } catch (e) {}
+      }
+
+      if (msgs.length === 0) {
+        box.innerHTML = '<p class="text-xs text-muted" style="text-align:center;">Karibu! Andika ujumbe au bonyeza "Rekodi Sauti" kutuma tatizo lako.</p>';
+        return;
+      }
+
+      box.innerHTML = msgs.map(function(m) {
+        const isMe = m.sender === 'mteja';
+        return '<div style="display:flex;flex-direction:column;align-items:' + (isMe ? 'flex-end' : 'flex-start') + ';">' +
+          '<div style="max-width:85%;padding:8px 12px;border-radius:12px;font-size:12px;background:' + (isMe ? '#d1fae5' : '#ffffff') + ';border:1px solid ' + (isMe ? '#10b981' : '#cbd5e1') + ';">' +
+          '<div style="font-size:10px;font-weight:800;color:' + (isMe ? '#065f46' : '#1d4ed8') + ';margin-bottom:2px;">' + (isMe ? 'Wewe' : '🎧 Msimamizi (Admin)') + ' • ' + (m.time || '') + '</div>' +
+          (m.text ? '<div>' + m.text + '</div>' : '') +
+          (m.audio ? '<audio controls src="' + m.audio + '" style="width:200px;height:32px;margin-top:4px;"></audio>' : '') +
+          '</div></div>';
+      }).join('');
+      box.scrollTop = box.scrollHeight;
+    }
+
+    async function pushSupportMessage(msgObj) {
+      const sb = getSb();
+      const chatKey = 'SUPPORT_' + (shop ? shop.phone : 'GUEST');
+      let msgs = JSON.parse(localStorage.getItem('dl_support_msgs')) || [];
+      msgs.push(msgObj);
+      localStorage.setItem('dl_support_msgs', JSON.stringify(msgs));
+      loadSupportMessages();
+
+      if (sb && navigator.onLine && shop && shop.phone) {
+        try {
+          const { data } = await sb.from('maduka').select('*').eq('simu', chatKey);
+          let cloudMsgs = (data && data.length > 0 && data[0].data && Array.isArray(data[0].data.messages)) ? data[0].data.messages : [];
+          cloudMsgs.push(msgObj);
+          await sb.from('maduka').upsert({
+            simu: chatKey,
+            jina_duka: (shop.name || 'Duka') + ' (ID:' + shop.id + ' | ' + shop.phone + ')',
+            data: { shopId: shop.id, phone: shop.phone, shopName: shop.name, unreadAdmin: true, messages: cloudMsgs }
+          });
+        } catch (e) {}
+      }
+    }
+
+    function sendSupportText() {
+      const inp = document.getElementById('supportMsgInput');
+      const txt = inp.value.trim();
+      if (!txt) return;
+      inp.value = '';
+      pushSupportMessage({
+        sender: 'mteja',
+        text: txt,
+        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+      });
+    }
+
+    async function toggleVoiceRecord() {
+      const btn = document.getElementById('btnRecordVoice');
+      const ban = document.getElementById('recStatusBanner');
+      if (!isRecording) {
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          mediaRecorder = new MediaRecorder(stream);
+          audioChunks = [];
+          mediaRecorder.ondataavailable = function(e) { if (e.data.size > 0) audioChunks.push(e.data); };
+          mediaRecorder.onstop = function() {
+            stream.getTracks().forEach(function(t) { t.stop(); });
+            const audioBlob = new Blob(audioChunks, { type: 'audio/webm' });
+            const reader = new FileReader();
+            reader.onloadend = function() {
+              pushSupportMessage({
+                sender: 'mteja',
+                text: '🎙️ Ujumbe wa Sauti',
+                audio: reader.result,
+                time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+              });
+            };
+            reader.readAsDataURL(audioBlob);
+          };
+          mediaRecorder.start();
+          isRecording = true;
+          btn.innerText = '⏹️ Tuma Sauti Sasa';
+          btn.className = 'btn-main bg-red';
+          ban.classList.remove('hidden');
+        } catch (err) {
+          alert('Imeshindwa kutumia maikrofoni. Hakikisha umeruhusu ruhusa ya sauti (Microphone) kwenye simu yako.');
+        }
+      } else {
+        if (mediaRecorder) mediaRecorder.stop();
+        isRecording = false;
+        btn.innerText = '🎙️ Rekodi Sauti';
+        btn.className = 'btn-main bg-blue';
+        ban.classList.add('hidden');
+      }
     }
   </script>
 </body>
